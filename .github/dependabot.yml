@@ -22,6 +22,6 @@ updates:
     schedule:
       interval: monthly
     groups:
-      # Upload and download must move together or the screenshot job breaks.
+      # One pull request for all of them, so upload and download stay in step.
       actions:
         patterns: ["*"]
