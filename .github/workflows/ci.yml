@@ -50,6 +50,9 @@ jobs:
         with:
           name: screenshots
           path: .screenshots/
+          # The folder name starts with a dot, which the upload skips by default.
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -61,11 +64,15 @@ jobs:
           retention-days: 7
 
   # Puts the pictures in the pull request, so a reviewer sees the change
-  # without running anything. Skipped for forks, which get no write token.
+  # without running anything. Skipped for forks and Dependabot, which get no
+  # write token.
   pictures:
     name: Post screenshots on the pull request
     needs: browser
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
