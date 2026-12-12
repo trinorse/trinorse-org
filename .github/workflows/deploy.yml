@@ -44,7 +44,7 @@ jobs:
         if: steps.ready.outputs.ok == 'true'
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: steps.ready.outputs.ok == 'true'
       - uses: actions/setup-node@v4
         if: steps.ready.outputs.ok == 'true'
