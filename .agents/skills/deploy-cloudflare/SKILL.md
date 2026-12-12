@@ -32,6 +32,6 @@ Read the failed step's log first (`gh api repos/{owner}/{repo}/actions/runs/{id}
 | --- | --- | --- |
 | Warning "Not deployed. Add the CLOUDFLARE_API_TOKEN…" | Secrets not set | `docs/deploy.md` step 2 |
 | Authentication error | Token expired or lacks a permission | New token with the permissions in step 2 |
-| Script too large | Free plan's size limit | Workers Paid plan (step 1) |
-| Route or custom domain error | `trinorse.org` is not an active zone in this account | Step 4 |
+| R2 error, or "enable R2" | R2 is not switched on for the account | Step 1 |
+| Custom domain error | A DNS record already exists for that hostname | Remove the old record first; see "Launch day" |
 | Site returns 503 after an EmDash upgrade | A large migration is waiting | `npx emdash migrate` (see the `emdash-cli` skill) |

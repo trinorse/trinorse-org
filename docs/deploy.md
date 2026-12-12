@@ -1,67 +1,63 @@
 # Deploy guide
 
-How to put the site on Cloudflare and connect trinorse.org. Do steps 1 to 5 once. After that, merging to `main` deploys by itself.
+How the site gets onto Cloudflare, and how to move it to trinorse.org on launch day.
 
-## What it costs
+## Where things stand
 
-The site's build is about 5.6 MB compressed. Cloudflare's free Workers plan takes scripts up to 3 MB; the paid plan (5 US dollars a month at the time of writing) takes 10 MB. Plan on the paid plan, and check the current limits and price on [Cloudflare's Workers pricing page](https://developers.cloudflare.com/workers/platform/pricing/) before you start.
-
-## 1. Pick the Cloudflare account
-
-Use an account Trinorse controls, with at least two administrators, so the site does not hang on one person. Turn on the Workers Paid plan.
-
-## 2. Connect GitHub to Cloudflare
-
-1. In Cloudflare, create an API token from the **Edit Cloudflare Workers** template. Add **D1: Edit** to it.
-2. In the GitHub repository, go to **Settings › Secrets and variables › Actions** and add two secrets:
-
-| Secret | Value |
+| Thing | State |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | The token from step 1 |
-| `CLOUDFLARE_ACCOUNT_ID` | The account's ID, from the Cloudflare dashboard |
+| Cloudflare account | Tri Norse. Its ID is in `wrangler.jsonc` |
+| Database (D1) | Created: `trinorse-org` |
+| Session store (KV) | Created: `trinorse-org-session` |
+| Photo storage (R2) | **Not yet.** R2 must be switched on (step 1) |
+| Address | `beta.trinorse.org`, so the current trinorse.org site stays up while content is written |
+| Deploys | GitHub Actions, on every merge to `main`, once the token is in place (step 2) |
 
-Until both are set, the Deploy workflow skips itself with a warning. It does not fail.
+The free Workers plan is enough to start. Check [Cloudflare's Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) if traffic grows.
 
-## 3. First deploy, by hand
+## 1. Switch on R2
 
-Do the first deploy from your own machine. Wrangler creates the database and the media bucket and writes their IDs into `wrangler.jsonc`.
+In the Cloudflare dashboard, open **Storage & databases › R2** and enable it. Cloudflare asks for a payment card; the first 10 GB a month are free at the time of writing. The first deploy then creates the `trinorse-org-media` bucket.
 
-```bash
-pnpm install
-```
+## 2. Give GitHub a Cloudflare token
 
-```bash
-pnpm wrangler login
-```
+1. In Cloudflare, go to **Manage account › Account API tokens › Create token** and start from the **Edit Cloudflare Workers** template.
+2. Add **Account › D1 › Edit** to it. Limit it to the Tri Norse account and the trinorse.org zone.
+3. In the GitHub repository, go to **Settings › Secrets and variables › Actions › New repository secret**. Name it `CLOUDFLARE_API_TOKEN` and paste the token.
 
-```bash
-pnpm deploy
-```
+Never paste the token into chat, an issue or a file. Until the secret is set, the Deploy workflow skips itself with a warning; it does not fail.
 
-Commit the changed `wrangler.jsonc` and open a pull request. The site is now at a `workers.dev` address. **Do not run the setup wizard yet.**
+## 3. Deploy
 
-## 4. Connect trinorse.org
+Merge to `main`. CI runs the tests; when they pass, the Deploy workflow ships the site. To deploy without a merge: **Actions › Deploy › Run workflow**.
 
-The domain must be an active zone in the same Cloudflare account. If it is registered elsewhere, add it to Cloudflare and change its nameservers at the registrar first.
+## 4. Run setup
 
-Then, in `wrangler.jsonc`, uncomment the `routes` and `vars` blocks at the bottom, merge, and let it deploy.
-
-Do this **before** setup. Editors sign in with passkeys, and a passkey only works on the address it was made on. Setting `EMDASH_SITE_URL` later signs every editor out for good.
-
-## 5. Run setup
-
-1. Open `https://trinorse.org/_emdash/admin`.
+1. Open `https://beta.trinorse.org/_emdash/admin`.
 2. Follow the wizard. It creates the first administrator. Choose the sample content so the pages and menus exist.
 3. Invite a second administrator from **Users** straight away.
 4. Replace the sample text: see the checklist in the [editor guide](editor-guide.md).
-5. A new site is hidden from search engines until you go live. Do that in **Settings** when the content is ready.
 
-## 6. Check it works
+A new site is hidden from search engines until you go live in **Settings**.
 
-- [ ] A public page loads on `https://trinorse.org`
+## 5. Check it works
+
+- [ ] A public page loads on `https://beta.trinorse.org`
 - [ ] You can sign in to the admin
 - [ ] A photo uploads in **Media** and shows on a page
-- [ ] `pnpm wrangler tail` shows the scheduled job running each minute
+
+## Launch day: move to trinorse.org
+
+Today trinorse.org points at Squarespace: four `A` records on the bare domain and a `www` record. Mail, calendar and the other Google records are separate and must not be touched.
+
+Plan the move for a quiet hour, with every editor told.
+
+1. **Sign-in will break, on purpose.** A passkey only works on the address it was made on. When the address changes from beta.trinorse.org to trinorse.org, every editor's passkey stops working. Before launch day, give editors a second way in that does not depend on the address. Ask the `emdash-docs` MCP server or read the EmDash authentication docs for the current options (OAuth sign-in, magic links by email, Cloudflare Access), set one up, and test it on beta.
+2. In `wrangler.jsonc`, change `routes` to `trinorse.org` and `www.trinorse.org`, and `EMDASH_SITE_URL` to `https://trinorse.org`.
+3. In Cloudflare DNS, delete the four Squarespace `A` records for `trinorse.org` and the `www` record. Cloudflare will not attach a custom domain while a record for that name exists.
+4. Merge the change and let it deploy. The site is down between steps 3 and 4, so do them back to back.
+5. Sign in on the new address, have each editor make a new passkey, and go live in **Settings**.
+6. Cancel Squarespace only after a week of the new site running well.
 
 ## Day to day
 
@@ -76,7 +72,7 @@ Content is not part of a deploy. Words and photos live in the database and the b
 
 ## Worth doing soon after launch
 
-- **Backups.** D1 keeps 30 days of point-in-time history (Time Travel) on the paid plan. Check that against Cloudflare's D1 docs, and export a copy now and then with `npx emdash export-seed --with-content=all`.
+- **Backups.** Export a copy now and then with `npx emdash export-seed --with-content=all`, and read Cloudflare's D1 docs on Time Travel for point-in-time restore.
 - **Page caching.** EmDash can cache public pages at Cloudflare's edge. It is off for now to keep launch simple. See "Caching" in the [EmDash Cloudflare guide](https://docs.emdashcms.com/deployment/cloudflare/).
-- **Visitor numbers.** Turn on Cloudflare Web Analytics for the zone. It is free and sets no cookies.
-- **A preview site.** A second Worker with its own database, for trying changes on real hosting. See "Preview environments" in the same EmDash guide.
+- **Visitor numbers.** Turn on Cloudflare Web Analytics for the zone.
+- **A test site.** A second Worker with its own database, for trying changes on real hosting. See "Preview environments" in the same EmDash guide.
