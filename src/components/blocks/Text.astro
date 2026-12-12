@@ -1,0 +1,28 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import Prose from "../Prose.astro";
+import type { PageContentBlock } from "../../../emdash-env";
+
+type TextBlock = Extract<PageContentBlock, { _type: "marketing_text" }>;
+type Props = BlockComponentProps<TextBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, headline, body } = value;
+---
+
+<section id={anchor_id || undefined} class="container section">
+	<div class="text-block">
+		{headline && <h2 class="section-headline text-block__headline">{headline}</h2>}
+		<Prose value={body} />
+	</div>
+</section>
+
+<style>
+	.text-block {
+		max-width: 68ch;
+	}
+
+	.text-block__headline {
+		margin-block-end: 24px;
+	}
+</style>

@@ -1,0 +1,83 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { Image } from "emdash/ui";
+import Prose from "../../components/Prose.astro";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../utils/date";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: post, error, cacheHint } = await getEmDashEntry("posts", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (!post) return Astro.rewrite("/404");
+
+const seo = getSeoMeta(post, {
+	siteUrl: Astro.url.origin,
+	path: `/news/${post.id}`,
+	defaultDescription: post.data.excerpt?.trim() || undefined,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={post.data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "posts", id: post.data.id, slug: post.id }}
+>
+	<article class="container section post">
+		<header class="post__header">
+			<a href="/news" class="text-link">All news</a>
+			<h1 class="display post__title" {...post.edit.title}>{post.data.title}</h1>
+			{
+				post.data.publishedAt && (
+					<time class="post__date" datetime={post.data.publishedAt.toISOString()}>
+						{formatDate(post.data.publishedAt)}
+					</time>
+				)
+			}
+		</header>
+		{
+			post.data.featured_image && (
+				<div class="media post__photo" {...post.edit.featured_image}>
+					<Image image={post.data.featured_image} class="media__img" />
+				</div>
+			)
+		}
+		<div class="post__body" {...post.edit.content}>
+			<Prose value={post.data.content} />
+		</div>
+	</article>
+</Base>
+
+<style>
+	.post__header {
+		display: grid;
+		gap: 16px;
+		max-width: 68ch;
+		margin-block-end: 32px;
+	}
+
+	.post__title {
+		font-size: var(--font-size-h2);
+		line-height: var(--leading-snug);
+	}
+
+	.post__date {
+		color: var(--color-muted);
+	}
+
+	.post__photo {
+		max-width: 960px;
+		margin-block-end: 32px;
+	}
+
+	.post__body {
+		max-width: 68ch;
+	}
+</style>

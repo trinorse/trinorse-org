@@ -1,0 +1,96 @@
+---
+/**
+ * Readable long-form column for Portable Text. Shared by the Text block and
+ * news posts so both read the same.
+ */
+import { PortableText } from "emdash/ui";
+
+interface Props {
+	value: Parameters<typeof PortableText>[0]["value"];
+}
+
+const { value } = Astro.props;
+---
+
+<div class="prose">
+	<PortableText value={value} />
+</div>
+
+<style>
+	.prose {
+		font-size: 17px;
+		line-height: 1.7;
+		color: var(--color-text-secondary);
+		text-wrap: pretty;
+	}
+
+	.prose > :global(* + *) {
+		margin-block-start: 1em;
+	}
+
+	.prose :global(:is(h2, h3, h4)) {
+		font-family: var(--font-display);
+		font-weight: var(--font-weight-display);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-snug);
+		color: var(--color-text);
+		text-wrap: balance;
+	}
+
+	.prose :global(h2) {
+		margin-block-start: 1.8em;
+		font-size: 30px;
+	}
+
+	.prose :global(:is(h3, h4)) {
+		margin-block-start: 1.5em;
+		font-size: 23px;
+	}
+
+	.prose :global(:is(ul, ol)) {
+		padding-inline-start: 1.4em;
+	}
+
+	.prose :global(ul) {
+		list-style: disc;
+	}
+
+	.prose :global(ol) {
+		list-style: decimal;
+	}
+
+	.prose :global(li::marker) {
+		color: var(--color-muted);
+	}
+
+	.prose :global(li + li) {
+		margin-block-start: 0.4em;
+	}
+
+	.prose :global(a) {
+		color: var(--color-text);
+		text-decoration: underline;
+		text-decoration-color: var(--color-border-strong);
+		text-underline-offset: 3px;
+	}
+
+	.prose :global(a:hover) {
+		text-decoration-color: currentColor;
+	}
+
+	.prose :global(strong) {
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.prose :global(blockquote) {
+		padding-inline-start: 20px;
+		border-inline-start: 2px solid var(--color-border-strong);
+	}
+
+	.prose :global(img) {
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--radius-media);
+	}
+</style>

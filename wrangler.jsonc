@@ -1,0 +1,45 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "trinorse-org",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	// Logs and traces in the Cloudflare dashboard, so a fault can be found after the fact.
+	"observability": { "enabled": true },
+	// Wrangler creates the database and bucket on the first deploy and writes
+	// their IDs back here. Commit that change.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "trinorse-org",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "trinorse-org-media",
+		},
+	],
+	// Co-editing rooms, one Durable Object per entry being edited
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Runs scheduled publishing and upkeep.
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+
+	// GOING LIVE ON trinorse.org (see docs/deploy.md, step 4).
+	// Uncomment both blocks together, once trinorse.org is an active zone in the
+	// same Cloudflare account, and BEFORE anyone runs the setup wizard:
+	// passkeys are tied to the address setup ran on.
+	//
+	// "routes": [
+	// 	{ "pattern": "trinorse.org", "custom_domain": true },
+	// 	{ "pattern": "www.trinorse.org", "custom_domain": true },
+	// ],
+	// "vars": { "EMDASH_SITE_URL": "https://trinorse.org" },
+}

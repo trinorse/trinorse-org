@@ -1,0 +1,16 @@
+{
+	"permissions": {
+		"allow": [
+			"Bash(pnpm check)",
+			"Bash(pnpm typecheck)",
+			"Bash(pnpm test)",
+			"Bash(pnpm test:e2e:*)",
+			"Bash(pnpm seed:validate)",
+			"Bash(pnpm screenshots)",
+			"Bash(pnpm build)",
+			"Bash(pnpm exec wrangler deploy --dry-run)",
+			"Bash(npx emdash seed --validate:*)"
+		],
+		"deny": ["Read(.dev.vars)", "Read(.dev.vars.*)", "Read(.env)", "Read(.env.*)"]
+	}
+}

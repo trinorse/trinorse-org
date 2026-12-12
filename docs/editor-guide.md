@@ -1,0 +1,89 @@
+# Editor guide
+
+How to change the Trinorse website. No code, nothing to install.
+
+## Sign in
+
+1. Go to `https://trinorse.org/_emdash/admin`.
+2. Sign in with your passkey: your fingerprint, face or device PIN. There is no password to remember.
+
+No account yet? Ask an administrator to invite you from **Users**.
+
+## The editing screen
+
+![The page editor](images/admin-edit.png)
+
+| Where | What it is for |
+| --- | --- |
+| **Pages** | Home, About, Get involved, Donate, Contact, and any page you add |
+| **News** | News posts. They show at `/news`, newest first |
+| **Media** | Your photos and files |
+| **Menus** | The links in the header and the footer |
+| **Settings** | The site name, tagline and logo |
+
+## Change a page
+
+1. Open **Pages** and pick the page.
+2. A page is a stack of blocks: a Hero at the top, then sections such as Features, FAQ or Call to action. Click a block to open it and change its words.
+3. Drag a block by its handle to move it. Use **Add block** to add one.
+4. Press **Preview** to see it before anyone else does.
+5. Publish when you are happy. Visitors see the change straight away.
+
+Made a mistake? Open **Revisions** on the right and go back to an earlier version.
+
+### The blocks
+
+| Block | Use it for |
+| --- | --- |
+| Hero | The big heading at the top of a page, with up to two buttons |
+| Features | Up to twelve short cards with icons: programs, ways to help |
+| Text and image | A paragraph beside a photo |
+| Text | Longer writing: a story, a policy |
+| Stats | Up to six big numbers. Use real ones only |
+| Testimonials | Quotes. Use real people who have agreed to be quoted |
+| FAQ | Questions and answers |
+| Call to action | A bold strip with buttons: Donate, Volunteer |
+| Contact options | Ways to reach you |
+| Logo wall | Partner or funder logos |
+| Pricing | Up to three cards with a price. Works for giving levels |
+
+## Post news
+
+1. Open **News**, then **Add New**.
+2. Give it a title, a one or two sentence summary, a photo if you have one, and the story.
+3. Preview, then publish.
+
+## Change the menu
+
+1. Open **Menus** and pick **Primary Navigation** (the header) or a footer column.
+2. Add, rename, reorder or remove links.
+3. To make a header link a button, like Donate, type `button` in its **CSS classes** field.
+
+## Add a new page
+
+1. **Pages**, then **Add New**.
+2. The title sets the address: "Our Board" becomes `/our-board`.
+3. Add blocks, then publish. Add it to a menu so people can find it.
+
+## Before launch: replace the sample text
+
+The site starts with stand-in text that begins "Replace this". Work through this list:
+
+- [ ] **Settings**: site name, tagline, logo
+- [ ] **Home**: headline, the three programs, the "Why Trinorse exists" paragraph
+- [ ] **About**: mission, story, team
+- [ ] **Get involved**: what help you need
+- [ ] **Donate**: how to give, tax status, how gifts are used. Point the **Give now** button at your giving link
+- [ ] **Contact**: your real email address
+- [ ] **News**: rewrite or remove the welcome post
+- [ ] Add photos. Ask before you publish a photo of a person
+
+## Good habits
+
+- Write as you would speak to a neighbour. Short sentences. Say what you do and who it helps.
+- Give every photo a description (alt text) for people who cannot see it.
+- Never publish a donor's or client's name, photo or story without their say-so.
+
+## Stuck?
+
+Open an issue on the GitHub repository, or ask whoever looks after the site.
