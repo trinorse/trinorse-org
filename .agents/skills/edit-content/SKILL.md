@@ -21,7 +21,7 @@ An editor can do this without you: point them to `docs/editor-guide.md` if they 
 
 To do it for them, load the `emdash-cli` skill and follow it. In short:
 
-1. `npx emdash whoami --url https://beta.trinorse.org (trinorse.org after launch)` to confirm the target and that you are signed in. If not, the user runs `npx emdash login` with the same `--url`.
+1. `npx emdash whoami --url https://beta.trinorse.org` (use `https://trinorse.org` after launch) to confirm the target and that you are signed in. If not, the user runs `npx emdash login` with the same `--url`.
 2. Read the entry before you write: `npx emdash content get pages <slug> --url …`.
 3. Make the change as a **draft**, show the user the preview link, and publish only when they say so.
 
