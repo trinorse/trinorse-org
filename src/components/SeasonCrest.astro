@@ -29,9 +29,7 @@ const srcset = (ext: string) => `${src}-440.${ext} 440w, ${src}-880.${ext} 880w`
 			<source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
 			<source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
 			<img
-				src={`${src}-440.jpg`}
-				srcset={srcset("jpg")}
-				sizes={sizes}
+				src={`${src}-440.png`}
 				width="440"
 				height="440"
 				alt={crest.alt}
@@ -74,10 +72,7 @@ const srcset = (ext: string) => `${src}-440.${ext} 440w, ${src}-880.${ext} 880w`
 		width: 100%;
 		height: auto;
 		aspect-ratio: 1;
-		/* The crest has a white ground; multiply lets the page colour show through. */
-		mix-blend-mode: multiply;
-		/* The ground is a hair off white; lift it so no faint square shows. */
-		filter: brightness(1.06);
+		/* The crest files have a see-through ground, so the page colour shows round it. */
 	}
 
 	/* From 960px the zone fills the column it is given, and the crest centres in it. */

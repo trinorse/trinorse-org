@@ -161,7 +161,8 @@ function treelineSvg(season: Season): string {
 		d += `M${x - w * 0.38},${b - h * 0.34}L${x},${b - h}L${x + w * 0.38},${b - h * 0.34}Z`;
 		if (cap) {
 			caps +=
-				`M${x - w * 0.17},${b - h * 0.72}L${x},${b - h}L${x + w * 0.17},${b - h * 0.72}Q${x},${b - h * 0.66} ${x - w * 0.17},${b - h * 0.72}Z` +
+				// The top cap stops below the tip, so a green point shows against a pale page.
+				`M${x - w * 0.06},${b - h * 0.9}L${x + w * 0.06},${b - h * 0.9}L${x + w * 0.16},${b - h * 0.72}Q${x},${b - h * 0.66} ${x - w * 0.16},${b - h * 0.72}Z` +
 				`M${x - w * 0.3},${b - h * 0.4}L${x - w * 0.12},${b - h * 0.5}L${x + w * 0.12},${b - h * 0.5}L${x + w * 0.3},${b - h * 0.4}Q${x},${b - h * 0.36} ${x - w * 0.3},${b - h * 0.4}Z`;
 		}
 		return d;
