@@ -3,6 +3,7 @@ import { Icon } from "astro-iconset/components";
 import type { BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
 import { toParagraphs } from "../../utils/text";
+import SeasonSprig from "../SeasonSprig.astro";
 
 type FeaturesBlock = Extract<PageContentBlock, { _type: "marketing_features" }>;
 type Props = BlockComponentProps<FeaturesBlock>;
@@ -39,8 +40,9 @@ const iconMap: Record<string, string> = {
 	id={anchor_id || undefined}
 	class="sheet sheet--sunken sheet-section"
 >
+	<SeasonSprig />
 	<div class="container sheet-body">
-		<header class="section-header">
+		<header class="section-header features__header">
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline">
 				{headline}
@@ -71,6 +73,11 @@ const iconMap: Record<string, string> = {
 </section>
 
 <style>
+	/* Keep the headline clear of the corner sprig */
+	.features__header {
+		padding-inline-end: 130px;
+	}
+
 	.features {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -100,6 +107,12 @@ const iconMap: Record<string, string> = {
 	@media (max-width: 960px) {
 		.features {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 720px) {
+		.features__header {
+			padding-inline-end: 96px;
 		}
 	}
 

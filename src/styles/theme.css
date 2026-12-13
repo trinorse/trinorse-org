@@ -217,3 +217,127 @@
 		--color-accent: #9a4a12;
 	}
 }
+
+/*
+  Seasonal touches. Decoration only: every layer is aria-hidden and ignores
+  the pointer, and nothing a reader needs lives in one. The art itself is
+  drawn on the server in src/utils/season-motifs.ts.
+*/
+
+/* Falling pieces (snow, petals, sparks, leaves) */
+.tn-layer {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.tn-fall {
+	position: absolute;
+	animation: tnfall linear infinite;
+	opacity: 0;
+}
+
+@keyframes tnfall {
+	0% {
+		transform: translate(0, -20px) rotate(0deg);
+		opacity: 0;
+	}
+	12% {
+		opacity: 1;
+	}
+	85% {
+		opacity: 1;
+	}
+	100% {
+		transform: translate(40px, 190px) rotate(220deg);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tn-fall {
+		animation: none;
+		opacity: 1;
+	}
+}
+
+/* Night panel pieces: side bands on a wide panel; on a phone a short fall, so they stay out of the words */
+.tn-fall--panel {
+	left: var(--l);
+	top: var(--t);
+}
+
+@keyframes tnfall-short {
+	0% {
+		transform: translate(0, -10px) rotate(0deg);
+		opacity: 0;
+	}
+	15% {
+		opacity: 1;
+	}
+	80% {
+		opacity: 1;
+	}
+	100% {
+		transform: translate(16px, 56px) rotate(160deg);
+		opacity: 0;
+	}
+}
+
+@media (max-width: 719px) {
+	.tn-fall--panel {
+		left: var(--ml);
+		top: var(--mt);
+	}
+}
+
+/* Only animate the short fall when motion is allowed, so reduced motion keeps every piece still */
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+	.tn-fall--panel {
+		animation-name: tnfall-short;
+	}
+}
+
+/* Phones get half the pieces */
+@media (max-width: 719px) {
+	.tn-layer .tn-fall:nth-child(even) {
+		display: none;
+	}
+}
+
+/*
+  Season mark: the season's shape, in the accent colour, before each eyebrow
+  label ("At the park", "Our story"). Not the hero announcement pill.
+*/
+.eyebrow::before {
+	content: "";
+	display: inline-block;
+	flex: none;
+	width: 17px;
+	height: 17px;
+	margin-inline-end: 8px;
+	vertical-align: -3px;
+	background: var(--color-accent);
+	mask: var(--season-shape) center / contain no-repeat;
+}
+
+.sheet--night .eyebrow::before {
+	background: var(--color-on-night-muted);
+}
+
+:root[data-season="winter"] {
+	--season-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0,-9V9M-7.8,-4.5L7.8,4.5M-7.8,4.5L7.8,-4.5M-3,-7L0,-4.5L3,-7M-3,7L0,4.5L3,7' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+:root[data-season="spring"] {
+	--season-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0,-8C6,-8 6,8 0,8C-6,8 -6,-8 0,-8Z' fill='black'/%3E%3C/svg%3E");
+}
+
+:root[data-season="summer"] {
+	--season-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0,-9L2.3,-2.3L9,0L2.3,2.3L0,9L-2.3,2.3L-9,0L-2.3,-2.3Z' fill='black'/%3E%3C/svg%3E");
+}
+
+:root[data-season="autumn"] {
+	--season-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0,-9C7,-5 6,5 0,8C-6,5 -7,-5 0,-9Z' fill='black'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,36 @@
+---
+/** A branch in the top corner (inline-end) of a sunken sheet. */
+import { seasonForDate } from "../utils/season";
+import { sprig } from "../utils/season-motifs";
+
+const season = Astro.locals.season ?? seasonForDate(new Date());
+---
+
+<div class="season-sprig" aria-hidden="true" set:html={sprig(season)} />
+
+<style>
+	.season-sprig {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		width: 240px;
+		aspect-ratio: 240 / 190;
+		pointer-events: none;
+	}
+
+	.season-sprig :global(svg) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.season-sprig:dir(rtl) {
+		transform: scaleX(-1);
+	}
+
+	@media (max-width: 720px) {
+		.season-sprig {
+			width: 150px;
+		}
+	}
+</style>

@@ -1,6 +1,6 @@
 ---
 import { Icon } from "astro-iconset/components";
-import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { getMenuWithCacheHint, getPluginSetting, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
@@ -50,12 +50,18 @@ const fullTitle = title
 		? title
 		: `${title} ${titleSeparator} ${siteTitle}`
 	: siteTitle;
-// The season sets the accent, panel tint and glows (see theme.css).
-const season = resolveSeason(
-	new Date(),
-	(env as { SEASON?: string }).SEASON,
-	Astro.url.searchParams.get("season"),
-);
+// The season sets the accent, panel tint, glows and the seasonal touches (see
+// theme.css). Order: ?season= preview, the admin "Force season" setting, the
+// SEASON var in wrangler.jsonc, then the calendar. The setting is read on every
+// request (these pages are not edge-cached), so a change shows at once.
+const forcedSeason = await getPluginSetting("seasons", "forceSeason").catch(() => undefined);
+const season = resolveSeason(new Date(), {
+	preview: Astro.url.searchParams.get("season"),
+	forced: forcedSeason,
+	fallback: (env as { SEASON?: string }).SEASON,
+});
+// Blocks read this to pick their crest, treeline and falling pieces.
+Astro.locals.season = season;
 const WHITESPACE = /\s+/;
 const menuItems = menuResult.data?.items ?? [];
 const isButtonItem = (item: (typeof menuItems)[number]) =>

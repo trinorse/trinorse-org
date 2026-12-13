@@ -65,6 +65,14 @@ Made a mistake? Open **Revisions** on the right and go back to an earlier versio
 2. The title sets the address: "Our Board" becomes `/our-board`.
 3. Add blocks, then publish. Add it to a menu so people can find it.
 
+## Hold a season
+
+The site changes with the calendar (winter December to February, spring March to May, summer June to August, autumn September to November). To hold one longer, say winter after an early snow:
+
+1. Open **Plugins** in the admin and choose **Seasons**.
+2. Set **Force season** to the season you want and save. The site changes right away.
+3. Set it back to **Auto** when the calendar should take over again.
+
 ## Before launch: replace the sample text
 
 The site starts with stand-in text that begins "Replace this". Work through this list:

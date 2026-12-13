@@ -1,0 +1,38 @@
+---
+/**
+ * A page heading with the season's crest beside it on desktop and a smaller
+ * one under it on phones. For pages that have no Hero block.
+ */
+import SeasonCrest from "./SeasonCrest.astro";
+---
+
+<div class="season-header">
+	<div class="season-header__text"><slot /></div>
+	<div class="season-header__crest"><SeasonCrest compact /></div>
+</div>
+
+<style>
+	.season-header {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		margin-block-end: 24px;
+	}
+
+	.season-header__crest {
+		width: clamp(170px, 50vw, 210px);
+		margin-inline-start: auto;
+	}
+
+	@media (min-width: 960px) {
+		.season-header {
+			grid-template-columns: minmax(0, 1fr) 220px;
+			column-gap: 48px;
+		}
+
+		.season-header__crest {
+			width: auto;
+			margin-inline-start: 0;
+		}
+	}
+</style>
