@@ -7,8 +7,8 @@
 		"author": "Tri Norse"
 	},
 	"settings": {
-		"title": "Tri Norse",
-		"tagline": "Replace this tagline in Settings with one line on who you help.",
+		"title": "Tri-Norse Outdoor Park",
+		"tagline": "Ski jumping, trails and family events near Nekoosa, Wisconsin. The Tri-Norse Ski Club is a 501(c)(3) nonprofit.",
 		"seo": {
 			"titleSeparator": "—"
 		}
@@ -864,8 +864,23 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "About",
-					"url": "/about"
+					"label": "Ski jumping",
+					"url": "/ski-jumping"
+				},
+				{
+					"type": "custom",
+					"label": "Trails",
+					"url": "/trails"
+				},
+				{
+					"type": "custom",
+					"label": "Lodge",
+					"url": "/lodge"
+				},
+				{
+					"type": "custom",
+					"label": "Membership",
+					"url": "/membership"
 				},
 				{
 					"type": "custom",
@@ -874,8 +889,8 @@
 				},
 				{
 					"type": "custom",
-					"label": "Get involved",
-					"url": "/get-involved"
+					"label": "About",
+					"url": "/about"
 				},
 				{
 					"type": "custom",
@@ -892,8 +907,23 @@
 		},
 		{
 			"name": "footer_product",
-			"label": "Tri Norse",
+			"label": "The park",
 			"items": [
+				{
+					"type": "custom",
+					"label": "Ski jumping",
+					"url": "/ski-jumping"
+				},
+				{
+					"type": "custom",
+					"label": "Trails",
+					"url": "/trails"
+				},
+				{
+					"type": "custom",
+					"label": "The lodge",
+					"url": "/lodge"
+				},
 				{
 					"type": "custom",
 					"label": "About",
@@ -912,6 +942,11 @@
 			"items": [
 				{
 					"type": "custom",
+					"label": "Membership",
+					"url": "/membership"
+				},
+				{
+					"type": "custom",
 					"label": "Get involved",
 					"url": "/get-involved"
 				},
@@ -919,6 +954,11 @@
 					"type": "custom",
 					"label": "Donate",
 					"url": "/donate"
+				},
+				{
+					"type": "custom",
+					"label": "Shop merch",
+					"url": "https://ink-splash.square.site/tri-norse"
 				}
 			]
 		},
@@ -930,6 +970,16 @@
 					"type": "custom",
 					"label": "Contact us",
 					"url": "/contact"
+				},
+				{
+					"type": "custom",
+					"label": "Facebook",
+					"url": "https://www.facebook.com/trinorse/"
+				},
+				{
+					"type": "custom",
+					"label": "YouTube",
+					"url": "https://www.youtube.com/channel/UCExHCkYtwW58byY0SkWYEYQ"
 				}
 			]
 		}
@@ -947,59 +997,91 @@
 							"_type": "marketing_hero",
 							"_version": 1,
 							"_key": "hero",
-							"headline": "Welcome to Tri Norse.",
-							"subheadline": "Replace this line with one sentence on who you help and what changes for them.",
-							"primary_cta_label": "Donate",
-							"primary_cta_url": "/donate",
-							"secondary_cta_label": "Get involved",
-							"secondary_cta_url": "/get-involved"
+							"eyebrow": "New Tri-Norse merch is here",
+							"eyebrow_url": "/news/new-merch",
+							"headline": "Ski jumping in central Wisconsin since 1932.",
+							"subheadline": "Tri-Norse Outdoor Park, near Nekoosa, has ski jumps for every age, trails through the woods and a lodge to warm up in. It is run by the members of the Tri-Norse Ski Club, a nonprofit.",
+							"primary_cta_label": "Learn to ski jump",
+							"primary_cta_url": "/ski-jumping#learn",
+							"secondary_cta_label": "Become a member",
+							"secondary_cta_url": "/membership",
+							"image": {
+								"$media": {
+									"file": "media/jumps-winter.jpg",
+									"alt": "The Tri-Norse ski jumps under snow, seen from the bottom of the landing hill",
+									"filename": "jumps-winter.jpg"
+								}
+							},
+							"image_caption": "The jumps in winter"
 						},
 						{
 							"_type": "marketing_features",
 							"_version": 1,
-							"_key": "what-we-do",
-							"anchor_id": "what-we-do",
-							"eyebrow": "What we do",
-							"headline": "Our work.",
-							"subheadline": "Describe up to three programs. One short sentence each is enough.",
+							"_key": "at-the-park",
+							"anchor_id": "at-the-park",
+							"eyebrow": "At the park",
+							"headline": "Something to do in every season.",
 							"features": [
 								{
-									"icon": "heart",
-									"title": "First program",
-									"description": "Replace this with what the program does and who it serves."
+									"icon": "trend",
+									"title": "Ski jumping",
+									"description": "Jumps of 5, 10 and 22 meters for young skiers. Plastic matting lets you jump in summer as well as winter."
 								},
 								{
-									"icon": "users",
-									"title": "Second program",
-									"description": "Replace this with what the program does and who it serves."
+									"icon": "leaf",
+									"title": "Cross-country skiing",
+									"description": "A wide trail loops through the woods. When there is enough snow, we groom it for skiing."
 								},
 								{
-									"icon": "globe",
-									"title": "Third program",
-									"description": "Replace this with what the program does and who it serves."
+									"icon": "cloud",
+									"title": "Snowshoeing",
+									"description": "Take the same trail on snowshoes, and climb to the lookout on the ridge."
+								},
+								{
+									"icon": "sun",
+									"title": "Biking, hiking and hunting",
+									"description": "Members can use the grounds all year for fat-tire biking, hiking and hunting."
+								},
+								{
+									"icon": "building",
+									"title": "The lodge",
+									"description": "A fireplace, a kitchen and room for a crowd. Members can rent it at a discount."
+								},
+								{
+									"icon": "bell",
+									"title": "Family events",
+									"description": "Tri-It learn-to-jump days, Nordic Day, tournaments and the spring egg hunt."
 								}
 							]
 						},
 						{
 							"_type": "marketing_split",
 							"_version": 1,
-							"_key": "about-teaser",
-							"eyebrow": "About us",
-							"headline": "Why Tri Norse exists.",
-							"body": "Replace this paragraph with the short version of your story: the need you saw and what you decided to do about it.",
+							"_key": "our-story",
+							"eyebrow": "Our story",
+							"headline": "It began with three Norwegians and a hill.",
+							"body": "In 1928, Ingvar \"Ole\" and Ruth Arneson saw a ski jump in Dyracuse Mound. Ole and two other men from Norway, Gunner Rebne and Ingmar Ingmarson, set out to build one and start a club to promote ski jumping.\n\nThe first tournament was held in 1932. Members still prepare the hills and run the events today.",
 							"cta_label": "Read our story",
-							"cta_url": "/about"
+							"cta_url": "/about",
+							"image": {
+								"$media": {
+									"file": "media/lodge-mural.jpg",
+									"alt": "A painted mural of a skier in a red hat, with the Tri Norse Ski Club emblem, on the lodge wall",
+									"filename": "lodge-mural.jpg"
+								}
+							},
+							"image_caption": "On the lodge wall"
 						},
 						{
 							"_type": "marketing_cta",
 							"_version": 1,
 							"_key": "cta",
-							"headline": "Help us do more.",
-							"body": "Every gift and every hour of help counts.",
-							"primary_cta_label": "Donate",
-							"primary_cta_url": "/donate",
-							"secondary_cta_label": "Volunteer",
-							"secondary_cta_url": "/get-involved"
+							"headline": "Help keep the hills open.",
+							"body": "Tri-Norse is a volunteer-powered 501(c)(3) nonprofit. Join for $25 a year, help on a prep day, or give.",
+							"primary_cta_label": "Become a member",
+							"primary_cta_url": "/membership",
+							"secondary_cta_label": "Donate",
+							"secondary_cta_url": "/donate"
 						}
 					]
 				}
@@ -1014,85 +1096,90 @@
 						{
 							"_type": "marketing_hero",
 							"_version": 1,
-							"_key": "about-hero",
-							"headline": "About Tri Norse",
-							"subheadline": "Replace this line with your mission in one sentence.",
-							"centered": true
+							"_key": "hero",
+							"centered": true,
+							"headline": "About Tri-Norse",
+							"subheadline": "We promote ski jumping in central Wisconsin and host family events all year."
 						},
 						{
 							"_type": "marketing_text",
 							"_version": 1,
-							"_key": "about-text",
+							"_key": "mission",
+							"headline": "Our mission",
 							"body": [
 								{
 									"_type": "block",
-									"_key": "k1",
-									"style": "h2",
-									"children": [
-										{
-											"_type": "span",
-											"_key": "k2",
-											"text": "Our mission"
-										}
-									]
-								},
-								{
-									"_type": "block",
-									"_key": "k3",
+									"_key": "k2",
 									"style": "normal",
+									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "k4",
-											"text": "Replace this with your mission statement."
+											"_key": "k1",
+											"text": "The Tri-Norse Ski Club runs Tri-Norse Outdoor Park near Nekoosa, Wisconsin. We teach kids to ski jump, keep the trails open for skiing, snowshoeing and hiking, and bring families out to the park in every season."
 										}
 									]
 								},
 								{
 									"_type": "block",
-									"_key": "k5",
-									"style": "h2",
-									"children": [
-										{
-											"_type": "span",
-											"_key": "k6",
-											"text": "Our story"
-										}
-									]
-								},
-								{
-									"_type": "block",
-									"_key": "k7",
+									"_key": "k4",
 									"style": "normal",
+									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "k8",
-											"text": "Replace this with how Tri Norse began and what you have done since."
+											"_key": "k3",
+											"text": "The safety of every skier is our first concern when we prepare the hills."
 										}
 									]
 								},
 								{
 									"_type": "block",
-									"_key": "k9",
-									"style": "h2",
-									"children": [
-										{
-											"_type": "span",
-											"_key": "k10",
-											"text": "Our team"
-										}
-									]
-								},
-								{
-									"_type": "block",
-									"_key": "k11",
+									"_key": "k6",
 									"style": "normal",
+									"markDefs": [],
 									"children": [
 										{
 											"_type": "span",
-											"_key": "k12",
-											"text": "Replace this with the people who lead Tri Norse: board, staff and key volunteers."
+											"_key": "k5",
+											"text": "We are a nonprofit and we run on volunteers. Members' work makes every club event possible."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "story",
+							"eyebrow": "Our story",
+							"headline": "It all started in 1928.",
+							"body": "That year Ingvar \"Ole\" and Ruth Arneson found Dyracuse Mound and saw what it could be: a ski jump.\n\nOle and two other men from Norway, Gunner Rebne and Ingmar Ingmarson, wanted to build a jump and form a club to promote and develop ski jumping. The club held its first tournament in 1932, and then joined the Central US Ski Association.\n\nLater, jumps of 5, 10 and 22 meters were built west of the 55-meter jump, so young jumpers could learn before moving up to the big hill. Ole, Gunner and Ingmar are no longer with us. The club carries on thanks to its members' hard work and the support of many friends.",
+							"image": {
+								"$media": {
+									"file": "media/history-clipping.jpg",
+									"alt": "A framed newspaper article titled History of Ingvar Arneson and Tri-Norse intertwined",
+									"filename": "history-clipping.jpg"
+								}
+							},
+							"image_caption": "From the lodge wall"
+						},
+						{
+							"_type": "marketing_text",
+							"_version": 1,
+							"_key": "team",
+							"headline": "Our team",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k8",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7",
+											"text": "Replace this with the people who lead Tri-Norse: board members, officers and key volunteers."
 										}
 									]
 								}
@@ -1101,13 +1188,290 @@
 						{
 							"_type": "marketing_cta",
 							"_version": 1,
-							"_key": "about-cta",
+							"_key": "cta",
 							"headline": "Want to help?",
-							"body": "There is a place for you here.",
+							"body": "There is a place for you here, on the hill or behind the concession stand.",
 							"primary_cta_label": "Get involved",
 							"primary_cta_url": "/get-involved",
 							"secondary_cta_label": "Donate",
 							"secondary_cta_url": "/donate"
+						}
+					]
+				}
+			},
+			{
+				"id": "ski-jumping",
+				"slug": "ski-jumping",
+				"status": "published",
+				"data": {
+					"title": "Ski jumping",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"headline": "Ski jumping.",
+							"subheadline": "Our jumps run from 5 meters for first-timers to 22 meters, with plastic matting so you can jump in summer and winter.",
+							"primary_cta_label": "Learn to ski jump",
+							"primary_cta_url": "/ski-jumping#learn",
+							"secondary_cta_label": "Become a member",
+							"secondary_cta_url": "/membership",
+							"image": {
+								"$media": {
+									"file": "media/jump-inrun-summer.jpg",
+									"alt": "Looking down a ski jump's in-run in summer, with green plastic matting on the landing hill",
+									"filename": "jump-inrun-summer.jpg"
+								}
+							},
+							"image_caption": "Plastic matting means no snow needed"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "hills",
+							"anchor_id": "hills",
+							"eyebrow": "The hills",
+							"headline": "A hill for every step.",
+							"subheadline": "Each is named for its size in meters.",
+							"features": [
+								{
+									"icon": "star",
+									"title": "K5",
+									"description": "A kid-friendly 5-meter hill for skiers age 7 and under, in the U6 and U8 groups. A good place to learn young."
+								},
+								{
+									"icon": "check",
+									"title": "K10",
+									"description": "The next step: a 10-meter hill for skiers age 9 and under, in the U10 group. Its take-off is the same as the K5's."
+								},
+								{
+									"icon": "zap",
+									"title": "K22",
+									"description": "A fast, fun 22-meter hill for skiers age 11 and under, in the U12 group."
+								},
+								{
+									"icon": "shield",
+									"title": "K55",
+									"description": "Built for jumpers who mastered the smaller hills, aged from 9 to 65. Olympic hopefuls have flown off it. It is no longer safe to jump, but the platform at the top is still safe for taking in the view."
+								}
+							]
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "learn",
+							"anchor_id": "learn",
+							"eyebrow": "Tri-It days",
+							"headline": "Learn to ski jump.",
+							"body": "At a Tri-It day, kids learn to ski jump with veteran jumpers. We have skis, boots and helmets on site in several sizes, though not many, so register early.\n\nNew jumpers start on the landing hill to get used to their skis. Then they move to the pee-wee hill, with its whopping 10-inch drop, and on to the 5-meter jump.\n\nTri-It days are usually in early October and again in late December or early January. Many skiers jump in a tournament a week or two later. Dates are posted on our Facebook page.",
+							"cta_label": "See dates on Facebook",
+							"cta_url": "https://www.facebook.com/trinorse/",
+							"image": {
+								"$media": {
+									"file": "media/learn-to-jump.jpg",
+									"alt": "Young skiers and a coach on the plastic matting of a small jump at a Tri-It day",
+									"filename": "learn-to-jump.jpg"
+								}
+							},
+							"image_first": true
+						},
+						{
+							"_type": "marketing_text",
+							"_version": 1,
+							"_key": "former-jumpers",
+							"headline": "Way to go, former Tri-Norse jumpers!",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k10",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k9",
+											"text": "Ivy, Greta, Nathaniel, Finn, Connor, Sean, Ian and Bryce: we are proud of you."
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Members jump all year.",
+							"body": "Membership is $25 a year for you or your whole family, and includes ski jumping and the rest of the park.",
+							"primary_cta_label": "Become a member",
+							"primary_cta_url": "/membership",
+							"secondary_cta_label": "Donate",
+							"secondary_cta_url": "/donate"
+						}
+					]
+				}
+			},
+			{
+				"id": "trails",
+				"slug": "trails",
+				"status": "published",
+				"data": {
+					"title": "Trails",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"centered": true,
+							"headline": "Trails.",
+							"subheadline": "Cross-country ski, snowshoe, hike or ride a fat-tire bike through the woods."
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "loop",
+							"headline": "A loop through the woods.",
+							"body": "A wide-cut trail loops through the woods at the east and west ends of the park. It is just under a mile long.\n\nFor a longer outing, walk the access road to the right of the 5-meter hill to the base of the 55-meter jump. About halfway around the east loop, a sign points to a lookout on the ridge, for the more adventurous.",
+							"points": "Just under a mile\nGroomed for cross-country skiing when there is enough snow\nMini Mudder obstacles along the way in warmer months\nA lookout on the ridge",
+							"image": {
+								"$media": {
+									"file": "media/trail-winter.jpg",
+									"alt": "A snowy trail between tall evergreens at Tri-Norse",
+									"filename": "trail-winter.jpg"
+								}
+							}
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "nordic",
+							"headline": "Nordic Day.",
+							"eyebrow": "Every winter",
+							"body": "Each winter, Nordic Day opens the trails to everyone for free. The inside trails are marked for snowshoeing and hiking, and if there is enough snow, the outer trails are groomed for cross-country skiing. Watch our Facebook page for the date.",
+							"cta_label": "Follow us on Facebook",
+							"cta_url": "https://www.facebook.com/trinorse/",
+							"image": {
+								"$media": {
+									"file": "media/nordic-skiers.jpg",
+									"alt": "Cross-country skiers on a snowy trail in the woods",
+									"filename": "nordic-skiers.jpg"
+								}
+							},
+							"image_first": true
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Use the trails all year.",
+							"body": "Year-round trail access comes with membership: $25 a year for you or your whole family.",
+							"primary_cta_label": "Become a member",
+							"primary_cta_url": "/membership",
+							"secondary_cta_label": "Donate",
+							"secondary_cta_url": "/donate"
+						}
+					]
+				}
+			},
+			{
+				"id": "lodge",
+				"slug": "lodge",
+				"status": "published",
+				"data": {
+					"title": "The lodge",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"centered": true,
+							"headline": "The lodge.",
+							"subheadline": "A warm place to gather between jumps, and a place to hold your own event."
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "inside",
+							"headline": "What's inside.",
+							"body": "Our lodge, the chalet, is where skiers warm up and families gather on event days. It is also full of club history.\n\nWe have limited dates for rentals, such as family gatherings and company events. Members get a discount.",
+							"points": "Fireplace\nTwo restrooms\nConcession stand and kitchen\nBenches, tables and chairs\nA rich history on the walls",
+							"cta_label": "Ask about renting",
+							"cta_url": "mailto:info@trinorse.org?subject=Lodge%20rental",
+							"image": {
+								"$media": {
+									"file": "media/lodge.jpg",
+									"alt": "The Tri-Norse lodge on a sunny winter day, with picnic tables outside",
+									"filename": "lodge.jpg"
+								}
+							}
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Members rent for less.",
+							"body": "Membership is $25 a year and comes with a discount on renting the lodge.",
+							"primary_cta_label": "Become a member",
+							"primary_cta_url": "/membership",
+							"secondary_cta_label": "Donate",
+							"secondary_cta_url": "/donate"
+						}
+					]
+				}
+			},
+			{
+				"id": "membership",
+				"slug": "membership",
+				"status": "published",
+				"data": {
+					"title": "Membership",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"centered": true,
+							"headline": "Become a member.",
+							"subheadline": "Members keep Tri-Norse running, and get the run of the park all year."
+						},
+						{
+							"_type": "marketing_pricing",
+							"_version": 1,
+							"_key": "plan",
+							"headline": "One price for you or your whole family.",
+							"plans": [
+								{
+									"name": "Annual membership",
+									"price": "$25",
+									"period": "a year",
+									"description": "For one person or a whole family.",
+									"features": "Year-round access to the grounds\nSki jumping\nCross-country skiing and snowshoeing\nFat-tire biking\nHiking and hunting\nA discount on renting the lodge",
+									"cta_label": "Download the form",
+									"cta_url": "/forms/tri-norse-membership-form.pdf",
+									"highlighted": true,
+									"badge": ""
+								}
+							]
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "how-to-join",
+							"eyebrow": "How to join",
+							"headline": "Join by mail.",
+							"body": "Print the membership form, fill it in and mail it with your $25 dues. Make checks payable to Tri-Norse Ski Club.\n\nTri-Norse Ski Club\nP.O. Box 1502\nWisconsin Rapids, WI 54495",
+							"cta_label": "Download the form (PDF)",
+							"cta_url": "/forms/tri-norse-membership-form.pdf"
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "what-members-do",
+							"eyebrow": "What members do",
+							"headline": "A volunteer-powered club.",
+							"body": "Members' efforts make every club event possible. Being a member means:",
+							"points": "Paying annual dues\nComing to meetings and events when you can\nHelping with hill and facility prep, and with fundraising",
+							"cta_label": "Other ways to help",
+							"cta_url": "/get-involved"
 						}
 					]
 				}
@@ -1122,44 +1486,50 @@
 						{
 							"_type": "marketing_hero",
 							"_version": 1,
-							"_key": "involved-hero",
+							"_key": "hero",
+							"centered": true,
 							"headline": "Get involved",
-							"subheadline": "Replace this line with the kind of help you need most right now.",
-							"centered": true
+							"subheadline": "Tri-Norse runs on its members and volunteers. Here is how to pitch in."
 						},
 						{
 							"_type": "marketing_features",
 							"_version": 1,
-							"_key": "ways",
-							"headline": "Ways to help.",
+							"_key": "ways-to-help",
+							"eyebrow": "Ways to help",
+							"headline": "Pick what suits you.",
 							"features": [
 								{
-									"icon": "clock",
-									"title": "Volunteer",
-									"description": "Replace this with what volunteers do and how much time it takes."
+									"icon": "users",
+									"title": "Become a member",
+									"description": "$25 a year for you or your whole family. Members get the run of the park and a say in the club."
+								},
+								{
+									"icon": "shield",
+									"title": "Help on prep days",
+									"description": "Help get the hills and trails ready, work at a tournament, or lend a hand at an event."
 								},
 								{
 									"icon": "heart",
-									"title": "Give",
-									"description": "Replace this with what a gift pays for."
+									"title": "Wear the gear",
+									"description": "Tees, hoodies, hats and more. Every purchase supports Tri-Norse Outdoor Park."
 								},
 								{
 									"icon": "bell",
-									"title": "Spread the word",
-									"description": "Replace this with where people can follow and share your work."
+									"title": "Come to an event",
+									"description": "Tri-It days, Nordic Day and the spring egg hunt are posted on our Facebook page."
 								}
 							]
 						},
 						{
 							"_type": "marketing_cta",
 							"_version": 1,
-							"_key": "involved-cta",
+							"_key": "cta",
 							"headline": "Ready to start?",
-							"body": "Tell us how you would like to help and we will be in touch.",
-							"primary_cta_label": "Contact us",
-							"primary_cta_url": "/contact",
-							"secondary_cta_label": "Donate",
-							"secondary_cta_url": "/donate"
+							"body": "Join the club, or tell us how you would like to help and we will be in touch.",
+							"primary_cta_label": "Become a member",
+							"primary_cta_url": "/membership",
+							"secondary_cta_label": "Shop merch",
+							"secondary_cta_url": "https://ink-splash.square.site/tri-norse"
 						}
 					]
 				}
@@ -1174,30 +1544,35 @@
 						{
 							"_type": "marketing_hero",
 							"_version": 1,
-							"_key": "donate-hero",
-							"headline": "Donate",
-							"subheadline": "Replace this line with what a gift makes possible.",
+							"_key": "hero",
 							"centered": true,
+							"headline": "Donate",
+							"subheadline": "Tri-Norse is a volunteer-powered 501(c)(3) nonprofit. Your gift helps keep the hills and trails ready for the next skier.",
 							"primary_cta_label": "Give now",
-							"primary_cta_url": "/contact"
+							"primary_cta_url": "mailto:info@trinorse.org?subject=Donation"
 						},
 						{
 							"_type": "marketing_faq",
 							"_version": 1,
-							"_key": "donate-faq",
+							"_key": "giving-questions",
+							"anchor_id": "giving-questions",
 							"headline": "Giving questions.",
 							"items": [
 								{
 									"question": "How do I give?",
-									"answer": "Replace this with how to give: your online giving link, where to post a cheque, or both. Then point the Give now button above at your giving link."
+									"answer": "Email info@trinorse.org and we will tell you how.\n\nReplace this with your online giving link, or the address to mail a check to. Then point the Give now button above at your giving link."
 								},
 								{
 									"question": "Is my gift tax-deductible?",
-									"answer": "Replace this with your tax status and registration number."
+									"answer": "Tri-Norse Ski Club is a 501(c)(3) nonprofit organization.\n\nReplace this with your EIN (federal tax ID number), so donors can claim their gift."
 								},
 								{
 									"question": "How is my gift used?",
-									"answer": "Replace this with how you spend donations."
+									"answer": "Replace this with how you spend donations, for example hill upkeep, equipment for new jumpers, or the lodge."
+								},
+								{
+									"question": "Are there other ways to support Tri-Norse?",
+									"answer": "Yes. Become a member for $25 a year, help on a prep day, or buy Tri-Norse merch: every purchase supports the park. Find the store at https://ink-splash.square.site/tri-norse"
 								}
 							]
 						}
@@ -1214,10 +1589,10 @@
 						{
 							"_type": "marketing_hero",
 							"_version": 1,
-							"_key": "contact-hero",
+							"_key": "hero",
+							"centered": true,
 							"headline": "Contact us",
-							"subheadline": "Questions, ideas or an offer of help? We would like to hear from you.",
-							"centered": true
+							"subheadline": "Questions, ideas or an offer of help? We would like to hear from you."
 						},
 						{
 							"_type": "marketing_contact",
@@ -1227,9 +1602,37 @@
 								{
 									"icon": "email",
 									"title": "Email",
-									"description": "Replace this address with your own.",
-									"link_label": "hello@example.org",
-									"link_url": "mailto:hello@example.org"
+									"description": "The quickest way to reach us, including lodge rentals.",
+									"link_label": "info@trinorse.org",
+									"link_url": "mailto:info@trinorse.org"
+								},
+								{
+									"icon": "location",
+									"title": "The park",
+									"description": "1001 County Road O\nNekoosa, WI 54457",
+									"link_label": "Get directions",
+									"link_url": "https://www.google.com/maps/search/?api=1&query=1001+County+Road+O,+Nekoosa,+WI+54457"
+								},
+								{
+									"icon": "location",
+									"title": "Mailing address",
+									"description": "Tri-Norse Ski Club\nP.O. Box 1502\nWisconsin Rapids, WI 54495",
+									"link_label": "Membership form",
+									"link_url": "/forms/tri-norse-membership-form.pdf"
+								},
+								{
+									"icon": "chat",
+									"title": "Facebook",
+									"description": "Event dates, snow updates and photos.",
+									"link_label": "Tri-Norse Outdoor Park",
+									"link_url": "https://www.facebook.com/trinorse/"
+								},
+								{
+									"icon": "support",
+									"title": "YouTube",
+									"description": "Videos from the hill.",
+									"link_label": "Watch on YouTube",
+									"link_url": "https://www.youtube.com/channel/UCExHCkYtwW58byY0SkWYEYQ"
 								}
 							]
 						}
@@ -1239,22 +1642,269 @@
 		],
 		"posts": [
 			{
+				"id": "new-merch",
+				"slug": "new-merch",
+				"status": "published",
+				"data": {
+					"title": "New Tri-Norse merch is here",
+					"excerpt": "Looking for Christmas gift ideas? Show your pride and support the park.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k12",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k11",
+									"text": "Looking for Christmas gift ideas? Check out our new Tri-Norse Outdoor Park merch!"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k14",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k13",
+									"text": "There are tees, tanks, long sleeves, crewnecks, hoodies, a fleece vest and jacket, headbands, beanies, bucket hats and tote bags, with apparel and gear for everyone."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k16",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k15",
+									"text": "Every purchase supports Tri-Norse Outdoor Park."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k21",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "l18",
+									"href": "https://ink-splash.square.site/tri-norse"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k17",
+									"text": "Order now from our "
+								},
+								{
+									"_type": "span",
+									"_key": "k19",
+									"text": "online store",
+									"marks": [
+										"l18"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k20",
+									"text": "."
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"$media": {
+							"file": "media/merch-flyer.jpg",
+							"alt": "Flyer: New Tri Norse merch is here. Show your pride, support the park. Shirts, hoodies, hats, a tote bag and more with the Tri Norse Outdoor Park crest.",
+							"filename": "merch-flyer.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "a-look-back",
+				"slug": "a-look-back",
+				"status": "published",
+				"data": {
+					"title": "A look back: Colorama, Nordic Day and the egg hunt",
+					"excerpt": "Highlights from our 2024–25 season of events at the park.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k22",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k23",
+									"text": "Colorama, October 19, 2024"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k25",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k24",
+									"text": "A family-friendly fall day to take in the changing colors around Rome, with vendors, food and live music."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k26",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k27",
+									"text": "Nordic Day, January 18, 2025"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k29",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k28",
+									"text": "The trails were open to everyone for free: the inside trails marked for snowshoeing and hiking, and the outer trails groomed for cross-country skiing when the snow allowed. Kids learned to ski jump at two Tri-It sessions, starting on the 5-meter hill with veteran jumpers. The lodge served food from the concession stand, and the day closed with a 50/50 raffle and basket drawings."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k30",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k31",
+									"text": "Egg Hunt and Breakfast with the Easter Bunny, April 12, 2025"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k33",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k32",
+									"text": "Families started with a pancake, egg and sausage breakfast in the chalet. Then kids hunted for eggs at their own pace, in separate areas by age. The first 100 to find a \"rainbow\" of eggs took home a goodie bag, big Easter baskets went to the raffle winners, and the Easter Bunny stopped by."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k38",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "l35",
+									"href": "https://www.facebook.com/trinorse/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k34",
+									"text": "Watch our "
+								},
+								{
+									"_type": "span",
+									"_key": "k36",
+									"text": "Facebook page",
+									"marks": [
+										"l35"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k37",
+									"text": " for the next events."
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"$media": {
+							"file": "media/k55-sign.jpg",
+							"alt": "The Tri-Norse K55 sign at the top of the big jump, with snow on the landing hill",
+							"filename": "k55-sign.jpg"
+						}
+					}
+				}
+			},
+			{
 				"id": "welcome",
 				"slug": "welcome",
 				"status": "published",
 				"data": {
 					"title": "Welcome to our new website",
-					"excerpt": "This is where we will share news and stories from our work.",
+					"excerpt": "Tri-Norse has a new home online, with everything from the old site and more.",
 					"content": [
 						{
 							"_type": "block",
-							"_key": "k13",
+							"_key": "k40",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"_key": "k14",
-									"text": "This is where we will share news and stories from our work. Check back soon."
+									"_key": "k39",
+									"text": "Welcome to the new website for Tri-Norse Outdoor Park. Here you will find our hills, trails and lodge, how to become a member, and the story of the club."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k45",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "l42",
+									"href": "https://www.facebook.com/trinorse/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k41",
+									"text": "We will share news here. For event dates and snow updates, follow us on "
+								},
+								{
+									"_type": "span",
+									"_key": "k43",
+									"text": "Facebook",
+									"marks": [
+										"l42"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k44",
+									"text": "."
 								}
 							]
 						}

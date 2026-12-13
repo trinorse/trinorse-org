@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PUBLIC_ROUTES } from "../routes";
 
@@ -43,6 +43,8 @@ const anchorsByPage = new Map(
 function resolves(url: string): boolean {
 	const [path = "", anchor] = url.split("#");
 	if (path === "/news") return true;
+	// A download such as /forms/membership.pdf is a file in public/.
+	if (/\.[a-z0-9]+$/i.test(path)) return existsSync(new URL(`../../public${path}`, import.meta.url));
 	if (path.startsWith("/news/")) return posts.some((post) => `/news/${post.slug}` === path);
 	const slug = path === "/" || path === "" ? "home" : path.slice(1);
 	const anchors = anchorsByPage.get(slug);
