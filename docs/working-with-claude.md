@@ -26,7 +26,7 @@ That is all. Claude asks a question or two if it needs to, then shows you a shor
 
 Open the link and look at the pictures.
 
-- **Happy?** Press **Merge pull request**. The live site updates by itself a few minutes later.
+- **Happy?** Press **Ready for review**, then **Merge pull request**. The live site updates by itself a few minutes later.
 - **Not happy?** Tell Claude what to change. It updates the same pull request.
 
 Nothing reaches the live site until you press Merge. Claude cannot press it for you.
@@ -48,7 +48,7 @@ You never need these, but they work:
 | `/edit-content` | Change words or menus on the live site |
 | `/add-block` | Add a new kind of section editors can place on a page |
 | `/done` | The work is finished: check it and open the pull request |
-| `/steward` | After the pull request opens: Claude fixes failed checks and answers review comments until it merges (keeps that session busy for up to a week) |
+| `/steward` | After the pull request opens: Claude fixes failed checks and answers review comments until you merge or close it (up to a week). It never merges for you. Start it in its own window and leave it there; typing `/clear` in that window ends it |
 | `/deploy-cloudflare` | Sort out hosting, the domain or a failed deploy |
 
 ## If something goes wrong

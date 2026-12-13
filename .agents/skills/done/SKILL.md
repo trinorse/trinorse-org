@@ -1,6 +1,6 @@
 ---
 name: done
-description: Take finished work on this branch to a reviewable pull request - run the checks, review the change, take screenshots, commit, push and open a draft PR with a plain-words description. Use when the user says done, ship it, open a PR, or the work is finished. Use this, not Claude Code's built-in /ship.
+description: Take finished work on this branch to a reviewable pull request - run the checks, review the change, take screenshots, commit, push and open a draft PR with a plain-words description. Use when the build is finished and the user asks for the pull request ("ship it", "open a PR", "that's finished"). A bare "done" in reply to a plan or a "Done means" list is not a request for this. Use this, not Claude Code's built-in /ship.
 ---
 
 # Done
