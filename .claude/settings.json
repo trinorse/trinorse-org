@@ -1,16 +1,42 @@
 {
 	"permissions": {
 		"allow": [
+			"Bash(pnpm install --frozen-lockfile)",
+			"Bash(pnpm dev)",
+			"Bash(pnpm exec astro dev stop)",
+			"Bash(pnpm exec astro dev logs)",
 			"Bash(pnpm check)",
 			"Bash(pnpm typecheck)",
 			"Bash(pnpm test)",
 			"Bash(pnpm test:e2e:*)",
 			"Bash(pnpm seed:validate)",
 			"Bash(pnpm screenshots)",
+			"Bash(SHOT_PATHS=* pnpm screenshots)",
 			"Bash(pnpm build)",
 			"Bash(pnpm exec wrangler deploy --dry-run)",
-			"Bash(npx emdash seed --validate:*)"
+			"Bash(npx emdash seed --validate:*)",
+			"Bash(npx emdash whoami:*)",
+			"Bash(npx emdash content get:*)",
+			"Bash(git status:*)",
+			"Bash(git diff:*)",
+			"Bash(git log:*)",
+			"Bash(git fetch:*)",
+			"Bash(gh pr view:*)",
+			"Bash(gh pr list:*)",
+			"Bash(gh pr checks:*)",
+			"Bash(gh run view:*)",
+			"Bash(gh run list:*)"
 		],
-		"deny": ["Read(.dev.vars)", "Read(.dev.vars.*)", "Read(.env)", "Read(.env.*)"]
+		"deny": [
+			"Read(.dev.vars)",
+			"Read(.dev.vars.*)",
+			"Read(.env)",
+			"Read(.env.*)",
+			"Bash(git push --force:*)",
+			"Bash(git push -f:*)",
+			"Bash(gh pr merge:*)",
+			"Bash(pnpm exec wrangler d1 delete:*)",
+			"Bash(pnpm exec wrangler r2 bucket delete:*)"
+		]
 	}
 }
