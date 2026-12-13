@@ -70,12 +70,28 @@ Dark mode keeps one navy page all year; only the accent and glows change.
 
 Two heritage colours sit behind the seasons: **jacket blue** `#417c98` and **lodge wood** `#b7804d`. Use them for colour fields and photos' surroundings, not for text.
 
+### The crest
+
+Each season shows its own crest, in the hero and beside the title on pages without a hero (news, 404). Autumn, spring and summer have their own crest. **Winter uses the plain badge for now. Tri Norse needs to supply a winter crest.** When it arrives, swapping it in is a one-line change to `CRESTS` in `src/utils/season.ts` plus the image files in `public/brand/seasons/` (440 and 880 wide, as avif, webp and jpg). The crest never sits on a navy panel; on the navy dark-mode page it sits on a cream tile.
+
+### The touches
+
+Small drawn details follow the season. All of them are decoration: hidden from screen readers, never clickable, and none holds information.
+
+- **Falling pieces** (snow, petals, sparks, leaves) fall inside the crest's box only, so they never cross words or buttons. Phones get half as many.
+- **Treeline** along the bottom of the hero, standing on the next block.
+- **Corner sprig** in the top corner of the "At the park" style panel (the Features block).
+- **Navy call-to-action panel** gets falling pieces and a strip of ground, with space left so no words sit on the ground.
+- **Season mark**: a tiny season shape before small labels such as "At the park".
+
+With "reduce motion" switched on in a visitor's device, nothing moves; the pieces stay still.
+
 ### How the site picks a season
 
-- By the calendar, with no one touching it.
-- To force one (say, winter after early snow, or autumn held over for a late fall event), set `SEASON` in `wrangler.jsonc` to `winter`, `spring`, `summer` or `autumn` and deploy. Set it back to `auto` after.
+In this order: an address with `?season=winter` (to preview), then **Force season** in the admin (Plugins, Seasons), then the `SEASON` setting in `wrangler.jsonc` (kept as a fallback), then the calendar. The calendar uses Wisconsin time, so a season turns over at midnight there.
+
+- The site does not read the weather. A person decides when the snow counts: set **Force season** to winter, and back to **Auto** later. It shows at once, with no deploy.
 - To see any season without changing anything, add `?season=winter` to an address.
-- The site does not read the weather. A person decides when the snow counts.
 
 ### Email and social posts
 

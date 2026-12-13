@@ -2,6 +2,7 @@
 import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
 import { Image } from "emdash/ui";
 import Prose from "../../components/Prose.astro";
+import SeasonHeader from "../../components/SeasonHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate } from "../../utils/date";
 
@@ -31,17 +32,19 @@ const seo = getSeoMeta(post, {
 	content={{ collection: "posts", id: post.data.id, slug: post.id }}
 >
 	<article class="container section post">
-		<header class="post__header">
-			<a href="/news" class="text-link">All news</a>
-			<h1 class="display post__title" {...post.edit.title}>{post.data.title}</h1>
-			{
-				post.data.publishedAt && (
-					<time class="post__date" datetime={post.data.publishedAt.toISOString()}>
-						{formatDate(post.data.publishedAt)}
-					</time>
-				)
-			}
-		</header>
+		<SeasonHeader>
+			<header class="post__header">
+				<a href="/news" class="text-link">All news</a>
+				<h1 class="display post__title" {...post.edit.title}>{post.data.title}</h1>
+				{
+					post.data.publishedAt && (
+						<time class="post__date" datetime={post.data.publishedAt.toISOString()}>
+							{formatDate(post.data.publishedAt)}
+						</time>
+					)
+				}
+			</header>
+		</SeasonHeader>
 		{
 			post.data.featured_image && (
 				<div class="media post__photo" {...post.edit.featured_image}>

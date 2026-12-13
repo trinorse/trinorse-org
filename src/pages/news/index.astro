@@ -1,6 +1,7 @@
 ---
 import { getEmDashCollection } from "emdash";
 import { Image } from "emdash/ui";
+import SeasonHeader from "../../components/SeasonHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate } from "../../utils/date";
 
@@ -19,9 +20,11 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 <Base title="News" description="News and stories from our work.">
 	<section class="container section">
-		<header class="section-header">
-			<h1 class="display news__title">News</h1>
-		</header>
+		<SeasonHeader>
+			<header class="section-header">
+				<h1 class="display news__title">News</h1>
+			</header>
+		</SeasonHeader>
 		{
 			posts.length === 0 ? (
 				<p class="lead">No news yet. Check back soon.</p>

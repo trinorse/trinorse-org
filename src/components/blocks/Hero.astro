@@ -3,6 +3,8 @@ import { Icon } from "astro-iconset/components";
 import { sanitizeHref } from "emdash";
 import { Image, type BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
+import SeasonCrest from "../SeasonCrest.astro";
+import SeasonTreeline from "../SeasonTreeline.astro";
 
 type HeroBlock = Extract<PageContentBlock, { _type: "marketing_hero" }>;
 type Props = BlockComponentProps<HeroBlock>;
@@ -26,7 +28,8 @@ const secondaryCta =
 	id={anchor_id || undefined}
 	class:list={["hero", { "hero--centered": centered }]}
 >
-	<div class="container">
+	<div class="container hero__grid">
+		<div class="hero__text">
 		{
 			eyebrow && eyebrowUrl && (
 				<a href={eyebrowUrl} class="hero__announce rise">
@@ -59,6 +62,8 @@ const secondaryCta =
 				</div>
 			)
 		}
+		</div>
+		<div class="hero__crest"><SeasonCrest /></div>
 	</div>
 	{
 		image && (
@@ -78,6 +83,7 @@ const secondaryCta =
 			</figure>
 		)
 	}
+	<SeasonTreeline />
 </section>
 
 <style>
@@ -122,10 +128,22 @@ const secondaryCta =
 		margin-block-start: 28px;
 	}
 
+	/* The crest takes the right-hand column from 960px; under that it sits below the buttons. */
+	.hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hero__crest {
+		width: clamp(180px, 52vw, 220px);
+		margin-block-start: 28px;
+		margin-inline-start: auto;
+	}
+
 	.hero__row {
 		--rise-index: 2;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr);
 		align-items: end;
 		gap: 32px;
 		margin-block-start: 36px;
@@ -145,6 +163,12 @@ const secondaryCta =
 		text-align: center;
 	}
 
+	/* Centred hero: the crest sits centred below the text at every width. */
+	.hero--centered .hero__crest {
+		width: clamp(200px, 52vw, 260px);
+		margin-inline: auto;
+	}
+
 	.hero--centered .hero__headline {
 		max-width: 18ch;
 		margin-inline: auto;
@@ -160,11 +184,20 @@ const secondaryCta =
 		justify-content: center;
 	}
 
-	@media (max-width: 960px) {
-		.hero__row {
-			grid-template-columns: minmax(0, 1fr);
+	@media (min-width: 960px) {
+		.hero:not(.hero--centered) .hero__grid {
+			grid-template-columns: minmax(0, 1fr) 420px;
+			column-gap: 48px;
 		}
 
+		.hero:not(.hero--centered) .hero__crest {
+			width: auto;
+			margin-block-start: 0;
+			margin-inline-start: 0;
+		}
+	}
+
+	@media (max-width: 960px) {
 		.hero__media {
 			aspect-ratio: 1;
 		}

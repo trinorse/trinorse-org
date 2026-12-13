@@ -5,6 +5,7 @@ import icon from "astro-iconset";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
+import { seasonsPlugin } from "./src/plugins/seasons/index.ts";
 
 export default defineConfig({
 	output: "server",
@@ -81,6 +82,7 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
+			plugins: [seasonsPlugin()],
 		}),
 	],
 	fonts: [

@@ -3,6 +3,7 @@ import { sanitizeHref } from "emdash";
 import { Image, type BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
 import { toParagraphs } from "../../utils/text";
+import SeasonGround from "../SeasonGround.astro";
 
 type CTABlock = Extract<PageContentBlock, { _type: "marketing_cta" }>;
 type Props = BlockComponentProps<CTABlock>;
@@ -35,6 +36,7 @@ const secondaryCta =
 			<Image image={image} alt="" sizes="(max-width: 960px) 1000px, min(100vw, 1680px)" />
 		</div>
 	)}
+	{!image && <SeasonGround />}
 	<div class="container cta__content">
 		<h2 class="display cta__headline">{headline}</h2>
 		{paragraphs.map((paragraph) => <p class="cta__body">{paragraph}</p>)}
@@ -134,8 +136,18 @@ const secondaryCta =
 		text-align: center;
 	}
 
+	/* The ground strip is 110px tall: 150px of padding keeps words and buttons off it. */
 	.cta--night .cta__content {
-		padding-block: clamp(72px, 8vw, 112px);
+		position: relative;
+		z-index: 1;
+		padding-block: clamp(72px, 8vw, 112px) 150px;
+	}
+
+	/* On a phone, a band of falling pieces sits above the headline */
+	@media (max-width: 719px) {
+		.cta--night .cta__content {
+			padding-block-start: 104px;
+		}
 	}
 
 	.cta--night .cta__headline,

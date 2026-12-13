@@ -1,0 +1,104 @@
+---
+/**
+ * The season's crest with its falling pieces. The box is the "crest zone":
+ * the pieces stay inside it, so they never cross words, buttons or fields.
+ * Which crest shows per season is set in `CRESTS` in src/utils/season.ts.
+ */
+import { CRESTS, seasonForDate } from "../utils/season";
+import { fallingPieces } from "../utils/season-motifs";
+
+interface Props {
+	/** A smaller crest, for pages whose heading sits beside it. */
+	compact?: boolean;
+	/** "eager" for a crest above the fold. Never high fetch priority: the hero photo is the LCP. */
+	loading?: "eager" | "lazy";
+}
+
+const { compact = false, loading = "eager" } = Astro.props;
+const season = Astro.locals.season ?? seasonForDate(new Date());
+const crest = CRESTS[season];
+const src = `/brand/seasons/${crest.file}`;
+const sizes = compact ? "(min-width: 960px) 220px, 200px" : "(min-width: 960px) 420px, 200px";
+const srcset = (ext: string) => `${src}-440.${ext} 440w, ${src}-880.${ext} 880w`;
+---
+
+<div class:list={["season-zone", { "season-zone--compact": compact }]}>
+	<div class="tn-layer" aria-hidden="true" set:html={fallingPieces(season, "hero")} />
+	<div class="season-crest">
+		<picture>
+			<source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+			<source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
+			<img
+				src={`${src}-440.jpg`}
+				srcset={srcset("jpg")}
+				sizes={sizes}
+				width="440"
+				height="440"
+				alt={crest.alt}
+				loading={loading}
+				decoding="async"
+			/>
+		</picture>
+	</div>
+</div>
+
+<style>
+	.season-zone {
+		--crest-size: 420px;
+		position: relative;
+		width: 100%;
+		aspect-ratio: 1;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.season-zone--compact {
+		--crest-size: 220px;
+	}
+
+	.season-crest {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+	}
+
+	.season-crest picture {
+		display: block;
+		width: min(100%, var(--crest-size));
+		aspect-ratio: 1;
+	}
+
+	.season-crest img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		/* The crest has a white ground; multiply lets the page colour show through. */
+		mix-blend-mode: multiply;
+		/* The ground is a hair off white; lift it so no faint square shows. */
+		filter: brightness(1.06);
+	}
+
+	/* On the navy page the crest sits on a cream tile, never a white box. */
+	:global(:root.dark) .season-crest picture {
+		border-radius: 28px;
+		background: #f7f2e5;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not(.light)) .season-crest picture {
+			border-radius: 28px;
+			background: #f7f2e5;
+		}
+	}
+
+	/* From 960px the zone fills the column it is given, and the crest centres in it. */
+	@media (min-width: 960px) {
+		.season-zone {
+			height: 100%;
+			min-height: var(--crest-size);
+			aspect-ratio: auto;
+		}
+	}
+</style>

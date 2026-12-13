@@ -1,0 +1,25 @@
+---
+/** A row of trees along the bottom of the hero, 130px tall and edge to edge. */
+import { seasonForDate } from "../utils/season";
+import { treeline } from "../utils/season-motifs";
+
+const season = Astro.locals.season ?? seasonForDate(new Date());
+---
+
+<div class="season-treeline" aria-hidden="true" set:html={treeline(season)} />
+
+<style>
+	.season-treeline {
+		height: 130px;
+		overflow: hidden;
+		pointer-events: none;
+		/* The trees stand on the top edge of the next block: cancel the gap between blocks. */
+		margin-block-end: calc(var(--section-space) / -2);
+	}
+
+	.season-treeline :global(svg) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+</style>

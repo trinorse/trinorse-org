@@ -4,22 +4,68 @@ export type Season = (typeof SEASONS)[number];
 const isSeason = (value: unknown): value is Season =>
 	typeof value === "string" && (SEASONS as readonly string[]).includes(value);
 
-/** The season for a date in the northern half of the world: Dec-Feb is winter. */
+/** The park's clock. A season turns over at midnight in Wisconsin, not in London. */
+export const SEASON_TIME_ZONE = "America/Chicago";
+
+const monthFormat = new Intl.DateTimeFormat("en-US", {
+	timeZone: SEASON_TIME_ZONE,
+	month: "numeric",
+});
+
+/** The season for a date: Dec-Feb winter, Mar-May spring, Jun-Aug summer, Sep-Nov autumn. */
 export function seasonForDate(date: Date): Season {
-	const month = date.getUTCMonth();
-	if (month === 11 || month <= 1) return "winter";
-	if (month <= 4) return "spring";
-	if (month <= 7) return "summer";
+	const month = Number(monthFormat.format(date)); // 1 to 12
+	if (month === 12 || month <= 2) return "winter";
+	if (month <= 5) return "spring";
+	if (month <= 8) return "summer";
 	return "autumn";
+}
+
+interface SeasonChoices {
+	/** The ?season= address, used to preview a season. */
+	preview?: unknown;
+	/** The "Force season" setting in the admin (Plugins > Seasons). */
+	forced?: unknown;
+	/** The SEASON var in wrangler.jsonc, kept as a fallback. */
+	fallback?: unknown;
 }
 
 /**
  * The season the site wears. The first valid choice wins, in this order:
- * `preview` (the ?season= address), `override` (the SEASON setting in
- * wrangler.jsonc), then the calendar. Anything else, such as "auto", is ignored.
+ * the ?season= preview, the admin "Force season" setting, the SEASON var in
+ * wrangler.jsonc, then the calendar. Anything else, such as "auto", is ignored.
  */
-export function resolveSeason(date: Date, override?: unknown, preview?: unknown): Season {
-	if (isSeason(preview)) return preview;
-	if (isSeason(override)) return override;
+export function resolveSeason(date: Date, { preview, forced, fallback }: SeasonChoices = {}): Season {
+	for (const choice of [preview, forced, fallback]) {
+		if (isSeason(choice)) return choice;
+	}
 	return seasonForDate(date);
 }
+
+export interface Crest {
+	/** File name stem in /brand/seasons/, without size or extension. */
+	file: string;
+	alt: string;
+}
+
+/**
+ * The crest each season shows. Winter uses the plain badge until Tri Norse
+ * supplies a winter crest: swapping it in is a one-line change here (plus
+ * adding the image files in public/brand/seasons/, 440 and 880 wide, as avif,
+ * webp and jpg).
+ */
+export const CRESTS: Record<Season, Crest> = {
+	winter: { file: "tri-norse-badge", alt: "Tri Norse Outdoor Park badge" },
+	spring: {
+		file: "tri-norse-crest-spring",
+		alt: "Tri Norse crest for spring: shield with skier, trail, flowers and bike",
+	},
+	summer: {
+		file: "tri-norse-crest-summer",
+		alt: "Tri Norse crest for summer: shield with skier, lake, tent, campfire and dog",
+	},
+	autumn: {
+		file: "tri-norse-crest-autumn",
+		alt: "Tri Norse crest for autumn: shield with skier, falling leaves, boots and campfire",
+	},
+};
