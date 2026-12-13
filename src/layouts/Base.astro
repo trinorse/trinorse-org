@@ -87,6 +87,8 @@ const wordmarkLength = [...siteTitle].length;
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-display" preload={[{ style: "normal" }]} />
 		<script is:inline>
@@ -118,7 +120,10 @@ const wordmarkLength = [...siteTitle].length;
 								class="nav__logo-img"
 							/>
 						) : (
-							siteTitle
+							<>
+								<img src="/brand/tri-norse-shield.png" alt="" width="200" height="192" class="nav__mark" />
+								<span>{siteTitle}</span>
+							</>
 						)
 					}
 				</a>
@@ -206,7 +211,10 @@ const wordmarkLength = [...siteTitle].length;
 										class="footer__logo-img"
 									/>
 								) : (
-									siteTitle
+									<>
+										<img src="/brand/tri-norse-shield.png" alt="" width="200" height="192" class="footer__mark" />
+										<span>{siteTitle}</span>
+									</>
 								)
 							}
 						</a>
@@ -621,6 +629,7 @@ const wordmarkLength = [...siteTitle].length;
 
 				.section-headline {
 					font-family: var(--font-display);
+					text-transform: var(--display-transform);
 					font-size: var(--font-size-h2);
 					font-weight: var(--font-weight-display);
 					line-height: var(--leading-snug);
@@ -657,6 +666,7 @@ const wordmarkLength = [...siteTitle].length;
 
 				.display {
 					font-family: var(--font-display);
+					text-transform: var(--display-transform);
 					font-weight: var(--font-weight-display);
 					line-height: var(--leading-snug);
 					letter-spacing: var(--tracking-snug);
@@ -988,14 +998,32 @@ const wordmarkLength = [...siteTitle].length;
 			}
 
 			.nav__logo {
+				display: flex;
+				align-items: center;
+				gap: 10px;
 				min-width: 0;
 				overflow: hidden;
 				font-family: var(--font-display);
 				font-size: 28px;
+				font-weight: var(--font-weight-display);
 				line-height: 1.2;
-				letter-spacing: -0.01em;
-				text-overflow: ellipsis;
+				letter-spacing: var(--tracking-wordmark);
+				text-transform: var(--display-transform);
 				white-space: nowrap;
+			}
+
+			.nav__logo span {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			/* The built-in shield mark, shown until a logo is set in Settings */
+			.nav__mark,
+			.footer__mark {
+				flex: none;
+				width: auto;
+				height: 36px;
 			}
 
 			.nav__logo-img {
@@ -1114,11 +1142,15 @@ const wordmarkLength = [...siteTitle].length;
 			}
 
 			.footer__logo {
-				display: inline-block;
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
 				font-family: var(--font-display);
 				font-size: 28px;
+				font-weight: var(--font-weight-display);
 				line-height: 1;
-				letter-spacing: -0.01em;
+				letter-spacing: var(--tracking-wordmark);
+				text-transform: var(--display-transform);
 			}
 
 			.footer__logo-img {
@@ -1222,9 +1254,11 @@ const wordmarkLength = [...siteTitle].length;
 				margin-bottom: -0.2em;
 				font-family: var(--font-display);
 				/* About 0.35em per letter, so 250vw / letters keeps a long title within the page */
-				font-size: min(clamp(128px, 27vw, 440px), 250vw / var(--wordmark-length, 6));
+				font-size: min(clamp(128px, 27vw, 440px), var(--wordmark-fit) / var(--wordmark-length, 6));
+				font-weight: var(--font-weight-display);
 				line-height: 0.8;
-				letter-spacing: -0.045em;
+				letter-spacing: var(--tracking-wordmark-giant);
+				text-transform: var(--display-transform);
 				text-align: center;
 				white-space: nowrap;
 				color: transparent;

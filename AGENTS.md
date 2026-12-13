@@ -73,7 +73,7 @@ The Trinorse website, built from EmDash's marketing template: pages made of modu
 - Four menus: `primary` (the header links), plus `footer_product`, `footer_company`, and `footer_support` (the three footer columns, seeded with the labels Trinorse, Take part, and Contact). A `primary` item with the CSS class `button` renders as a header button instead of a link (the seeded Donate item); on narrow screens only the first button stays in the header and the rest move into the menu. Each footer column's heading is its menu's label. Only the `button` class has an effect. Change menu labels and item classes in the admin's menu editor: the pencil button next to a menu's title renames it, and an item's **CSS classes** field sets its classes. The MCP `menu_update` and `menu_set_items` tools change them too. Applying the seed to an existing site doesn't rename menus that already exist.
 - The seeded copy is placeholder text that starts "Replace this". It states no facts about Trinorse; keep it that way until the organisation supplies them.
 
-Site settings have `title` and `tagline`. The title renders as the serif wordmark in the header and footer (a logo set in site settings replaces it there) and as the giant cropped wordmark at the bottom of every page; an empty title shows "My Site". The tagline renders in the footer when set.
+Site settings have `title` and `tagline`. The title renders as the Oswald wordmark beside the shield in the header and footer (a logo set in site settings replaces it there) and as the giant cropped wordmark at the bottom of every page; an empty title shows "My Site". The tagline renders in the footer when set.
 
 Each page's meta description is its SEO panel description, else the subheadline of its first hero, else the tagline. Its share image is the SEO panel image, else the first hero's photo, else the default social image from site settings. The home page is titled after the site unless its SEO panel sets a title. Browser titles join the page and site titles with the title separator from Settings › SEO, which the seed sets to an em dash (also the default when it's unset).
 
@@ -118,16 +118,20 @@ Constraints worth remembering:
 
 ## Visual character
 
-The palette is warm and neutral: an off-white canvas (`--color-bg`), white surfaces (`--color-surface`), a sunken tone (`--color-sunken`) for panels and icon tiles, and near-black ink (`--color-text`) with secondary (`--color-text-secondary`) and muted (`--color-muted`) steps. `--color-brand` is the ink too -- it fills the primary buttons. The only accent colour is a daylight amber, `--color-accent`, kept to one small mark: the featured testimonial's quote mark. The night tone (`--color-night`, `--color-on-night`) sets the stats panel, the highlighted pricing plan, and a call to action without a photo. Dark mode inverts the scale.
+This is the Tri Norse Outdoor Park brand, taken from the crest and the merch flyer. `docs/design-system.md` has the full table of colours, type and logo rules; read it before any visual change.
 
-Typography pairs **Instrument Serif** on `--font-display` with **Inter** on `--font-body`. The serif, in its single 400 weight, sets the hero headline (`--font-size-display`), section headlines (`.section-headline`, `--font-size-h2`), the featured testimonial, stat values, prices, the call to action headline, and the wordmarks. Inter sets everything else; `--font-heading` is Inter at weight 500 for card titles and other small headings. Section headlines are often two-tone: `.section-headline__muted` mutes a trailing sentence inside the same `h2`.
+The palette: a cream canvas (`--color-bg`), paper surfaces (`--color-surface`), a sand tone (`--color-sunken`) for panels and icon tiles, and navy ink (`--color-text`) with secondary (`--color-text-secondary`) and muted (`--color-muted`) steps. `--color-brand` is the shield red -- it fills the primary buttons and colours links. The accent is pine green, `--color-accent`, kept to one small mark: the featured testimonial's quote mark. The night tone (`--color-night`, `--color-on-night`) is navy and sets the stats panel, the highlighted pricing plan, and a call to action without a photo. Dark mode is a navy canvas with cream ink.
+
+Typography pairs **Oswald** on `--font-display` with **Inter** on `--font-body`. Oswald, at weight 600 and in upper case (`--display-transform`), sets the hero headline (`--font-size-display`), section headlines (`.section-headline`, `--font-size-h2`), stat values, prices, the call to action headline, and the wordmarks. Inter sets everything else; `--font-heading` is Inter at weight 600 for card titles and other small headings. Section headlines are often two-tone: `.section-headline__muted` mutes a trailing sentence inside the same `h2`.
+
+The header and footer show the shield (`public/brand/tri-norse-shield.png`) beside the site title until an editor sets a logo in site settings.
 
 Structure comes from whitespace, rounded surfaces, and soft shadows. There are no hairline rules between sections, no bordered grids, and no divided lists. The recurring devices are:
 
 - A floating glass header: a sticky, rounded pill inset from the viewport edge, translucent with a backdrop blur. At 960px and narrower, its links move into a dropdown menu.
 - Sheets: rounded panels that run almost edge to edge (`.sheet`). The Features block sits on a sunken sheet with a warm daylight glow (`.sheet--sunken`), the Stats block on a night sheet with a dusk glow (`.sheet--night`), and the hero photo and a call to action with an image are photo sheets.
 - Glass caption chips on photos (`.media-chip`), driven by `image_caption`.
-- A slow logo marquee, and a giant cropped serif wordmark at the bottom of the footer.
+- A slow logo marquee, and a giant cropped wordmark at the bottom of the footer.
 
 Motion is CSS only and switches off under `prefers-reduced-motion: reduce`: a staggered entrance on the hero (`.rise`), a scroll-linked zoom as photos come into view (`.settle`, only where `animation-timeline: view()` is supported), and the marquee.
 
@@ -141,7 +145,7 @@ Colours are defined with `light-dark(<light>, <dark>)`, so each token carries bo
 
 To give the site a brand colour, set `--color-brand` and `--color-on-brand` together: `--color-on-brand` defaults to near-black in dark mode, to sit on the light ink brand. `--color-brand-strong`, the primary button hover, is mixed from `--color-brand` and follows it.
 
-Webfonts are configured in `astro.config.mjs` under `fonts:`. Inter is bound to `cssVariable: "--font-body"` (weights 400 to 700) and Instrument Serif to `cssVariable: "--font-display"` (weight 400, normal and italic). To swap a face, change the `name:` of its entry. DM Serif Display, Newsreader, and Fraunces work as display replacements; Geist, Plus Jakarta Sans, Manrope, and DM Sans work for the body. For a system font, or a separate face for small headings, override `--font-body` / `--font-heading` in `theme.css`.
+Webfonts are configured in `astro.config.mjs` under `fonts:`. Inter is bound to `cssVariable: "--font-body"` (weights 400 to 700) and Oswald to `cssVariable: "--font-display"` (weights 500 to 700). To swap a face, change the `name:` of its entry. Bebas Neue, Anton, and Barlow Condensed work as display replacements; Geist, Plus Jakarta Sans, Manrope, and DM Sans work for the body. For a system font, or a separate face for small headings, override `--font-body` / `--font-heading` in `theme.css`.
 
 `Base.astro` defines the shared classes every block uses. Use them in new blocks rather than restyling per block:
 
@@ -161,7 +165,7 @@ CSS variables worth knowing (see `tokens.css` for the full list):
 - `--glass-bg`, `--chip-bg`, `--chip-text` -- the header pill and caption chips
 - `--glow-daylight`, `--glow-dusk` -- the radial glows on sunken and night sheets
 - `--shadow-card`, `--shadow-card-hover`, `--shadow-glass`
-- `--font-body`, `--font-display`, `--font-heading`, `--font-weight-heading` (500), `--font-weight-display` (400)
+- `--font-body`, `--font-display`, `--font-heading`, `--font-weight-heading` (600), `--font-weight-display` (600), `--display-transform` (uppercase)
 - `--font-size-display` (hero headline), `--font-size-h2` (section headlines)
 - `--wide-width` (1200px container), `--gutter`, `--sheet-inset`, `--sheet-max` (1680px), `--section-space`
 - `--radius-sm` (8px), `--radius` (12px), `--radius-lg` (18px), `--radius-xl` (22px, cards), `--radius-media` (28px, photos), `--radius-sheet`, `--radius-full`
@@ -179,6 +183,7 @@ To re-brand, the highest-leverage moves are:
 - Don't write stock SaaS copy: "Build products people actually want", "Elevate your workflow", "The all-in-one platform for modern teams". These are placeholders. Write what the product actually does, for whom, with one specific outcome.
 - Don't draw structure with lines: no hairline rules between sections, bordered logo or feature grids, or divided stats, FAQ rows, and checklists. Space, cards, and sheets separate content in this design.
 - Don't spread the accent colour onto buttons, panels, or headlines. It marks the quote mark; on everything, it stops signalling.
+- Don't redraw or recolour the shield, and don't set text in ember orange: it fails contrast on cream.
 - Don't use stock portraits for fictional people. Leave testimonial avatars empty so initials show, and add photos only of real customers who agreed to be quoted.
 - Don't ship more than three pricing tiers. Three is the default for a reason -- more makes choice harder, not easier -- and the pricing block allows no more.
 - Don't put sentences in stat values. A value is a short figure (`23%`, `4,800`, `9 mo`); the label carries the explanation.

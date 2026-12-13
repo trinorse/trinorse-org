@@ -1,35 +1,117 @@
 /*
-  theme.css -- your theme overrides. This is the file to edit to
-  retheme the site.
+  theme.css -- the Tri Norse Outdoor Park brand.
 
-  Every design token lives in src/styles/tokens.css (colors, glows,
-  type scale, spacing, layout, radii, shadows) with its default value.
-  Override any of them here: declarations in this file are unlayered,
-  so they always beat the @layer base defaults in tokens.css.
+  This file overrides the defaults in src/styles/tokens.css. Declarations
+  here are unlayered, so they always beat the @layer base defaults.
+  docs/design-system.md explains every choice below in plain words.
 
-  Colors are defined with light-dark(). Overriding with a plain color
-  changes light and dark mode at once; use light-dark(<light>, <dark>)
-  to set different values per mode.
+  The palette comes from the Tri Norse crest and the merch flyer:
 
-  Ink is the brand: --color-brand follows --color-text. To give the
-  buttons a color, set --color-brand and --color-on-brand together.
-  --color-accent colors the featured testimonial's quote mark. Set
-  --glow-daylight or --glow-dusk to none for flat panels.
+    Navy   #172741  the shield outline and the wordmark; all text
+    Red    #b3291d  the shield; buttons and links
+    Pine   #2f5132  the trees; the small accent
+    Cream  #f7f2e5  the flyer paper; the page canvas
+    Ember  #e88c27  the autumn leaves; glows only, never text
 
-  Webfonts are loaded in astro.config.mjs (--font-body for text,
-  --font-display for headlines). Swap the loaded fonts there; use
-  overrides here for system fonts or a separate face for card titles.
+  Colors use light-dark(<light>, <dark>). Every text pair below meets
+  WCAG AA (4.5:1) in both modes.
 
-  Example:
-
-  :root {
-    --color-brand: light-dark(#14532d, #bbf7d0);
-    --color-on-brand: light-dark(#f0fdf4, #052e16);
-    --color-accent: light-dark(#15803d, #4ade80);
-    --glow-daylight: none;
-    --radius-sheet: 16px;
-  }
+  Webfonts are loaded in astro.config.mjs: Oswald on --font-display for
+  headlines, Inter on --font-body for text.
 */
 
 :root {
+	/* Canvas and surfaces */
+	--color-bg: light-dark(#f7f2e5, #0e1826);
+	--color-surface: light-dark(#fffdf8, #162438);
+	--color-sunken: light-dark(#ece4d0, #1b2c44);
+
+	/* Ink: navy, never black */
+	--color-text: light-dark(#172741, #f5f0e3);
+	--color-text-secondary: light-dark(#46536a, #b8c0cd);
+	--color-muted: light-dark(#586275, #929db0);
+	--color-border: light-dark(rgb(23 39 65 / 0.1), rgb(245 240 227 / 0.1));
+	--color-border-strong: light-dark(rgb(23 39 65 / 0.2), rgb(245 240 227 / 0.2));
+
+	/* Brand: shield red on buttons and links */
+	--color-brand: light-dark(#b3291d, #f0806c);
+	--color-on-brand: light-dark(#fdf9ee, #1c0b08);
+	--color-brand-soft: var(--color-text-secondary);
+
+	/* Accent: pine green, for small marks only */
+	--color-accent: light-dark(#2f5132, #8fc79a);
+	--color-danger: light-dark(#b3291d, #f0806c);
+
+	/* Night panels: navy */
+	--color-night: light-dark(#172741, #1b2c44);
+	--color-on-night: #f5f0e3;
+	--color-on-night-muted: rgb(245 240 227 / 0.68);
+
+	/* Frosted glass: the header and photo captions */
+	--glass-bg: light-dark(rgb(255 253 248 / 0.8), rgb(22 36 56 / 0.76));
+	--chip-bg: light-dark(rgb(247 242 229 / 0.82), rgb(14 24 38 / 0.74));
+	--chip-text: light-dark(#172741, #f5f0e3);
+
+	/* Glows: ember on the sunken panel, ember and pine on the navy panel */
+	--glow-daylight:
+		radial-gradient(
+			60% 70% at 100% 0%,
+			light-dark(rgb(232 140 39 / 0.22), rgb(232 140 39 / 0.08)),
+			transparent 70%
+		),
+		radial-gradient(
+			40% 50% at 0% 100%,
+			light-dark(rgb(255 253 248 / 0.7), rgb(255 255 255 / 0.02)),
+			transparent 70%
+		);
+	--glow-dusk:
+		radial-gradient(55% 90% at 88% 0%, rgb(201 38 29 / 0.3), transparent 65%),
+		radial-gradient(45% 70% at 0% 100%, rgb(47 81 50 / 0.45), transparent 70%);
+
+	/* Type: Oswald, bold and upper case, for headlines */
+	--font-weight-display: 600;
+	--font-weight-heading: 600;
+	--display-transform: uppercase;
+	--font-size-display: clamp(46px, 7.2vw, 104px);
+	--font-size-h2: clamp(34px, 4vw, 54px);
+	--leading-tight: 1;
+	--leading-snug: 1.08;
+	--tracking-tight: 0;
+	--tracking-snug: 0;
+	--tracking-wordmark: 0.02em;
+	--tracking-wordmark-giant: 0;
+	--wordmark-fit: 170vw;
+
+	/* Shape: a little squarer, to sit with the shield */
+	--radius-xl: 16px;
+	--radius-media: 20px;
+	--radius-sheet: clamp(16px, 1.8vw, 24px);
+}
+
+/*
+  Light values for browsers without light-dark() (Safari < 17.5,
+  Chrome < 123). Must mirror the light values above.
+*/
+@supports not (color: light-dark(#000, #fff)) {
+	:root {
+		--color-bg: #f7f2e5;
+		--color-surface: #fffdf8;
+		--color-sunken: #ece4d0;
+		--color-text: #172741;
+		--color-text-secondary: #46536a;
+		--color-muted: #586275;
+		--color-border: rgb(23 39 65 / 0.1);
+		--color-border-strong: rgb(23 39 65 / 0.2);
+		--color-brand: #b3291d;
+		--color-on-brand: #fdf9ee;
+		--color-accent: #2f5132;
+		--color-danger: #b3291d;
+		--color-night: #172741;
+		--glass-bg: rgb(255 253 248 / 0.8);
+		--chip-bg: rgb(247 242 229 / 0.82);
+		--chip-text: #172741;
+		--glow-daylight:
+			radial-gradient(60% 70% at 100% 0%, rgb(232 140 39 / 0.22), transparent 70%),
+			radial-gradient(40% 50% at 0% 100%, rgb(255 253 248 / 0.7), transparent 70%);
+	}
 }
