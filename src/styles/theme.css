@@ -24,6 +24,9 @@
 */
 
 :root {
+	/* Light only: the site has no dark mode, whatever the phone or computer is set to */
+	color-scheme: light;
+
 	/* Canvas and surfaces */
 	--color-bg: light-dark(#f7f2e5, #0e1826);
 	--color-surface: light-dark(#fffdf8, #162438);
