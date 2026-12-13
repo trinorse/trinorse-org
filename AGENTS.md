@@ -125,6 +125,8 @@ The palette: a cream canvas (`--color-bg`), paper surfaces (`--color-surface`), 
 
 Typography pairs **Oswald** on `--font-display` with **Inter** on `--font-body`. Oswald, at weight 600 and in upper case (`--display-transform`), sets the hero headline (`--font-size-display`), section headlines (`.section-headline`, `--font-size-h2`), stat values, prices, the call to action headline, and the wordmarks. Inter sets everything else; `--font-heading` is Inter at weight 600 for card titles and other small headings. Section headlines are often two-tone: `.section-headline__muted` mutes a trailing sentence inside the same `h2`.
 
+The brand has a fixed core (navy, shield red, the shield, the fonts) and a seasonal layer. `Base.astro` puts `data-season` on `<html>` (`winter`, `spring`, `summer`, `autumn`) from the calendar via `src/utils/season.ts`; the `SEASON` var in `wrangler.jsonc` forces one, and `?season=` previews one. Each season overrides only `--color-bg`, `--color-sunken`, `--color-accent` and the two glows in `theme.css`. Never make a season change text, brand or night colours, and check contrast on the season's panel tint when adding one.
+
 The header and footer show the shield (`public/brand/tri-norse-shield.png`) beside the site title until an editor sets a logo in site settings.
 
 Structure comes from whitespace, rounded surfaces, and soft shadows. There are no hairline rules between sections, no bordered grids, and no divided lists. The recurring devices are:
