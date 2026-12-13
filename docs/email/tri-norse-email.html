@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  Tri Norse email template. Rules: docs/email-design.md.
+
+  HOW TO USE
+  1. Paste this whole file into your mail tool's "custom HTML" or "code your own" editor.
+  2. Swap the three SEASON colours below (find and replace each hex value).
+  3. Replace every line that starts "Replace this".
+  4. Upload your photo to the mail tool and put its address where it says PHOTO-ADDRESS.
+
+  SEASON      PAGE      PANEL     ACCENT
+  Winter      #f3f5f4   #e3e9ec   #2c6682   (this file as it stands)
+  Spring      #f6f4e4   #e8ecd4   #3d7335
+  Summer      #f7f2e5   #ece4d0   #2f5132
+  Autumn      #f7f2e5   #ece4d0   #9a4a12
+
+  NEVER CHANGE: navy #172741, shield red #b3291d, button text #fdf9ee, paper #fffdf8.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Replace this with the subject line</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 0; }
+  img { border: 0; display: block; max-width: 100%; height: auto; }
+  @media (max-width: 620px) {
+    .wrap { width: 100% !important; }
+    .pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .h1 { font-size: 32px !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f5f4;">
+<div style="display:none; max-height:0; overflow:hidden;">Replace this with one line that shows beside the subject in the inbox.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f5f4" style="background-color:#f3f5f4;">
+<tr><td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+
+    <!-- Season strip -->
+    <tr><td height="6" bgcolor="#2c6682" style="height:6px; line-height:6px; font-size:0; background-color:#2c6682;">&nbsp;</td></tr>
+
+    <!-- Header: shield and name -->
+    <tr><td class="pad" bgcolor="#fffdf8" style="background-color:#fffdf8; padding:20px 32px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="padding-right:12px;"><a href="https://trinorse.org"><img src="https://beta.trinorse.org/brand/tri-norse-shield.png" width="46" height="44" alt="Tri Norse shield"></a></td>
+        <td style="font-family:Oswald,'Arial Narrow',Impact,Arial,sans-serif; font-size:24px; line-height:1; font-weight:600; letter-spacing:0.5px; color:#172741; text-transform:uppercase;">Tri Norse</td>
+      </tr></table>
+    </td></tr>
+
+    <!-- Photo: the park, this season. 1200 x 600 pixels. -->
+    <tr><td bgcolor="#e3e9ec" style="background-color:#e3e9ec;">
+      <img src="PHOTO-ADDRESS" width="600" alt="Replace this with what the photo shows" style="width:100%; max-width:600px;">
+    </td></tr>
+
+    <!-- Message -->
+    <tr><td class="pad" bgcolor="#fffdf8" style="background-color:#fffdf8; padding:36px 32px 8px 32px;">
+      <p style="margin:0 0 10px 0; font-family:Inter,Arial,Helvetica,sans-serif; font-size:13px; line-height:1.4; font-weight:bold; color:#2c6682;">Replace this with a two-word label</p>
+      <h1 class="h1" style="margin:0 0 16px 0; font-family:Oswald,'Arial Narrow',Impact,Arial,sans-serif; font-size:40px; line-height:1.08; font-weight:600; color:#172741; text-transform:uppercase;">Replace this with a short headline</h1>
+      <p style="margin:0 0 16px 0; font-family:Inter,Arial,Helvetica,sans-serif; font-size:16px; line-height:1.6; color:#172741;">Replace this with the message. Two or three short paragraphs. Say what is happening, when, and what you want the reader to do.</p>
+    </td></tr>
+
+    <!-- The one red button -->
+    <tr><td class="pad" bgcolor="#fffdf8" style="background-color:#fffdf8; padding:8px 32px 36px 32px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#b3291d" style="background-color:#b3291d; border-radius:999px;">
+          <a href="https://trinorse.org" style="display:inline-block; padding:14px 28px; font-family:Inter,Arial,Helvetica,sans-serif; font-size:16px; line-height:1.2; font-weight:bold; color:#fdf9ee; text-decoration:none;">Replace this button</a>
+        </td>
+      </tr></table>
+    </td></tr>
+
+    <!-- Panel: one extra item. Delete this row if you do not need it. -->
+    <tr><td class="pad" bgcolor="#e3e9ec" style="background-color:#e3e9ec; padding:24px 32px;">
+      <p style="margin:0 0 6px 0; font-family:Inter,Arial,Helvetica,sans-serif; font-size:16px; line-height:1.4; font-weight:bold; color:#172741;">Replace this with a second item</p>
+      <p style="margin:0; font-family:Inter,Arial,Helvetica,sans-serif; font-size:15px; line-height:1.6; color:#172741;">Replace this with one or two lines. <a href="https://trinorse.org" style="color:#b3291d; text-decoration:underline;">Replace this link</a></p>
+    </td></tr>
+
+    <!-- Footer: navy, always -->
+    <tr><td class="pad" bgcolor="#172741" style="background-color:#172741; padding:28px 32px;">
+      <p style="margin:0 0 8px 0; font-family:Oswald,'Arial Narrow',Impact,Arial,sans-serif; font-size:18px; line-height:1.2; font-weight:600; color:#f5f0e3; text-transform:uppercase;">Tri Norse Outdoor Park</p>
+      <p style="margin:0 0 8px 0; font-family:Inter,Arial,Helvetica,sans-serif; font-size:13px; line-height:1.6; color:#f5f0e3;">Replace this with the mailing address.</p>
+      <p style="margin:0; font-family:Inter,Arial,Helvetica,sans-serif; font-size:13px; line-height:1.6; color:#f5f0e3;">You get this email because you signed up at trinorse.org. <a href="UNSUBSCRIBE-ADDRESS" style="color:#f5f0e3; text-decoration:underline;">Unsubscribe</a></p>
+    </td></tr>
+
+  </table>
+
+</td></tr>
+</table>
+</body>
+</html>

@@ -79,20 +79,9 @@ Two heritage colours sit behind the seasons: **jacket blue** `#417c98` and **lod
 
 ### Email and social posts
 
-Use the same two layers. Email cannot read the site's settings, so copy the hex values.
+Email uses the same two layers: the shield, navy text, one red button and a navy footer stay fixed; a top strip, the background, a panel and the photo follow the season.
 
-| Part of the email | Colour |
-| --- | --- |
-| Top band, with the shield | Navy `#172741` |
-| Background | The season's page colour |
-| Text | Navy `#172741` |
-| Button | Shield red `#b3291d`, cream text `#fdf9ee` |
-| One strip or rule under the top band | The season's accent |
-| Photo | The park, this season |
-
-- One red button per email.
-- Headlines: Oswald where the mail tool allows web fonts; otherwise Impact or Arial Narrow Bold, upper case. Text: Inter, otherwise Arial.
-- Change the season's colours and the photo together, on the same day the site changes.
+The full guide is `docs/email-design.md`. It works for any mail tool. A ready template is at `docs/email/tri-norse-email.html`.
 
 ## Type
 
