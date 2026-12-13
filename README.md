@@ -8,7 +8,8 @@ The website for Trinorse. Editors change pages and news in a browser; nothing he
 | --- | --- |
 | Change words, photos, menus or post news | [Editor guide](docs/editor-guide.md) |
 | Put the site on Cloudflare, or connect the domain | [Deploy guide](docs/deploy.md) |
-| Change how the site looks or works | [Developing](#developing), below |
+| Change how the site looks or works, without coding | [Working with Claude](docs/working-with-claude.md) |
+| Change the code yourself | [Developing](#developing), below |
 
 ## How it is built
 
@@ -22,7 +23,7 @@ The website for Trinorse. Editors change pages and news in a browser; nothing he
 
 ## Developing
 
-You need Node 22 or newer and pnpm.
+You need Node 22 or newer and pnpm. With [mise](https://mise.jdx.dev/), `mise install` gets both.
 
 ```bash
 pnpm install

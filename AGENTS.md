@@ -29,6 +29,7 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 
 Agent skills are in `.agents/skills/`. Load them when working on specific tasks:
 
+- **request** -- The front door. A wish in plain words becomes a plan, a build, a review and a pull request. Chains **edit-content**, **add-block**, **ship** and **deploy-cloudflare**.
 - **building-emdash-site** -- Querying content, rendering Portable Text, schema design, seed files, site features (menus, widgets, search, SEO, comments, bylines). Start here.
 - **creating-plugins** -- Building EmDash plugins with hooks, storage, admin UI, API routes, and Portable Text block types.
 - **emdash-cli** -- CLI commands for content management, seeding, type generation, and visual editing flow.

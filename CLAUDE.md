@@ -12,6 +12,8 @@ pnpm screenshots    # PNGs of every page into .screenshots/
 pnpm build          # production build
 ```
 
+Node and pnpm versions come from `mise.toml`. If `pnpm` is missing, run `mise install`.
+
 `pnpm dev` detaches when an agent runs it: stop it with `pnpm exec astro dev stop`, read its output with `pnpm exec astro dev logs`.
 
 A fresh local database is empty. Open `/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin` once to finish setup and load `seed/seed.json` (the tests do this themselves). To start over: stop the server, `rm -rf .wrangler/state`, start again.
@@ -41,9 +43,27 @@ Do the thinking in the main session and hand the doing to a cheaper agent. Give 
 | Change wording, menus or sample content | `content-editor` | Haiku |
 | Take screenshots, write the PR text | `pr-writer` | Haiku |
 | Build or change blocks, pages, styles | `site-builder` | Sonnet |
+| Review a change before the pull request | `reviewer` | Sonnet |
 | Design choices, reviews, anything unclear | main session | — |
 
-Skills that chain these: `/ship`, `/edit-content`, `/add-block`, `/deploy-cloudflare`. EmDash's own skills (`building-emdash-site`, `emdash-cli`, `creating-plugins`) hold the API detail; load one only when the task needs it.
+Skills that chain these: `/request` (the front door: any wish in plain words), `/ship`, `/edit-content`, `/add-block`, `/deploy-cloudflare`. EmDash's own skills (`building-emdash-site`, `emdash-cli`, `creating-plugins`) hold the API detail; load one only when the task needs it.
+
+More ways to keep a session small:
+
+- One request, one session. Start a new session (`/clear`) for the next change; the pull request and the repo carry the history.
+- Find with `Grep`, then read that part. Never read `seed/seed.json`, `AGENTS.md`, `pnpm-lock.yaml` or the `*.d.ts` files whole.
+- Check your work with one screenshot of the changed page (`SHOT_PATHS=/donate pnpm screenshots`), not all of them.
+- The built-in `/code-review` costs more than the `reviewer` agent. Use it only when the user asks.
+
+## Working with someone who does not code
+
+Assume the user is not a developer unless they show otherwise. When they describe what they want and name no skill, follow `/request`.
+
+- Speak about what a visitor or editor sees. Leave out file names, branch names and commands unless asked.
+- Run every command yourself. Never ask the user to use a terminal, except for a one-time sign-in.
+- Before building anything larger than a wording fix, show a short "Done means" list and wait for a yes.
+- End with what changed, the pull request link, and the one thing they should do next.
+- `docs/working-with-claude.md` is the user's own guide. Keep it true when a skill changes.
 
 ## Rules
 
