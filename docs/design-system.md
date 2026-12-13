@@ -4,7 +4,9 @@ How the site should look, and why. The live values are in `src/styles/theme.css`
 
 ## Where the look comes from
 
-Two pieces of Tri Norse artwork: the autumn crest (`public/brand/tri-norse-crest.jpg`) and the merch flyer. Every colour below was read from those two images. Nothing was made up.
+Four sources: the autumn crest (`public/brand/tri-norse-crest.jpg`), the merch flyer, the photos on the old site's History page (the lodge mural and the pine-board walls), and a photo from the park lookout in autumn. Every colour below was read from those images. Nothing was made up.
+
+The name is written **Tri Norse**: two words, no hyphen.
 
 ## Logo
 
@@ -34,7 +36,7 @@ Rules:
 | Slate | `#46536a` | `#b8c0cd` | `--color-text-secondary` | Lead lines, menu links |
 | Stone | `#586275` | `#929db0` | `--color-muted` | Small print, the quiet half of a headline |
 | Shield red | `#b3291d` | `#f0806c` | `--color-brand` | Buttons and links |
-| Pine | `#2f5132` | `#8fc79a` | `--color-accent` | Small marks only |
+| Pine | `#2f5132` | `#8fc79a` | `--color-accent` | Small marks only. Changes with the season: see below |
 | Navy panel | `#172741` | `#1b2c44` | `--color-night` | Stats, closing call to action |
 | Ember | `#e88c27` | same | in the glows | Soft glows only. Too pale for text |
 
@@ -46,6 +48,51 @@ Rules:
 - Every text pair above passes WCAG AA (4.5:1) in light and dark. Check a new pair before you use it.
 
 The crest itself uses a brighter red (`#ca261e`). The site uses `#b3291d`, a step darker, so cream text on a button is easy to read.
+
+## Core and seasons
+
+The brand has two layers.
+
+**Core: never changes.** Navy text, shield-red buttons, the navy panel, the shield, the fonts. A visitor should know the site in any month.
+
+**Season: changes four times a year.** The page tint, the panel tint, the small accent, and the glows.
+
+![The home page in winter, spring, summer and autumn](images/seasons.png)
+
+| Season | Months | Page | Panel | Accent (light / dark) | Glow | Taken from |
+| --- | --- | --- | --- | --- | --- | --- |
+| Winter | Dec to Feb | Snow `#f3f5f4` | `#e3e9ec` | Jacket blue `#2c6682` / `#8fc3dc` | Blue `#417c98` | The lodge mural |
+| Spring | Mar to May | `#f6f4e4` | `#e8ecd4` | Leaf `#3d7335` / `#a5d48f` | Green `#7aaa54` | New growth on the pines |
+| Summer | Jun to Aug | Cream `#f7f2e5` | Sand `#ece4d0` | Pine `#2f5132` / `#8fc79a` | Lake blue `#7a9bb6` | The lookout photo |
+| Autumn | Sep to Nov | Cream `#f7f2e5` | Sand `#ece4d0` | Rust `#9a4a12` / `#f0a557` | Ember `#e88c27` | The crest |
+
+Dark mode keeps one navy page all year; only the accent and glows change.
+
+Two heritage colours sit behind the seasons: **jacket blue** `#417c98` and **lodge wood** `#b7804d`. Use them for colour fields and photos' surroundings, not for text.
+
+### How the site picks a season
+
+- By the calendar, with no one touching it.
+- To force one (say, winter after early snow, or autumn held over for a late fall event), set `SEASON` in `wrangler.jsonc` to `winter`, `spring`, `summer` or `autumn` and deploy. Set it back to `auto` after.
+- To see any season without changing anything, add `?season=winter` to an address.
+- The site does not read the weather. A person decides when the snow counts.
+
+### Email and social posts
+
+Use the same two layers. Email cannot read the site's settings, so copy the hex values.
+
+| Part of the email | Colour |
+| --- | --- |
+| Top band, with the shield | Navy `#172741` |
+| Background | The season's page colour |
+| Text | Navy `#172741` |
+| Button | Shield red `#b3291d`, cream text `#fdf9ee` |
+| One strip or rule under the top band | The season's accent |
+| Photo | The park, this season |
+
+- One red button per email.
+- Headlines: Oswald where the mail tool allows web fonts; otherwise Impact or Arial Narrow Bold, upper case. Text: Inter, otherwise Arial.
+- Change the season's colours and the photo together, on the same day the site changes.
 
 ## Type
 
@@ -77,7 +124,7 @@ The crest shows the park in autumn: trees, a trail, a fire, a skier. Choose phot
 
 ## To change the brand later
 
-1. Colours and sizes: `src/styles/theme.css`.
+1. Colours, sizes and the four seasons: `src/styles/theme.css`.
 2. Fonts: the `fonts:` list in `astro.config.mjs`.
 3. Logo files: `public/brand/`, or upload one in the admin.
 4. Then run `pnpm check` and `pnpm test:e2e`. The browser tests check contrast on every page.

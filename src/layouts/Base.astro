@@ -7,6 +7,8 @@ import { Font } from "astro:assets";
 import { resolveSiteIdentity } from "../utils/site";
 import "../styles/tokens.css";
 import "../styles/theme.css";
+import { env } from "cloudflare:workers";
+import { resolveSeason } from "../utils/season";
 
 interface Props {
 	title?: string;
@@ -48,6 +50,12 @@ const fullTitle = title
 		? title
 		: `${title} ${titleSeparator} ${siteTitle}`
 	: siteTitle;
+// The season sets the accent, panel tint and glows (see theme.css).
+const season = resolveSeason(
+	new Date(),
+	(env as { SEASON?: string }).SEASON,
+	Astro.url.searchParams.get("season"),
+);
 const WHITESPACE = /\s+/;
 const menuItems = menuResult.data?.items ?? [];
 const isButtonItem = (item: (typeof menuItems)[number]) =>
@@ -81,7 +89,7 @@ const wordmarkLength = [...siteTitle].length;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-season={season}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />

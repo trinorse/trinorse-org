@@ -13,6 +13,9 @@
     Cream  #f7f2e5  the flyer paper; the page canvas
     Ember  #e88c27  the autumn leaves; glows only, never text
 
+  Two more come from the lodge: jacket blue #417c98 and lodge wood #b7804d.
+  The seasons, lower down, draw on these.
+
   Colors use light-dark(<light>, <dark>). Every text pair below meets
   WCAG AA (4.5:1) in both modes.
 
@@ -89,6 +92,83 @@
 }
 
 /*
+  Seasons. The core never changes: navy text, shield-red buttons, the navy
+  panel. Each season shifts only the page tint, the panel tint, the accent
+  and the glows. Base.astro sets data-season from the calendar (or the
+  SEASON setting in wrangler.jsonc). Dark mode keeps one navy page all year
+  and changes the accent and glows only.
+
+    Winter  Dec-Feb  jacket blue and snow, from the lodge mural
+    Spring  Mar-May  new-leaf green
+    Summer  Jun-Aug  pine and lake blue
+    Autumn  Sep-Nov  rust and ember, from the crest
+*/
+:root[data-season="winter"] {
+	--color-bg: light-dark(#f3f5f4, #0e1826);
+	--color-sunken: light-dark(#e3e9ec, #1b2c44);
+	--color-accent: light-dark(#2c6682, #8fc3dc);
+	--glow-daylight:
+		radial-gradient(
+			60% 70% at 100% 0%,
+			light-dark(rgb(65 124 152 / 0.22), rgb(143 195 220 / 0.1)),
+			transparent 70%
+		),
+		radial-gradient(
+			40% 50% at 0% 100%,
+			light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.03)),
+			transparent 70%
+		);
+	--glow-dusk:
+		radial-gradient(55% 90% at 88% 0%, rgb(65 124 152 / 0.5), transparent 65%),
+		radial-gradient(45% 70% at 0% 100%, rgb(255 255 255 / 0.1), transparent 70%);
+}
+
+:root[data-season="spring"] {
+	--color-bg: light-dark(#f6f4e4, #0e1826);
+	--color-sunken: light-dark(#e8ecd4, #1b2c44);
+	--color-accent: light-dark(#3d7335, #a5d48f);
+	--glow-daylight:
+		radial-gradient(
+			60% 70% at 100% 0%,
+			light-dark(rgb(122 170 84 / 0.24), rgb(165 212 143 / 0.08)),
+			transparent 70%
+		),
+		radial-gradient(
+			40% 50% at 0% 100%,
+			light-dark(rgb(255 253 248 / 0.7), rgb(255 255 255 / 0.02)),
+			transparent 70%
+		);
+	--glow-dusk:
+		radial-gradient(55% 90% at 88% 0%, rgb(61 115 53 / 0.5), transparent 65%),
+		radial-gradient(45% 70% at 0% 100%, rgb(122 155 182 / 0.2), transparent 70%);
+}
+
+:root[data-season="summer"] {
+	--color-accent: light-dark(#2f5132, #8fc79a);
+	--glow-daylight:
+		radial-gradient(
+			60% 70% at 100% 0%,
+			light-dark(rgb(122 155 182 / 0.3), rgb(122 155 182 / 0.1)),
+			transparent 70%
+		),
+		radial-gradient(
+			40% 50% at 0% 100%,
+			light-dark(rgb(255 253 248 / 0.7), rgb(255 255 255 / 0.02)),
+			transparent 70%
+		);
+	--glow-dusk:
+		radial-gradient(55% 90% at 88% 0%, rgb(47 81 50 / 0.6), transparent 65%),
+		radial-gradient(45% 70% at 0% 100%, rgb(122 155 182 / 0.22), transparent 70%);
+}
+
+:root[data-season="autumn"] {
+	--color-accent: light-dark(#9a4a12, #f0a557);
+	--glow-dusk:
+		radial-gradient(55% 90% at 88% 0%, rgb(201 38 29 / 0.3), transparent 65%),
+		radial-gradient(45% 70% at 0% 100%, rgb(232 140 39 / 0.22), transparent 70%);
+}
+
+/*
   Light values for browsers without light-dark() (Safari < 17.5,
   Chrome < 123). Must mirror the light values above.
 */
@@ -113,5 +193,27 @@
 		--glow-daylight:
 			radial-gradient(60% 70% at 100% 0%, rgb(232 140 39 / 0.22), transparent 70%),
 			radial-gradient(40% 50% at 0% 100%, rgb(255 253 248 / 0.7), transparent 70%);
+	}
+
+	:root[data-season="winter"] {
+		--color-bg: #f3f5f4;
+		--color-sunken: #e3e9ec;
+		--color-accent: #2c6682;
+		--glow-daylight: none;
+	}
+
+	:root[data-season="spring"] {
+		--color-bg: #f6f4e4;
+		--color-sunken: #e8ecd4;
+		--color-accent: #3d7335;
+		--glow-daylight: none;
+	}
+
+	:root[data-season="summer"] {
+		--glow-daylight: none;
+	}
+
+	:root[data-season="autumn"] {
+		--color-accent: #9a4a12;
 	}
 }

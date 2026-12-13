@@ -49,5 +49,7 @@
 	"workers_dev": false,
 	"preview_urls": false,
 	"routes": [{ "pattern": "beta.trinorse.org", "custom_domain": true }],
-	"vars": { "EMDASH_SITE_URL": "https://beta.trinorse.org" },
+	// SEASON picks the seasonal colours: "auto" follows the calendar. Set "winter",
+	// "spring", "summer" or "autumn" to force one, such as winter after early snow.
+	"vars": { "EMDASH_SITE_URL": "https://beta.trinorse.org", "SEASON": "auto" },
 }
