@@ -44,7 +44,7 @@ Then look at it yourself: `SHOT_PATHS=/events pnpm screenshots`, read the PNG, a
 
 ## 5. Ship
 
-Run `/ship`. It verifies, reviews, commits and opens the pull request.
+Run `/done`. It verifies, reviews, commits and opens the pull request.
 
 ## 6. Hand back
 

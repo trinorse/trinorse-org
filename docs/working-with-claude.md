@@ -47,7 +47,8 @@ You never need these, but they work:
 | `/request` | Ask for any change (the same as just saying it) |
 | `/edit-content` | Change words or menus on the live site |
 | `/add-block` | Add a new kind of section editors can place on a page |
-| `/ship` | Open the pull request for finished work |
+| `/done` | The work is finished: check it and open the pull request |
+| `/steward` | After the pull request opens: Claude fixes failed checks and answers review comments until it merges (keeps that session busy for up to a week) |
 | `/deploy-cloudflare` | Sort out hosting, the domain or a failed deploy |
 
 ## If something goes wrong

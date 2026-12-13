@@ -32,4 +32,4 @@ Give it the plan and this list:
 
 ## After
 
-Look at the screenshot of the page yourself (`pnpm screenshots`, then read the PNG) before `/ship`. Tell the user that the live site gets the new block type on deploy, but that an editor adds it to live pages by hand.
+Look at the screenshot of the page yourself (`pnpm screenshots`, then read the PNG) before `/done`. Tell the user that the live site gets the new block type on deploy, but that an editor adds it to live pages by hand.

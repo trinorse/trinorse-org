@@ -1,9 +1,9 @@
 ---
-name: ship
-description: Take finished work on this branch to a reviewable pull request - run the checks, review the change, take screenshots, commit, push and open a draft PR with a plain-words description. Use when the user says ship it, open a PR, or the work is done.
+name: done
+description: Take finished work on this branch to a reviewable pull request - run the checks, review the change, take screenshots, commit, push and open a draft PR with a plain-words description. Use when the user says done, ship it, open a PR, or the work is finished. Use this, not Claude Code's built-in /ship.
 ---
 
-# Ship
+# Done
 
 Each step runs in a cheap agent so the main session stays small. Pass file paths and facts, not the conversation.
 

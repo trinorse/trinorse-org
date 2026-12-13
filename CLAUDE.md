@@ -46,7 +46,9 @@ Do the thinking in the main session and hand the doing to a cheaper agent. Give 
 | Review a change before the pull request | `reviewer` | Sonnet |
 | Design choices, reviews, anything unclear | main session | — |
 
-Skills that chain these: `/request` (the front door: any wish in plain words), `/ship`, `/edit-content`, `/add-block`, `/deploy-cloudflare`. EmDash's own skills (`building-emdash-site`, `emdash-cli`, `creating-plugins`) hold the API detail; load one only when the task needs it.
+Skills that chain these: `/request` (the front door: any wish in plain words), `/done`, `/edit-content`, `/add-block`, `/deploy-cloudflare`. EmDash's own skills (`building-emdash-site`, `emdash-cli`, `creating-plugins`) hold the API detail; load one only when the task needs it.
+
+Claude Code has built-in `/ship` and `/steward`. A project skill with a built-in's name is hidden, so never name one `ship` or `steward`. Our `/done` replaces `/ship`. `/steward` is fine to use after `/done`, but only when the user types it.
 
 More ways to keep a session small:
 
