@@ -18,7 +18,7 @@
   --glow-daylight and the dark --color-night panels by --glow-dusk. Set
   a glow to none for a flat panel.
 
-  --font-body (Inter) and --font-display (Instrument Serif, for
+  --font-body (Inter) and --font-display (Oswald on this site, for
   headlines) are defined by the font pipeline in astro.config.mjs, not
   here. To swap a loaded webfont, edit its fonts entry there. To use a
   system font, or a different face for card titles and small headings,
@@ -78,7 +78,11 @@
 		/* Typography */
 		--font-heading: var(--font-body); /* h1-h6, card titles */
 		--font-weight-heading: 500;
-		--font-weight-display: 400; /* serif headlines, set in --font-display */
+		--font-weight-display: 400; /* display headlines, set in --font-display */
+		--display-transform: none; /* set to uppercase for an all-caps display face */
+		--tracking-wordmark: -0.01em; /* header and footer site title */
+		--tracking-wordmark-giant: -0.045em; /* the giant footer wordmark */
+		--wordmark-fit: 250vw; /* giant wordmark width budget: about 1 / letter width in em x 88vw */
 		--font-size-display: clamp(54px, 8.4vw, 120px); /* hero headline */
 		--font-size-h2: clamp(38px, 4.4vw, 60px); /* section headlines */
 
@@ -102,7 +106,7 @@
 
 		/* Letter spacing */
 		--tracking-tight: -0.03em; /* hero headline */
-		--tracking-snug: -0.02em; /* serif headlines */
+		--tracking-snug: -0.02em; /* display headlines */
 
 		/* Spacing */
 		--spacing-xs: 0.25rem;

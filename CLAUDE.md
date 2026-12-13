@@ -24,6 +24,7 @@ A fresh local database is empty. Open `/_emdash/api/setup/dev-bypass?redirect=/_
 | `src/components/blocks/` | One Astro component per block an editor can add |
 | `src/pages/` | Routes: `/`, `/{page}`, `/news`, `/news/{post}` |
 | `src/styles/theme.css` | Brand overrides. Do not edit `tokens.css` for looks |
+| `docs/design-system.md`, `public/brand/` | Brand colours, type and logo rules; the logo files |
 | `tests/routes.ts` | Pages the browser tests and screenshots visit |
 | `wrangler.jsonc`, `docs/deploy.md` | Cloudflare setup |
 | `AGENTS.md` | Full reference for blocks, design rules and EmDash traps |

@@ -2,12 +2,12 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Trinorse",
+		"name": "Tri Norse",
 		"description": "Starter site for trinorse.org: pages built from blocks, plus a News section",
-		"author": "Trinorse"
+		"author": "Tri Norse"
 	},
 	"settings": {
-		"title": "Trinorse",
+		"title": "Tri Norse",
 		"tagline": "Replace this tagline in Settings with one line on who you help.",
 		"seo": {
 			"titleSeparator": "—"
@@ -892,7 +892,7 @@
 		},
 		{
 			"name": "footer_product",
-			"label": "Trinorse",
+			"label": "Tri Norse",
 			"items": [
 				{
 					"type": "custom",
@@ -947,7 +947,7 @@
 							"_type": "marketing_hero",
 							"_version": 1,
 							"_key": "hero",
-							"headline": "Welcome to Trinorse.",
+							"headline": "Welcome to Tri Norse.",
 							"subheadline": "Replace this line with one sentence on who you help and what changes for them.",
 							"primary_cta_label": "Donate",
 							"primary_cta_url": "/donate",
@@ -985,7 +985,7 @@
 							"_version": 1,
 							"_key": "about-teaser",
 							"eyebrow": "About us",
-							"headline": "Why Trinorse exists.",
+							"headline": "Why Tri Norse exists.",
 							"body": "Replace this paragraph with the short version of your story: the need you saw and what you decided to do about it.",
 							"cta_label": "Read our story",
 							"cta_url": "/about"
@@ -1015,7 +1015,7 @@
 							"_type": "marketing_hero",
 							"_version": 1,
 							"_key": "about-hero",
-							"headline": "About Trinorse",
+							"headline": "About Tri Norse",
 							"subheadline": "Replace this line with your mission in one sentence.",
 							"centered": true
 						},
@@ -1068,7 +1068,7 @@
 										{
 											"_type": "span",
 											"_key": "k8",
-											"text": "Replace this with how Trinorse began and what you have done since."
+											"text": "Replace this with how Tri Norse began and what you have done since."
 										}
 									]
 								},
@@ -1092,7 +1092,7 @@
 										{
 											"_type": "span",
 											"_key": "k12",
-											"text": "Replace this with the people who lead Trinorse: board, staff and key volunteers."
+											"text": "Replace this with the people who lead Tri Norse: board, staff and key volunteers."
 										}
 									]
 								}
