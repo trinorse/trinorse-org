@@ -58,7 +58,7 @@ This repo is set up so an AI agent does the routine work on the cheapest model t
 | --- | --- |
 | `/edit-content` | Changes wording, menus, pages or news |
 | `/add-block` | Adds a new kind of page section for editors |
-| `/ship` | Runs the tests, takes screenshots, opens the pull request |
+| `/done` | Runs the tests, takes screenshots, opens the pull request |
 | `/deploy-cloudflare` | First-time Cloudflare setup, or fixes a failed deploy |
 
 The agents live in `.claude/agents/`, the skills in `.agents/skills/`, and the ground rules in `CLAUDE.md`.

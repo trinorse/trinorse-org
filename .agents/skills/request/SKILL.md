@@ -42,16 +42,16 @@ Start from an up-to-date `main` on a new branch named for the change (`add-event
 
 Then look at it yourself: `SHOT_PATHS=/events pnpm screenshots`, read the PNG, and compare it with every "Done means" line. Send the agent back with what is off. Stop when each line is met, not before, and not after: no extras the user did not ask for.
 
-## 5. Ship
+## 5. Open the pull request
 
-Run `/ship`. It verifies, reviews, commits and opens the pull request.
+Run `/done`. It verifies, reviews, commits and opens the pull request.
 
 ## 6. Hand back
 
 Tell the user, in this order and in under ten lines:
 
 1. What they can now see, and the pull request link.
-2. What to do next: look at the pictures in the pull request, then press **Merge** to put it on the live site, or tell you what to change.
+2. What to do next: look at the pictures in the pull request, then press **Ready for review** and **Merge** to put it on the live site, or tell you what to change.
 3. Anything they must supply ("Replace this…" lines) or do in the admin (seed changes do not reach the live site).
 
 ## If you get stuck

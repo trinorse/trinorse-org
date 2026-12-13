@@ -10,7 +10,7 @@ Content lives in two places. Pick the right one first.
 | The user wants | Change | How |
 | --- | --- | --- |
 | The live site to change now | The live database | The admin at `/_emdash/admin`, or the `emdash` CLI |
-| The starting content for a new or test site to change | `seed/seed.json` | `content-editor` agent, then `/ship` |
+| The starting content for a new or test site to change | `seed/seed.json` | `content-editor` agent, then `/done` |
 | Both | Both | Seed first, then live |
 
 If you cannot tell which, ask once. Most editors mean the live site.
@@ -29,7 +29,7 @@ Never bulk-edit or delete live content without the user naming the entries.
 
 ## Seed
 
-Start the `content-editor` agent with: the page or post slug, the exact new wording, and the block it belongs in. Then run `/ship`.
+Start the `content-editor` agent with: the page or post slug, the exact new wording, and the block it belongs in. Then run `/done`.
 
 ## Always
 
