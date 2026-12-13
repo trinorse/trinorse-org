@@ -80,19 +80,6 @@ const srcset = (ext: string) => `${src}-440.${ext} 440w, ${src}-880.${ext} 880w`
 		filter: brightness(1.06);
 	}
 
-	/* On the navy page the crest sits on a cream tile, never a white box. */
-	:global(:root.dark) .season-crest picture {
-		border-radius: 28px;
-		background: #f7f2e5;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not(.light)) .season-crest picture {
-			border-radius: 28px;
-			background: #f7f2e5;
-		}
-	}
-
 	/* From 960px the zone fills the column it is given, and the crest centres in it. */
 	@media (min-width: 960px) {
 		.season-zone {
