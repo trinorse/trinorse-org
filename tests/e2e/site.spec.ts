@@ -14,7 +14,7 @@ for (const route of PUBLIC_ROUTES) {
 
 		expect(response?.status()).toBe(200);
 		await expect(page.locator("h1")).toHaveCount(1);
-		await expect(page).toHaveTitle(/Tri Norse/);
+		await expect(page).toHaveTitle(/Tri-Norse Outdoor Park/);
 		expect(errors).toEqual([]);
 	});
 

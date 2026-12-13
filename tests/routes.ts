@@ -5,9 +5,15 @@
 export const PUBLIC_ROUTES = [
 	{ path: "/", name: "home" },
 	{ path: "/about", name: "about" },
+	{ path: "/ski-jumping", name: "ski-jumping" },
+	{ path: "/trails", name: "trails" },
+	{ path: "/lodge", name: "lodge" },
+	{ path: "/membership", name: "membership" },
 	{ path: "/get-involved", name: "get-involved" },
 	{ path: "/donate", name: "donate" },
 	{ path: "/contact", name: "contact" },
 	{ path: "/news", name: "news" },
 	{ path: "/news/welcome", name: "news-post" },
+	{ path: "/news/new-merch", name: "news-merch" },
+	{ path: "/news/a-look-back", name: "news-look-back" },
 ] as const;
