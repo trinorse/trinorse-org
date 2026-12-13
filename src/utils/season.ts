@@ -51,8 +51,8 @@ export interface Crest {
 /**
  * The crest each season shows. Winter uses the plain badge until Tri Norse
  * supplies a winter crest: swapping it in is a one-line change here (plus
- * adding the image files in public/brand/seasons/, 440 and 880 wide, as avif,
- * webp and jpg).
+ * adding the image files in public/brand/seasons/: avif and webp at 440 and
+ * 880 wide, and a 440-wide png. All need a see-through ground, not white).
  */
 export const CRESTS: Record<Season, Crest> = {
 	winter: { file: "tri-norse-badge", alt: "Tri Norse Outdoor Park badge" },
