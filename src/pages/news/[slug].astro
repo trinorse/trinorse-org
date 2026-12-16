@@ -5,6 +5,9 @@ import Prose from "../../components/Prose.astro";
 import SeasonHeader from "../../components/SeasonHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate } from "../../utils/date";
+import { siteOrigin } from "../../utils/origin";
+
+const origin = siteOrigin(Astro.url);
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -16,7 +19,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!post) return Astro.rewrite("/404");
 
 const seo = getSeoMeta(post, {
-	siteUrl: Astro.url.origin,
+	siteUrl: origin,
 	path: `/news/${post.id}`,
 	defaultDescription: post.data.excerpt?.trim() || undefined,
 });

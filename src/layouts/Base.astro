@@ -9,6 +9,7 @@ import "../styles/tokens.css";
 import "../styles/theme.css";
 import { env } from "cloudflare:workers";
 import { resolveSeason } from "../utils/season";
+import { siteOrigin } from "../utils/origin";
 
 interface Props {
 	title?: string;
@@ -84,7 +85,7 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: pageTitle ?? title ?? siteTitle,
 	description: description || siteTagline || undefined,
-	canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
+	canonical: canonical ?? `${siteOrigin(Astro.url)}${Astro.url.pathname}`,
 	image,
 	content,
 	seo: { ogImage: image, robots },
