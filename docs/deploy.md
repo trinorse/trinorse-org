@@ -71,6 +71,20 @@ On the free Workers plan the site can only send to addresses verified in the Clo
 
 In local development no mail leaves the machine: the binding only writes each message to the log.
 
+## Visitor counts
+
+The public pages send page views and page leaves to PostHog (project "Tri Norse", US cloud). The admin at `/_emdash/admin` sends nothing.
+
+| Part | Where |
+| --- | --- |
+| The key and host | `wrangler.jsonc`, `POSTHOG_KEY` and `POSTHOG_HOST` under `vars` |
+| The code that sends | `src/layouts/Base.astro` |
+| The numbers | PostHog, **Web analytics** |
+
+The site sets no cookies and stores nothing in the browser for this, so it needs no consent banner. That only works while **Cookieless server hash mode** is on in the PostHog project settings; with it off, PostHog drops every event. Clicks and session recordings are off.
+
+Local development and the browser tests send nothing. To switch counting off on the live site, remove `POSTHOG_KEY` and deploy.
+
 ## Day to day
 
 | Event | What happens |

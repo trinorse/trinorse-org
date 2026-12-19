@@ -96,6 +96,12 @@ const isLoggedIn = !!Astro.locals.user;
 const hasMenuPanel = navLinks.length > 0 || panelButtons.length > 0 || isLoggedIn;
 const year = new Date().getFullYear();
 const wordmarkLength = [...siteTitle].length;
+
+// Visitor counts (PostHog). Only the deployed site sends them: local
+// development and the browser tests never do. The key is a public browser key.
+const analytics = env as { POSTHOG_KEY?: string; POSTHOG_HOST?: string };
+const posthogKey = import.meta.env.PROD ? analytics.POSTHOG_KEY : undefined;
+const posthogHost = analytics.POSTHOG_HOST || "https://us.i.posthog.com";
 ---
 
 <!doctype html>
@@ -109,6 +115,7 @@ const wordmarkLength = [...siteTitle].length;
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-display" preload={[{ style: "normal" }]} />
+		{posthogKey && <meta name="posthog" data-key={posthogKey} data-host={posthogHost} />}
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
@@ -265,6 +272,28 @@ const wordmarkLength = [...siteTitle].length;
 		</footer>
 
 		<EmDashBodyEnd page={pageCtx} />
+
+		<script>
+			// Page views and page leaves only. No cookies, no browser storage,
+			// no click tracking, no session recording, so no consent banner.
+			const tag = document.querySelector<HTMLMetaElement>('meta[name="posthog"]');
+			const key = tag?.dataset.key;
+			if (key) {
+				void import("posthog-js").then(({ default: posthog }) => {
+					posthog.init(key, {
+						api_host: tag.dataset.host,
+						defaults: "2025-05-24",
+						cookieless_mode: "always",
+						capture_pageview: true,
+						capture_pageleave: true,
+						autocapture: false,
+						disable_session_recording: true,
+						disable_surveys: true,
+						advanced_disable_flags: true,
+					});
+				});
+			}
+		</script>
 
 		<script>
 			const header = document.querySelector<HTMLElement>(".site-header");
