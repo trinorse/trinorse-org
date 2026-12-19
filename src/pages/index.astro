@@ -4,6 +4,9 @@ import Base from "../layouts/Base.astro";
 import PageView from "../components/PageView.astro";
 import { heroSeoDefaults } from "../utils/page";
 import { resolveSiteIdentity } from "../utils/site";
+import { siteOrigin } from "../utils/origin";
+
+const origin = siteOrigin(Astro.url);
 
 const [{ entry: page, error, cacheHint }, settings] = await Promise.all([
 	getEmDashEntry("pages", "home"),
@@ -16,9 +19,9 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const { siteTitle, siteTagline } = resolveSiteIdentity(settings);
 const seo = page
 	? getSeoMeta(page, {
-			siteUrl: Astro.url.origin,
+			siteUrl: origin,
 			path: "/",
-			...heroSeoDefaults(page.data.content, Astro.url.origin),
+			...heroSeoDefaults(page.data.content, origin),
 		})
 	: null;
 // The home page is titled after the site unless its SEO panel sets a title.

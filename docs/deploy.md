@@ -1,63 +1,53 @@
 # Deploy guide
 
-How the site gets onto Cloudflare, and how to move it to trinorse.org on launch day.
+How the site runs on Cloudflare, how changes reach it, and what to do if the address ever changes.
 
 ## Where things stand
 
 | Thing | State |
 | --- | --- |
 | Cloudflare account | Tri Norse. Its ID is in `wrangler.jsonc` |
-| Database (D1) | Created: `trinorse-org` |
-| Session store (KV) | Created: `trinorse-org-session` |
-| Photo storage (R2) | **Not yet.** R2 must be switched on (step 1) |
-| Address | `beta.trinorse.org`, so the current trinorse.org site stays up while content is written |
-| Deploys | GitHub Actions, on every merge to `main`, once the token is in place (step 2) |
+| Site address | `https://www.trinorse.org` |
+| Bare `trinorse.org` | Redirects to www through a Cloudflare redirect rule (set in the dashboard, not in this repo) |
+| `beta.trinorse.org` | Still attached. It shows the same site; its pages name www as the real address, so search engines count one copy |
+| Database (D1) | `trinorse-org` |
+| Session store (KV) | `trinorse-org-session` |
+| Photo storage (R2) | `trinorse-org-media` |
+| Deploys | GitHub Actions, on every merge to `main` |
 
 The free Workers plan is enough to start. Check [Cloudflare's Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) if traffic grows.
 
-## 1. Switch on R2
-
-In the Cloudflare dashboard, open **Storage & databases › R2** and enable it. Cloudflare asks for a payment card; the first 10 GB a month are free at the time of writing. The first deploy then creates the `trinorse-org-media` bucket.
-
-## 2. Give GitHub a Cloudflare token
-
-1. In Cloudflare, go to **Manage account › Account API tokens › Create token** and start from the **Edit Cloudflare Workers** template.
-2. Add **Account › D1 › Edit** to it. Limit it to the Tri Norse account and the trinorse.org zone.
-3. In the GitHub repository, go to **Settings › Secrets and variables › Actions › New repository secret**. Name it `CLOUDFLARE_API_TOKEN` and paste the token.
-
-Never paste the token into chat, an issue or a file. Until the secret is set, the Deploy workflow skips itself with a warning; it does not fail.
-
-## 3. Deploy
+## How a deploy works
 
 Merge to `main`. CI runs the tests; when they pass, the Deploy workflow ships the site. To deploy without a merge: **Actions › Deploy › Run workflow**.
 
-## 4. Run setup
+The workflow signs in to Cloudflare with the `CLOUDFLARE_API_TOKEN` repository secret. If deploys start failing with "No access", the token has expired or lost a permission. It needs:
 
-1. Open `https://beta.trinorse.org/_emdash/admin`.
-2. Follow the wizard. It creates the first administrator. Choose the sample content so the pages and menus exist.
-3. Invite a second administrator from **Users** straight away.
-4. Replace the sample text: see the checklist in the [editor guide](editor-guide.md).
+| Scope | Permission | Level |
+| --- | --- | --- |
+| Account (Tri Norse) | Workers Scripts | Edit |
+| Account (Tri Norse) | Workers KV Storage | Edit |
+| Account (Tri Norse) | Workers R2 Storage | Edit |
+| Account (Tri Norse) | D1 | Edit |
+| Account (Tri Norse) | Account Settings | Read |
+| Zone (trinorse.org) | Workers Routes | Edit |
 
-A new site is hidden from search engines until you go live in **Settings**.
+Never paste the token into chat, an issue or a file.
 
-## 5. Check it works
+## Changing the address
 
-- [ ] A public page loads on `https://beta.trinorse.org`
-- [ ] You can sign in to the admin
-- [ ] A photo uploads in **Media** and shows on a page
+Editors sign in with passkeys, and a passkey only works on the address it was made on. That address is `EMDASH_SITE_URL` in `wrangler.jsonc`. Change it and every existing passkey stops working, on the old address as well as the new.
 
-## Launch day: move to trinorse.org
+EmDash has a way across, but it only works for someone who is **already signed in** when the change deploys:
 
-Today trinorse.org points at Squarespace: four `A` records on the bare domain and a `www` record. Mail, calendar and the other Google records are separate and must not be touched.
+1. Before the change merges, every editor signs in to the admin on the old address and leaves that browser open.
+2. Merge the change and let it deploy. Keep the old hostname in `routes` so the old address still loads.
+3. Each editor reloads the admin on the old address and opens **Settings**. A banner there says the site has a new address and offers a button to continue on it. The button makes a one-time sign-in link that lasts five minutes and opens **Settings › Security** on the new address, ready to add a passkey.
+4. Each editor adds a passkey there. From then on they sign in on the new address.
 
-Plan the move for a quiet hour, with every editor told.
+An editor who was not signed in at step 1 is locked out. An administrator who made it across can invite them again from **Users**. If nobody made it across, revert the change: the old passkeys work again as soon as the revert deploys.
 
-1. **Sign-in will break, on purpose.** A passkey only works on the address it was made on. When the address changes from beta.trinorse.org to trinorse.org, every editor's passkey stops working. Before launch day, give editors a second way in that does not depend on the address. Ask the `emdash-docs` MCP server or read the EmDash authentication docs for the current options (OAuth sign-in, magic links by email, Cloudflare Access), set one up, and test it on beta.
-2. In `wrangler.jsonc`, change `routes` to `trinorse.org` and `www.trinorse.org`, and `EMDASH_SITE_URL` to `https://trinorse.org`.
-3. In Cloudflare DNS, delete the four Squarespace `A` records for `trinorse.org` and the `www` record. Cloudflare will not attach a custom domain while a record for that name exists.
-4. Merge the change and let it deploy. The site is down between steps 3 and 4, so do them back to back.
-5. Sign in on the new address, have each editor make a new passkey, and go live in **Settings**.
-6. Cancel Squarespace only after a week of the new site running well.
+To add a hostname without moving sign-in, add it to `routes` and leave `EMDASH_SITE_URL` alone.
 
 ## Day to day
 

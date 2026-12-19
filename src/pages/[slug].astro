@@ -3,6 +3,9 @@ import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
 import Base from "../layouts/Base.astro";
 import PageView from "../components/PageView.astro";
 import { heroSeoDefaults } from "../utils/page";
+import { siteOrigin } from "../utils/origin";
+
+const origin = siteOrigin(Astro.url);
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -14,9 +17,9 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!page) return Astro.rewrite("/404");
 
 const seo = getSeoMeta(page, {
-	siteUrl: Astro.url.origin,
+	siteUrl: origin,
 	path: `/${page.id}`,
-	...heroSeoDefaults(page.data.content, Astro.url.origin),
+	...heroSeoDefaults(page.data.content, origin),
 });
 ---
 

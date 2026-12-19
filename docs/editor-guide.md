@@ -4,7 +4,7 @@ How to change the Trinorse website. No code, nothing to install.
 
 ## Sign in
 
-1. Go to `https://beta.trinorse.org/_emdash/admin`. After launch the address becomes `https://trinorse.org/_emdash/admin`.
+1. Go to `https://www.trinorse.org/_emdash/admin`.
 2. Sign in with your passkey: your fingerprint, face or device PIN. There is no password to remember.
 
 No account yet? Ask an administrator to invite you from **Users**.

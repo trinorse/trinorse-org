@@ -42,14 +42,18 @@
 		"crons": ["* * * * *"],
 	},
 
-	// The new site lives at beta.trinorse.org until launch, so the current
-	// trinorse.org site stays up while content is written. To launch, see
-	// docs/deploy.md, "Launch day". Editors' passkeys are tied to this address:
-	// do not change it without reading that section.
+	// www.trinorse.org is the site's address. beta.trinorse.org stays attached
+	// as a second door to the same site; the bare trinorse.org redirects to www
+	// through a Cloudflare redirect rule, not through this file.
+	// Editors' passkeys are tied to EMDASH_SITE_URL: do not change it without
+	// reading "Changing the address" in docs/deploy.md.
 	"workers_dev": false,
 	"preview_urls": false,
-	"routes": [{ "pattern": "beta.trinorse.org", "custom_domain": true }],
+	"routes": [
+		{ "pattern": "www.trinorse.org", "custom_domain": true },
+		{ "pattern": "beta.trinorse.org", "custom_domain": true },
+	],
 	// SEASON picks the seasonal colours: "auto" follows the calendar. Set "winter",
 	// "spring", "summer" or "autumn" to force one, such as winter after early snow.
-	"vars": { "EMDASH_SITE_URL": "https://beta.trinorse.org", "SEASON": "auto" },
+	"vars": { "EMDASH_SITE_URL": "https://www.trinorse.org", "SEASON": "auto" },
 }
