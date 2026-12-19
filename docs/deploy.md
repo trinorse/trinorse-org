@@ -36,18 +36,24 @@ Never paste the token into chat, an issue or a file.
 
 ## Changing the address
 
-Editors sign in with passkeys, and a passkey only works on the address it was made on. That address is `EMDASH_SITE_URL` in `wrangler.jsonc`. Change it and every existing passkey stops working, on the old address as well as the new.
+Editors sign in with passkeys, and a passkey only works on the address it was made on. Each address in `routes` checks passkeys against its own name, so a passkey made on `beta.trinorse.org` signs in on beta and one made on `www.trinorse.org` signs in on www.
 
-EmDash has a way across, but it only works for someone who is **already signed in** when the change deploys:
+Two settings name the main address, and neither touches sign-in:
 
-1. Before the change merges, every editor signs in to the admin on the old address and leaves that browser open.
-2. Merge the change and let it deploy. Keep the old hostname in `routes` so the old address still loads.
-3. Each editor reloads the admin on the old address and opens **Settings**. A banner there says the site has a new address and offers a button to continue on it. The button makes a one-time sign-in link that lasts five minutes and opens **Settings › Security** on the new address, ready to add a passkey.
+| Setting | Where | What it does |
+| --- | --- | --- |
+| `CANONICAL_ORIGIN` | `wrangler.jsonc` | The address pages name as their own for search engines |
+| **Site URL** | Admin, **Settings › General** | The address in the sitemap and in links EmDash sends out |
+
+Never set `EMDASH_SITE_URL`. It forces one name on every address, and every passkey made on another address stops working at once. That locked the first administrator out in December 2026.
+
+To move an editor from an old address to a new one:
+
+1. Add the new hostname to `routes` and deploy. Keep the old one.
+2. An administrator signs in on the old address, opens **Settings › General**, and uses **Change domain** to set the Site URL to the new address.
+3. Each editor signs in on the old address and opens **Settings › General**. A banner offers **Continue on** the new address. It makes a one-time sign-in link that lasts five minutes and opens **Settings › Security** there, ready to add a passkey.
 4. Each editor adds a passkey there. From then on they sign in on the new address.
-
-An editor who was not signed in at step 1 is locked out. An administrator who made it across can invite them again from **Users**. If nobody made it across, revert the change: the old passkeys work again as soon as the revert deploys.
-
-To add a hostname without moving sign-in, add it to `routes` and leave `EMDASH_SITE_URL` alone.
+5. Once every editor has a passkey on the new address, the old hostname can leave `routes`.
 
 ## Day to day
 
