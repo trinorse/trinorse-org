@@ -37,6 +37,12 @@
 	"exports": {
 		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
 	},
+	// Lets the site send email (sign-in links, invites) through Cloudflare
+	// Email Sending. It may only send from the one address the site uses.
+	"send_email": [
+		{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@mail.trinorse.org"] },
+	],
+
 	// Runs scheduled publishing and upkeep.
 	"triggers": {
 		"crons": ["* * * * *"],

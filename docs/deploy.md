@@ -55,6 +55,22 @@ To move an editor from an old address to a new one:
 4. Each editor adds a passkey there. From then on they sign in on the new address.
 5. Once every editor has a passkey on the new address, the old hostname can leave `routes`.
 
+## Email
+
+The site sends sign-in links and invites through Cloudflare Email Sending, from `noreply@mail.trinorse.org`.
+
+| Part | Where |
+| --- | --- |
+| Sending domain `mail.trinorse.org` | Cloudflare, **Compute › Email Service › Email Sending** |
+| `EMAIL` binding | `wrangler.jsonc`, under `send_email` |
+| The plugin that hands mail to Cloudflare | `astro.config.mjs`, `cloudflareEmail(...)` |
+
+Cloudflare's records all sit under `mail.trinorse.org` (`cf-bounce.mail`, `cf-bounce._domainkey.mail`, `_dmarc.mail`). The bare `trinorse.org` keeps its Google Workspace records. Do not move sending to the bare domain.
+
+On the free Workers plan the site can only send to addresses verified in the Cloudflare account, under **Email Service › Email Routing › Destination addresses**. Each editor who wants email sign-in needs their address verified there. The Workers Paid plan lifts that limit.
+
+In local development no mail leaves the machine: the binding only writes each message to the log.
+
 ## Day to day
 
 | Event | What happens |

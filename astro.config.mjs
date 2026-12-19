@@ -1,6 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
 import icon from "astro-iconset";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
@@ -82,7 +83,15 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
-			plugins: [seasonsPlugin()],
+			plugins: [
+				seasonsPlugin(),
+				// Sends sign-in links and invites through Cloudflare Email Sending.
+				// mail.trinorse.org is set up for sending in the Cloudflare account;
+				// the bare trinorse.org stays with Google Workspace. See docs/deploy.md.
+				cloudflareEmail({
+					from: { email: "noreply@mail.trinorse.org", name: "Tri-Norse website" },
+				}),
+			],
 		}),
 	],
 	fonts: [
