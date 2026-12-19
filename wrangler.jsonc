@@ -64,5 +64,12 @@
 	// SEASON picks the seasonal colours: "auto" follows the calendar. Set "winter",
 	// "spring", "summer" or "autumn" to force one, such as winter after early snow.
 	// CANONICAL_ORIGIN is the address pages name as their own for search engines.
-	"vars": { "CANONICAL_ORIGIN": "https://www.trinorse.org", "SEASON": "auto" },
+	// POSTHOG_KEY is the public browser key for visitor counts, not a secret.
+	// Remove it to switch the counting off.
+	"vars": {
+		"CANONICAL_ORIGIN": "https://www.trinorse.org",
+		"SEASON": "auto",
+		"POSTHOG_KEY": "phc_uzxX6pUAKjrSPZAdwvnPxGEXKFGYLmPXDeR9p7ZsRupD",
+		"POSTHOG_HOST": "https://us.i.posthog.com",
+	},
 }
