@@ -48,6 +48,17 @@ test("the news list opens a post", async ({ page }) => {
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome to our new website");
 });
 
+test("the events page lists past events, newest first, and opens one", async ({ page }) => {
+	await page.goto("/events");
+	const past = page.getByRole("region", { name: "Past events" });
+	await expect(past.getByRole("heading", { level: 3 }).first()).toHaveText(
+		"Colorama & Chili Cook-Off",
+	);
+	await past.getByRole("link", { name: /Honor Climb/ }).click();
+	await expect(page).toHaveURL(/\/events\/honor-climb-2026$/);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("9/11 Honor Climb");
+});
+
 test("an unknown address shows the not-found page", async ({ page }) => {
 	const response = await page.goto("/no-such-page");
 	expect(response?.status()).toBe(404);

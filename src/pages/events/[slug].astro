@@ -1,0 +1,89 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { Image } from "emdash/ui";
+import Prose from "../../components/Prose.astro";
+import SeasonHeader from "../../components/SeasonHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { formatEventDate, parkDay } from "../../utils/date";
+import { siteOrigin } from "../../utils/origin";
+
+const origin = siteOrigin(Astro.url);
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: event, error, cacheHint } = await getEmDashEntry("events", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (!event) return Astro.rewrite("/404");
+
+const seo = getSeoMeta(event, {
+	siteUrl: origin,
+	path: `/events/${event.id}`,
+	defaultDescription: event.data.summary?.trim() || undefined,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={event.data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "events", id: event.data.id, slug: event.id }}
+>
+	<article class="container section event">
+		<SeasonHeader>
+			<header class="event__header">
+				<a href="/events" class="text-link">All events</a>
+				<h1 class="display event__title" {...event.edit.title}>{event.data.title}</h1>
+				<p class="event__facts">
+					<time datetime={parkDay(event.data.event_date)}>{formatEventDate(event.data.event_date)}</time>
+					{event.data.event_time && <span>{event.data.event_time}</span>}
+					{event.data.place && <span>{event.data.place}</span>}
+				</p>
+			</header>
+		</SeasonHeader>
+		{
+			event.data.photo && (
+				<div class="media event__photo" {...event.edit.photo}>
+					<Image image={event.data.photo} class="media__img" />
+				</div>
+			)
+		}
+		<div class="event__body" {...event.edit.content}>
+			<Prose value={event.data.content} />
+		</div>
+	</article>
+</Base>
+
+<style>
+	.event__header {
+		display: grid;
+		gap: 16px;
+		max-width: 68ch;
+		margin-block-end: 32px;
+	}
+
+	.event__title {
+		font-size: var(--font-size-h2);
+		line-height: var(--leading-snug);
+	}
+
+	.event__facts {
+		display: grid;
+		gap: 4px;
+		color: var(--color-muted);
+	}
+
+	.event__photo {
+		max-width: 560px;
+		margin-block-end: 32px;
+	}
+
+	.event__body {
+		max-width: 68ch;
+	}
+</style>
