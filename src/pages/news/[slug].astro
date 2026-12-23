@@ -6,6 +6,7 @@ import SeasonHeader from "../../components/SeasonHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate } from "../../utils/date";
 import { siteOrigin } from "../../utils/origin";
+import { absoluteImageUrl } from "../../utils/page";
 
 const origin = siteOrigin(Astro.url);
 
@@ -22,6 +23,7 @@ const seo = getSeoMeta(post, {
 	siteUrl: origin,
 	path: `/news/${post.id}`,
 	defaultDescription: post.data.excerpt?.trim() || undefined,
+	defaultOgImage: absoluteImageUrl(post.data.featured_image, origin),
 });
 ---
 
@@ -33,6 +35,14 @@ const seo = getSeoMeta(post, {
 	canonical={seo.canonical}
 	robots={seo.robots}
 	content={{ collection: "posts", id: post.data.id, slug: post.id }}
+	article={{
+		publishedTime: post.data.publishedAt?.toISOString(),
+		modifiedTime: post.data.updatedAt.toISOString(),
+	}}
+	breadcrumbs={[
+		{ name: "News", path: "/news" },
+		{ name: post.data.title, path: `/news/${post.id}` },
+	]}
 >
 	<article class="container section post">
 		<SeasonHeader>

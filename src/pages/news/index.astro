@@ -4,6 +4,7 @@ import { Image } from "emdash/ui";
 import SeasonHeader from "../../components/SeasonHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate } from "../../utils/date";
+import { siteOrigin } from "../../utils/origin";
 
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 const {
@@ -16,9 +17,17 @@ const {
 	cursor,
 });
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+// Each page of older news is its own page to a search engine, not a copy of the first.
+const canonical = `${siteOrigin(Astro.url)}/news${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`;
 ---
 
-<Base title="News" description="News and stories from our work.">
+<Base
+	title="News"
+	description="News and stories from Tri-Norse Outdoor Park near Nekoosa, Wisconsin."
+	canonical={canonical}
+	breadcrumbs={[{ name: "News", path: "/news" }]}
+>
 	<section class="container section">
 		<SeasonHeader>
 			<header class="section-header">

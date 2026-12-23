@@ -2,7 +2,7 @@
 import { Icon } from "astro-iconset/components";
 import { getMenuWithCacheHint, getPluginSetting, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
-import { createPublicPageContext } from "emdash/page";
+import { createPublicPageContext, safeJsonLdSerialize } from "emdash/page";
 import { Font } from "astro:assets";
 import { resolveSiteIdentity } from "../utils/site";
 import "../styles/tokens.css";
@@ -10,6 +10,7 @@ import "../styles/theme.css";
 import { env } from "cloudflare:workers";
 import { resolveSeason } from "../utils/season";
 import { siteOrigin } from "../utils/origin";
+import { breadcrumbJsonLd, organizationJsonLd, type Crumb, type JsonLd } from "../utils/schema";
 
 interface Props {
 	title?: string;
@@ -19,9 +20,27 @@ interface Props {
 	canonical?: string | null;
 	robots?: string | null;
 	content?: { collection: string; id: string; slug?: string | null };
+	/** Set on news posts: marks the page as an article and dates it. */
+	article?: { publishedTime?: string; modifiedTime?: string };
+	/** The trail from Home to this page, without Home. */
+	breadcrumbs?: Crumb[];
+	/** Extra structured data for this page. See utils/schema.ts. */
+	jsonLd?: (JsonLd | undefined)[];
 }
 
-const { title, pageTitle, description, image, canonical, robots, content } = Astro.props;
+const {
+	title,
+	pageTitle,
+	description,
+	image,
+	canonical,
+	robots,
+	content,
+	article,
+	breadcrumbs = [],
+	jsonLd = [],
+} = Astro.props;
+const origin = siteOrigin(Astro.url);
 const [settingsResult, menuResult, footerProductResult, footerCompanyResult, footerSupportResult] =
 	await Promise.all([
 		getSiteSettingsWithCacheHint(),
@@ -78,18 +97,31 @@ const footerColumns = [footerProductResult, footerCompanyResult, footerSupportRe
 	.map((result) => ({ heading: result.data?.label, items: result.data?.items ?? [] }))
 	.filter((column) => column.items.length > 0);
 
+// Every page needs a picture when someone shares it. EmDash fills in the default
+// from Settings > SEO; with none set there, the brand card stands in.
+const usesShareCard = !image && !settingsResult.data?.seo?.defaultOgImage?.url;
+const shareImage = usesShareCard ? `${origin}/brand/share-card.jpg` : image;
+
+const structuredData = [
+	organizationJsonLd({ origin, name: siteTitle }, siteTagline),
+	breadcrumbs.length > 0 ? breadcrumbJsonLd(origin, breadcrumbs) : undefined,
+	...jsonLd,
+].filter((graph) => graph !== undefined);
+
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
-	pageType: "website",
+	pageType: article ? "article" : "website",
 	title: fullTitle,
 	pageTitle: pageTitle ?? title ?? siteTitle,
 	description: description || siteTagline || undefined,
-	canonical: canonical ?? `${siteOrigin(Astro.url)}${Astro.url.pathname}`,
-	image,
+	canonical: canonical ?? `${origin}${Astro.url.pathname}`,
+	image: shareImage,
 	content,
-	seo: { ogImage: image, robots },
+	seo: { ogImage: shareImage, robots },
+	articleMeta: article,
 	siteName: siteTitle,
+	siteUrl: origin,
 });
 
 const isLoggedIn = !!Astro.locals.user;
@@ -111,6 +143,10 @@ const posthogHost = analytics.POSTHOG_HOST || "https://us.i.posthog.com";
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		<meta property="og:locale" content="en_US" />
+		{structuredData.map((graph) => (
+			<script is:inline type="application/ld+json" set:html={safeJsonLdSerialize(graph)} />
+		))}
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<Font cssVariable="--font-body" preload />
