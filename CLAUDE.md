@@ -24,7 +24,7 @@ A fresh local database is empty. Open `/_emdash/api/setup/dev-bypass?redirect=/_
 | --- | --- |
 | `seed/seed.json` | Schema, block types, menus and sample content for a new database |
 | `src/components/blocks/` | One Astro component per block an editor can add |
-| `src/pages/` | Routes: `/`, `/{page}`, `/news`, `/news/{post}` |
+| `src/pages/` | Routes: `/`, `/{page}`, `/events`, `/events/{event}`, `/news`, `/news/{post}` |
 | `src/styles/theme.css` | Brand overrides. Do not edit `tokens.css` for looks |
 | `docs/design-system.md`, `public/brand/` | Brand colours, type and logo rules; the logo files |
 | `docs/email-design.md`, `docs/email/` | How email should look in any mail tool; the HTML template |

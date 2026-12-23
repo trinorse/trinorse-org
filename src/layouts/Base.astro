@@ -71,8 +71,8 @@ const navLinks = menuItems.filter((item) => !isButtonItem(item));
 const navButtons = menuItems.filter(isButtonItem);
 // On phones every button moves into the menu, so the bar holds only the name.
 const panelButtons = navButtons;
-// The header shows the short name; the full name stays in the tab title and footer.
-const navName = "Tri-Norse";
+// The header stacks the name on two lines, so the full name fits beside the menu and on phones.
+const navName = ["Tri-Norse", "Outdoor Park"];
 
 const footerColumns = [footerProductResult, footerCompanyResult, footerSupportResult]
 	.map((result) => ({ heading: result.data?.label, items: result.data?.items ?? [] }))
@@ -135,7 +135,7 @@ const posthogHost = analytics.POSTHOG_HOST || "https://us.i.posthog.com";
 						) : (
 							<>
 								<img src="/brand/tri-norse-shield.png" alt="" width="200" height="192" class="nav__mark" />
-								<span>{navName}</span>
+								<span class="nav__name">{navName[0]}{" "}<br />{navName[1]}</span>
 							</>
 						)
 					}
@@ -968,6 +968,11 @@ const posthogHost = analytics.POSTHOG_HOST || "https://us.i.posthog.com";
 				text-overflow: ellipsis;
 			}
 
+			.nav__logo .nav__name {
+				font-size: 18px;
+				line-height: 1.1;
+			}
+
 			/* The built-in shield mark, shown until a logo is set in Settings */
 			.nav__mark,
 			.footer__mark {
@@ -1190,6 +1195,17 @@ const posthogHost = analytics.POSTHOG_HOST || "https://us.i.posthog.com";
 				pointer-events: none;
 			}
 
+			/* Small laptops: tighter links, so the name is never cut off */
+			@media (max-width: 1100px) {
+				.nav {
+					gap: 24px;
+				}
+
+				.nav__links {
+					gap: 18px;
+				}
+			}
+
 			@media (max-width: 960px) {
 				.nav {
 					gap: 16px;
@@ -1202,11 +1218,7 @@ const posthogHost = analytics.POSTHOG_HOST || "https://us.i.posthog.com";
 					display: none;
 				}
 
-				/* Phones: a smaller shield and name, so the bar never cuts the name off */
-				.nav__logo {
-					font-size: 24px;
-				}
-
+				/* Phones: a smaller shield, so the bar never cuts the name off */
 				.nav__mark {
 					height: 32px;
 				}

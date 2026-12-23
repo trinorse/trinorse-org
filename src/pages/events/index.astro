@@ -1,0 +1,91 @@
+---
+import { getEmDashCollection } from "emdash";
+import EventCard from "../../components/EventCard.astro";
+import SeasonHeader from "../../components/SeasonHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { isPastEvent } from "../../utils/date";
+
+const {
+	entries: events,
+	error,
+	cacheHint,
+} = await getEmDashCollection("events", {
+	orderBy: { event_date: "desc" },
+	limit: 100,
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const past = events.filter((event) => isPastEvent(event.data.event_date));
+// The query runs newest first; visitors want the next event on top.
+const upcoming = events.filter((event) => !isPastEvent(event.data.event_date)).reverse();
+---
+
+<Base title="Events" description="Upcoming and past events at Tri-Norse Outdoor Park near Nekoosa, Wisconsin.">
+	<div class="container section">
+		<SeasonHeader>
+			<header class="section-header">
+				<h1 class="display events__title">Events</h1>
+			</header>
+		</SeasonHeader>
+		<section aria-labelledby="upcoming" class="events__group">
+			<h2 id="upcoming" class="events__heading">Upcoming events</h2>
+			{
+				upcoming.length === 0 ? (
+					<p class="lead">
+						No dates set yet. Check back soon, or follow{" "}
+						<a href="https://www.facebook.com/trinorse/" class="text-link">Tri-Norse Outdoor Park on Facebook</a>.
+					</p>
+				) : (
+					<ul class="events__list">
+						{upcoming.map((event) => (
+							<li>
+								<EventCard slug={event.id} event={event.data} />
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</section>
+		{
+			past.length > 0 && (
+				<section aria-labelledby="past" class="events__group">
+					<h2 id="past" class="events__heading">Past events</h2>
+					<ul class="events__list">
+						{past.map((event) => (
+							<li>
+								<EventCard slug={event.id} event={event.data} />
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+	</div>
+</Base>
+
+<style>
+	.events__title {
+		font-size: var(--font-size-h2);
+	}
+
+	.events__group + .events__group {
+		margin-block-start: 56px;
+	}
+
+	.events__heading {
+		margin-block-end: 20px;
+		font-family: var(--font-heading);
+		font-size: 28px;
+		font-weight: var(--font-weight-heading);
+		line-height: var(--leading-snug);
+	}
+
+	.events__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+		gap: 24px;
+		padding: 0;
+		list-style: none;
+	}
+</style>

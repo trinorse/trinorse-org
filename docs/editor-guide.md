@@ -17,6 +17,7 @@ No account yet? Ask an administrator to invite you from **Users**.
 | --- | --- |
 | **Pages** | Home, About, Get involved, Donate, Contact, and any page you add |
 | **News** | News posts. They show at `/news`, newest first |
+| **Events** | Events. They show at `/events`, upcoming first, then past |
 | **Media** | Your photos and files |
 | **Menus** | The links in the header and the footer |
 | **Settings** | The site name, tagline and logo |
@@ -52,6 +53,13 @@ Made a mistake? Open **Revisions** on the right and go back to an earlier versio
 1. Open **News**, then **Add New**.
 2. Give it a title, a one or two sentence summary, a photo if you have one, and the story.
 3. Preview, then publish.
+
+## Add an event
+
+1. Open **Events**, then **Add New**.
+2. Give it a name, the date, the time in words (such as `11 AM–3 PM`), the place, a short summary and the flyer.
+3. Preview, then publish. It shows at `/events` under **Upcoming events**, soonest first.
+4. The day after the event it moves to **Past events** by itself. Come back then to add photos or say how it went.
 
 ## Change the menu
 

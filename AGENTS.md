@@ -63,6 +63,8 @@ The Trinorse website, built from EmDash's marketing template: pages made of modu
 | Contact      | `/contact`      | Centred hero and contact options                               |
 | News         | `/news`         | Posts from the `posts` collection, newest first                |
 | News post    | `/news/{slug}`  | One post                                                       |
+| Events       | `/events`       | Upcoming events, soonest first, then past ones, newest first   |
+| Event        | `/events/{slug}` | One event                                                     |
 
 `src/pages/index.astro` renders the `home` entry at `/`, and `src/pages/[slug].astro` renders every other page at `/{slug}`, so a page created or renamed in the admin works without a new route file; renaming a slug also adds an automatic redirect from the old URL. A slug with no page renders the 404 page. When a page has no hero, its title renders above the blocks as the `h1` (the home page shows the site title instead). A page without blocks shows only that heading to visitors, plus a link to edit it for logged-in editors; if the `home` entry is missing, the home page shows the site title and tagline, and editors get a link to create the page.
 
@@ -70,6 +72,7 @@ The Trinorse website, built from EmDash's marketing template: pages made of modu
 
 - `pages` collection: `title`, `content` (a first-class `blocks` field). Its `/{slug}` URL pattern drives admin links, previews, and the sitemap; `src/pages/home.astro` redirects `/home` to `/`, keeping the query string so Home's preview links work. The seed creates `home`, `about`, `get-involved`, `donate`, and `contact`.
 - `posts` collection, labelled **News** in the admin: `title`, `excerpt`, `featured_image`, `content` (Portable Text). `src/pages/news/index.astro` lists posts newest first at `/news`, and `src/pages/news/[slug].astro` renders one at `/news/{slug}`. `src/components/Prose.astro` styles long-form Portable Text for both posts and the Text block.
+- `events` collection: `title`, `event_date`, `event_time` (free text), `place`, `summary`, `photo`, `content`. `src/pages/events/index.astro` splits upcoming from past by the calendar day in America/Chicago (`isPastEvent` in `src/utils/date.ts`). The site's `timezone` setting must stay America/Chicago, or the admin's date picker can land on the wrong day.
 - No taxonomies.
 - Four menus: `primary` (the header links), plus `footer_product`, `footer_company`, and `footer_support` (the three footer columns, seeded with the labels Trinorse, Take part, and Contact). A `primary` item with the CSS class `button` renders as a header button instead of a link (the seeded Donate item); on narrow screens only the first button stays in the header and the rest move into the menu. Each footer column's heading is its menu's label. Only the `button` class has an effect. Change menu labels and item classes in the admin's menu editor: the pencil button next to a menu's title renames it, and an item's **CSS classes** field sets its classes. The MCP `menu_update` and `menu_set_items` tools change them too. Applying the seed to an existing site doesn't rename menus that already exist.
 - The seeded copy is placeholder text that starts "Replace this". It states no facts about Trinorse; keep it that way until the organisation supplies them.

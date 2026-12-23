@@ -11,7 +11,8 @@
 		"tagline": "Ski jumping, trails and family events near Nekoosa, Wisconsin. The Tri-Norse Ski Club is a 501(c)(3) nonprofit.",
 		"seo": {
 			"titleSeparator": "—"
-		}
+		},
+		"timezone": "America/Chicago"
 	},
 	"blockTypes": [
 		{
@@ -855,6 +856,60 @@
 					"searchable": true
 				}
 			]
+		},
+		{
+			"slug": "events",
+			"label": "Events",
+			"labelSingular": "Event",
+			"urlPattern": "/events/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "event_date",
+					"label": "Date (moves to Past events once this day is over)",
+					"type": "datetime",
+					"required": true
+				},
+				{
+					"slug": "event_time",
+					"label": "Time, as visitors read it (such as 11 AM–3 PM)",
+					"type": "string"
+				},
+				{
+					"slug": "place",
+					"label": "Place",
+					"type": "string"
+				},
+				{
+					"slug": "summary",
+					"label": "Summary (one or two sentences, shown in the events list)",
+					"type": "text"
+				},
+				{
+					"slug": "photo",
+					"label": "Flyer or photo",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Details",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
 		}
 	],
 	"menus": [
@@ -881,6 +936,11 @@
 					"type": "custom",
 					"label": "Membership",
 					"url": "/membership"
+				},
+				{
+					"type": "custom",
+					"label": "Events",
+					"url": "/events"
 				},
 				{
 					"type": "custom",
@@ -928,6 +988,11 @@
 					"type": "custom",
 					"label": "About",
 					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Events",
+					"url": "/events"
 				},
 				{
 					"type": "custom",
@@ -999,8 +1064,8 @@
 							"_key": "hero",
 							"eyebrow": "New Tri-Norse merch is here",
 							"eyebrow_url": "/news/new-merch",
-							"headline": "Ski jumping in central Wisconsin since 1932.",
-							"subheadline": "Tri-Norse Outdoor Park, near Nekoosa, has ski jumps for every age, trails through the woods and a lodge to warm up in. It is run by the members of the Tri-Norse Ski Club, a nonprofit.",
+							"headline": "Ski jumping, trails and family fun in every season.",
+							"subheadline": "Tri-Norse Outdoor Park, near Nekoosa, has ski jumps for every age, trails through the woods and a lodge to warm up in. It has been home to ski jumping since 1932, and is still run by the members of the Tri-Norse Ski Club, a nonprofit.",
 							"primary_cta_label": "Learn to ski jump",
 							"primary_cta_url": "/ski-jumping#learn",
 							"secondary_cta_label": "Become a member",
@@ -1098,8 +1163,8 @@
 							"_version": 1,
 							"_key": "hero",
 							"centered": true,
-							"headline": "About Tri-Norse",
-							"subheadline": "We promote ski jumping in central Wisconsin and host family events all year."
+							"headline": "About Tri-Norse Outdoor Park",
+							"subheadline": "A place for ski jumping, trails and family events in central Wisconsin, all year."
 						},
 						{
 							"_type": "marketing_text",
@@ -1116,7 +1181,7 @@
 										{
 											"_type": "span",
 											"_key": "k1",
-											"text": "The Tri-Norse Ski Club runs Tri-Norse Outdoor Park near Nekoosa, Wisconsin. We teach kids to ski jump, keep the trails open for skiing, snowshoeing and hiking, and bring families out to the park in every season."
+											"text": "Tri-Norse Outdoor Park, near Nekoosa, Wisconsin, is a place for families to get outside in every season. The Tri-Norse Ski Club started it and still runs it. We teach kids to ski jump and keep the trails open for skiing, snowshoeing and hiking."
 										}
 									]
 								},
@@ -1905,6 +1970,173 @@
 									"_type": "span",
 									"_key": "k44",
 									"text": "."
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"events": [
+			{
+				"id": "colorama-2026",
+				"slug": "colorama-2026",
+				"status": "published",
+				"data": {
+					"title": "Colorama & Chili Cook-Off",
+					"event_date": "2026-10-17T16:00:00.000Z",
+					"event_time": "11 AM–3 PM",
+					"place": "1001 County Road O, Nekoosa, WI 54457",
+					"summary": "Fall colors, a chili competition, live music and ATV shuttles to the top.",
+					"photo": {
+						"$media": {
+							"file": "media/colorama-2026-flyer.jpg",
+							"alt": "Flyer: Colorama Chili Cook-Off at Tri-Norse Outdoor Park, October 17, 2026, 11 AM to 3 PM, with live music, raffle baskets, ATV shuttles and free yoga",
+							"filename": "colorama-2026-flyer.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ev1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "evs1",
+									"text": "A fall afternoon at the park, with a chili competition between Hoozels at The Lakes, Lake Arrowhead Association and Buske’s Bighorn Bar and Grill."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ev2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "evs2",
+									"text": "On the program: live music from Bob Allen, raffle baskets, and ATV shuttles to the top for the fall views."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ev3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "evs3",
+									"text": "Before the cook-off, from 10 to 11 AM: free yoga with Feel the Earth Yoga and Reiki."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "honor-climb-2026",
+				"slug": "honor-climb-2026",
+				"status": "published",
+				"data": {
+					"title": "9/11 Honor Climb",
+					"event_date": "2026-09-11T22:30:00.000Z",
+					"event_time": "5:30–7 PM",
+					"place": "1001 County Road O, Nekoosa, WI 54457",
+					"summary": "An evening climb at the hill to remember all those who lost their lives.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ev4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "evs4",
+									"text": "A climb up the stairs at the hill on September 11, to honor and remember the lives lost."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "egg-hunt-2025",
+				"slug": "egg-hunt-2025",
+				"status": "published",
+				"data": {
+					"title": "Egg Hunt and Breakfast with the Easter Bunny",
+					"event_date": "2025-04-12T17:00:00.000Z",
+					"place": "1001 County Road O, Nekoosa, WI 54457",
+					"summary": "Breakfast in the chalet, then an egg hunt for every age.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ev5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "evs5",
+									"text": "Families started with a pancake, egg and sausage breakfast in the chalet. Then kids hunted for eggs at their own pace, in separate areas by age. The first 100 to find a \"rainbow\" of eggs took home a goodie bag, big Easter baskets went to the raffle winners, and the Easter Bunny stopped by."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "nordic-day-2025",
+				"slug": "nordic-day-2025",
+				"status": "published",
+				"data": {
+					"title": "Nordic Day",
+					"event_date": "2025-01-18T18:00:00.000Z",
+					"place": "1001 County Road O, Nekoosa, WI 54457",
+					"summary": "A day of free trails, learn-to-jump sessions and food from the lodge.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ev6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "evs6",
+									"text": "The trails were open to everyone for free: the inside trails marked for snowshoeing and hiking, and the outer trails groomed for cross-country skiing when the snow allowed. Kids learned to ski jump at two Tri-It sessions, starting on the 5-meter hill with veteran jumpers. The lodge served food from the concession stand, and the day closed with a 50/50 raffle and basket drawings."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "colorama-2024",
+				"slug": "colorama-2024",
+				"status": "published",
+				"data": {
+					"title": "Colorama",
+					"event_date": "2024-10-19T17:00:00.000Z",
+					"place": "1001 County Road O, Nekoosa, WI 54457",
+					"summary": "A family fall day with vendors, food and live music.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ev7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "evs7",
+									"text": "A family-friendly fall day to take in the changing colors around Rome, with vendors, food and live music."
 								}
 							]
 						}
