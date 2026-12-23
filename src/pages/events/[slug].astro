@@ -1,5 +1,5 @@
 ---
-import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { decodeSlug, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
 import BigDatePanel from "../../components/events/BigDatePanel.astro";
 import DaySchedule from "../../components/events/DaySchedule.astro";
 import FollowStrip from "../../components/events/FollowStrip.astro";
@@ -8,6 +8,9 @@ import Base from "../../layouts/Base.astro";
 import { isPastEvent } from "../../utils/date";
 import { eventLayout } from "../../utils/event";
 import { siteOrigin } from "../../utils/origin";
+import { absoluteImageUrl } from "../../utils/page";
+import { eventJsonLd } from "../../utils/schema";
+import { resolveSiteIdentity } from "../../utils/site";
 
 const origin = siteOrigin(Astro.url);
 
@@ -24,6 +27,14 @@ const seo = getSeoMeta(event, {
 	siteUrl: origin,
 	path: `/events/${event.id}`,
 	defaultDescription: event.data.summary?.trim() || undefined,
+	defaultOgImage: absoluteImageUrl(event.data.photo, origin),
+});
+const structuredEvent = eventJsonLd(event.data, {
+	origin,
+	name: resolveSiteIdentity(await getSiteSettings()).siteTitle,
+	url: `${origin}/events/${event.id}`,
+	image: seo.ogImage ?? `${origin}/brand/share-card.jpg`,
+	description: seo.description,
 });
 
 const past = isPastEvent(event.data.event_date);
@@ -43,6 +54,11 @@ const Layout = {
 	canonical={seo.canonical}
 	robots={seo.robots}
 	content={{ collection: "events", id: event.data.id, slug: event.id }}
+	breadcrumbs={[
+		{ name: "Events", path: "/events" },
+		{ name: event.data.title, path: `/events/${event.id}` },
+	]}
+	jsonLd={[structuredEvent]}
 >
 	<article class="container section">
 		<Layout event={event} past={past} />

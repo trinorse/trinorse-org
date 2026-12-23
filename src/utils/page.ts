@@ -12,7 +12,12 @@ function absoluteUrl(value: string, origin: string): string | undefined {
 	}
 }
 
-function absoluteImageUrl(image: HeroImage, origin: string): string | undefined {
+/** The full address of a photo picked in the admin, for share cards and search engines. */
+export function absoluteImageUrl(
+	image: HeroImage | null | undefined,
+	origin: string,
+): string | undefined {
+	if (!image) return undefined;
 	if (image.src) return absoluteUrl(image.src, origin);
 	// Only media in the site's own storage is served by the media file route.
 	if ((image.provider ?? "local") !== "local") {
@@ -31,6 +36,6 @@ export function heroSeoDefaults(blocks: PageContentBlock[] | undefined, origin: 
 	const hero = blocks?.find((block): block is HeroBlock => block._type === "marketing_hero");
 	return {
 		defaultDescription: hero?.subheadline?.trim() || undefined,
-		defaultOgImage: hero?.image ? absoluteImageUrl(hero.image, origin) : undefined,
+		defaultOgImage: absoluteImageUrl(hero?.image, origin),
 	};
 }

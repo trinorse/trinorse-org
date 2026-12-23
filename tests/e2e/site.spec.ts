@@ -15,6 +15,9 @@ for (const route of PUBLIC_ROUTES) {
 		expect(response?.status()).toBe(200);
 		await expect(page.locator("h1")).toHaveCount(1);
 		await expect(page).toHaveTitle(/Tri-Norse Outdoor Park/);
+		await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S/);
+		await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https?:/);
+		await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
 		expect(errors).toEqual([]);
 	});
 
@@ -72,6 +75,35 @@ test("search engines get a sitemap, and the admin stays out of it", async ({ req
 
 	const sitemap = await (await request.get("/sitemap-pages.xml")).text();
 	expect(sitemap).toContain("/donate");
+	expect(sitemap).not.toContain("/home<");
+	expect(await (await request.get("/sitemap-events.xml")).text()).toMatch(/\/events<\/loc>/);
+	expect(await (await request.get("/sitemap-posts.xml")).text()).toMatch(/\/news<\/loc>/);
+
+	// Share cards and image search load photos from under /_emdash/.
+	expect(robots).toContain("Allow: /_emdash/api/media/file/");
+});
+
+test("AI assistants get a plain-text guide to the site", async ({ request }) => {
+	const response = await request.get("/llms.txt");
+	expect(response.headers()["content-type"]).toContain("text/plain");
+	const text = await response.text();
+	expect(text).toContain("# Tri-Norse Outdoor Park");
+	expect(text).toContain("/events/colorama-2026)");
+	expect(text).not.toContain("/home)");
+});
+
+test("an event tells search engines when and where it is", async ({ page }) => {
+	await page.goto("/events/colorama-2026");
+	const graphs = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(
+		(json) => JSON.parse(json),
+	);
+	expect(graphs.find((graph) => graph["@type"] === "Event")).toMatchObject({
+		name: "Colorama & Chili Cook-Off",
+		startDate: "2026-10-17T11:00:00-05:00",
+		endDate: "2026-10-17T15:00:00-05:00",
+		location: { address: { postalCode: "54457" } },
+	});
+	expect(graphs.some((graph) => graph["@type"] === "BreadcrumbList")).toBe(true);
 });
 
 test("the editor's admin opens", async ({ page }) => {

@@ -5,6 +5,7 @@ import PageView from "../components/PageView.astro";
 import { heroSeoDefaults } from "../utils/page";
 import { resolveSiteIdentity } from "../utils/site";
 import { siteOrigin } from "../utils/origin";
+import { faqJsonLd } from "../utils/schema";
 
 const origin = siteOrigin(Astro.url);
 
@@ -36,6 +37,7 @@ const seoTitle = page ? getContentSeo(page)?.title || undefined : undefined;
 	canonical={seo?.canonical}
 	robots={seo?.robots}
 	content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+	jsonLd={[faqJsonLd(page?.data.content)]}
 >
 	{
 		page ? (

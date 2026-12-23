@@ -79,7 +79,11 @@ The Trinorse website, built from EmDash's marketing template: pages made of modu
 
 Site settings have `title` and `tagline`. The title renders as the Oswald wordmark beside the shield in the header and footer (a logo set in site settings replaces it there) and as the giant cropped wordmark at the bottom of every page; an empty title shows "My Site". The tagline renders in the footer when set.
 
-Each page's meta description is its SEO panel description, else the subheadline of its first hero, else the tagline. Its share image is the SEO panel image, else the first hero's photo, else the default social image from site settings. The home page is titled after the site unless its SEO panel sets a title. Browser titles join the page and site titles with the title separator from Settings › SEO, which the seed sets to an em dash (also the default when it's unset).
+Each page's meta description is its SEO panel description, else the subheadline of its first hero, else the tagline. Its share image is the SEO panel image, else the first hero's photo, else the default social image from site settings, else `public/brand/share-card.jpg`. News posts and events use their own photo before those defaults. The home page is titled after the site unless its SEO panel sets a title. Browser titles join the page and site titles with the title separator from Settings › SEO, which the seed sets to an em dash (also the default when it's unset).
+
+Structured data (schema.org JSON-LD) is built in `src/utils/schema.ts`: the club and park on every page, breadcrumbs, `Event` on event pages, and `FAQPage` wherever a FAQ block has answers. The address, email and social links there repeat the Contact page, so change both. A FAQ answer that still says "Replace this" is left out. An event's hours are read from its Time field; anything but a plain range such as "11 AM–3 PM" gives search engines the day only.
+
+`src/pages/robots.txt.ts` and `src/pages/sitemap-[collection].xml.ts` wrap EmDash's own routes (they open photos to crawlers, list `/` instead of `/home`, and add `/events` and `/news`). `/llms.txt` is built from published content.
 
 ## Marketing blocks
 
