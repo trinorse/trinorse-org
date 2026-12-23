@@ -58,8 +58,21 @@ Made a mistake? Open **Revisions** on the right and go back to an earlier versio
 
 1. Open **Events**, then **Add New**.
 2. Give it a name, the date, the time in words (such as `11 AM–3 PM`), the place, a short summary and the flyer.
-3. Preview, then publish. It shows at `/events` under **Upcoming events**, soonest first.
-4. The day after the event it moves to **Past events** by itself. Come back then to add photos or say how it went.
+3. Pick a **Page layout** (see below). Leaving it empty gives you **Side flyer**.
+4. Preview, then publish. It shows at `/events` under **Upcoming events**, soonest first.
+5. The day after the event it moves to **Past events** by itself. Come back then to add photos or say how it went.
+
+The three layouts:
+
+| Page layout | What visitors see | Good for |
+| --- | --- | --- |
+| **Side flyer** | The words on one side, the whole flyer or photo on the other | Most events, especially with a tall flyer |
+| **Big date panel** | A tinted panel with the day in large numbers, the flyer hanging below it | An event where the date is the news |
+| **Day schedule** | A big name, a bar with when and where, then the day listed hour by hour | A day with several things going on |
+
+For **Day schedule**, add a row under **Schedule** for each part of the day: the time, what happens, and any details. Put each item on its own line to get a bulleted list. The other two layouts don't show the schedule.
+
+Upcoming events get **Get directions** (when a place is filled in) and **Add to calendar** buttons. Write the time like `11 AM–3 PM` or `10 AM`, so the calendar entry has the right hours; anything else is saved as an all-day entry with your words in its notes.
 
 ## Change the menu
 

@@ -908,6 +908,26 @@
 					"label": "Details",
 					"type": "portableText",
 					"searchable": true
+				},
+				{
+					"slug": "layout",
+					"label": "Page layout",
+					"type": "select",
+					"validation": {
+						"options": ["Side flyer", "Big date panel", "Day schedule"]
+					}
+				},
+				{
+					"slug": "schedule",
+					"label": "Schedule (shown by the Day schedule layout)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{ "slug": "time", "label": "Time", "type": "string" },
+							{ "slug": "title", "label": "What happens", "type": "string", "required": true },
+							{ "slug": "details", "label": "Details (one item per line)", "type": "text" }
+						]
+					}
 				}
 			]
 		}
@@ -1986,6 +2006,20 @@
 					"title": "Colorama & Chili Cook-Off",
 					"event_date": "2026-10-17T16:00:00.000Z",
 					"event_time": "11 AM–3 PM",
+					"layout": "Side flyer",
+					"schedule": [
+						{ "time": "10–11 AM", "title": "Free yoga", "details": "With Feel the Earth Yoga and Reiki." },
+						{
+							"time": "11 AM–3 PM",
+							"title": "Chili competition",
+							"details": "Hoozels at The Lakes\nLake Arrowhead Association\nBuske’s Bighorn Bar and Grill"
+						},
+						{
+							"time": "11 AM–3 PM",
+							"title": "Also on the program",
+							"details": "Live music from Bob Allen\nRaffle baskets\nATV shuttles to the top for the fall views"
+						}
+					],
 					"place": "1001 County Road O, Nekoosa, WI 54457",
 					"summary": "Fall colors, a chili competition, live music and ATV shuttles to the top.",
 					"photo": {

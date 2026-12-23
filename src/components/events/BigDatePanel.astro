@@ -1,0 +1,164 @@
+---
+/** Layout "Big date panel": a tinted panel with the day set large. */
+import { parkDay } from "../../utils/date";
+import EventActions from "./EventActions.astro";
+import EventDetails from "./EventDetails.astro";
+import EventFlyer from "./EventFlyer.astro";
+import EventTitle from "./EventTitle.astro";
+import PastNotice from "./PastNotice.astro";
+import type { EventLayoutProps } from "./types";
+
+type Props = EventLayoutProps;
+
+const { event, past } = Astro.props;
+
+const day = parkDay(event.data.event_date);
+// "2026-10-17" read as UTC midnight, then written in UTC, stays the park's day.
+const part = (options: Intl.DateTimeFormatOptions) =>
+	new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(new Date(day));
+const time = event.data.event_time?.trim();
+const place = event.data.place?.trim();
+const weekday = part({ weekday: "long" });
+---
+
+<div class:list={["big", { "big--flyer": event.data.photo }]}>
+	<div class="big__panel" aria-hidden="true"></div>
+	<div class="big__head">
+		<EventTitle event={event} />
+		<time class="big__date display" datetime={day}>
+			<span class="big__month">{part({ month: "short" })}</span>
+			<span class="big__day">{part({ day: "numeric" })}</span>
+		</time>
+		{
+			(!past || place) && (
+				<div class="big__facts">
+					{!past && <p>{time ? `${weekday}, ${time}` : weekday}</p>}
+					{place && <p class="big__place">{place}</p>}
+				</div>
+			)
+		}
+		<div class="big__actions">
+			{past ? <PastNotice date={event.data.event_date} /> : <EventActions event={event} />}
+		</div>
+	</div>
+	{
+		event.data.photo && (
+			<div class="big__flyer">
+				<EventFlyer event={event} />
+			</div>
+		)
+	}
+	<div class="big__details"><EventDetails event={event} /></div>
+</div>
+
+<style>
+	.big {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		row-gap: 32px;
+	}
+
+	.big__panel {
+		grid-area: 1 / 1 / 2 / -1;
+		border-radius: var(--radius-sheet);
+		background: var(--color-sunken);
+	}
+
+	/* Back link on top, then the date beside the title, then the rest */
+	.big__head {
+		grid-area: 1 / 1;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-content: start;
+		align-items: center;
+		gap: 24px 20px;
+		padding: 24px 20px 32px;
+	}
+
+	.big__head > :global(*) {
+		grid-column: 1 / -1;
+	}
+
+	.big__head > :global(.event-title) {
+		grid-column: 2;
+		grid-row: 2;
+		font-size: clamp(32px, 4.4vw, 52px);
+	}
+
+	.big__date {
+		grid-column: 1;
+		grid-row: 2;
+		text-align: center;
+	}
+
+	.big__month,
+	.big__day {
+		display: block;
+	}
+
+	.big__month {
+		color: var(--color-accent);
+		font-size: clamp(20px, 2.4vw, 28px);
+		line-height: 1.1;
+	}
+
+	.big__day {
+		font-size: clamp(64px, 9vw, 112px);
+		line-height: 1;
+	}
+
+	.big__facts {
+		font-size: 18px;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+
+	.big__place {
+		margin-block-start: 6px;
+		color: var(--color-text-secondary);
+	}
+
+	.big__actions {
+		--past-notice-bg: var(--color-surface);
+	}
+
+	.big__details {
+		padding-inline: 20px;
+	}
+
+	@media (min-width: 960px) {
+		.big {
+			column-gap: 24px;
+			/* The panel stays as tall as its words; a taller flyer hangs out below it */
+			grid-template-rows: auto 1fr;
+			row-gap: 48px;
+		}
+
+		.big--flyer {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+
+		.big__head {
+			padding-block: 36px 52px;
+			padding-inline: 48px 0;
+			column-gap: 32px;
+		}
+
+		.big--flyer .big__flyer {
+			grid-column: 2;
+			grid-row: 1 / 3;
+			padding-block-start: 48px;
+			padding-inline-end: 40px;
+		}
+
+		.big__details {
+			grid-column: 1;
+			padding-inline: 48px 0;
+		}
+
+		.big:not(.big--flyer) .big__head {
+			padding-inline-end: 48px;
+		}
+	}
+</style>

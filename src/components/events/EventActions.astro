@@ -1,0 +1,29 @@
+---
+/** Directions and calendar buttons, for events that haven't happened yet. */
+import { directionsUrl } from "../../utils/event";
+import type { EventLayoutProps } from "./types";
+
+type Props = Pick<EventLayoutProps, "event">;
+
+const { event } = Astro.props;
+const place = event.data.place?.trim();
+---
+
+<div class="actions event-actions">
+	{place && <a href={directionsUrl(place)} class="btn btn-navy btn-lg">Get directions</a>}
+	<a
+		href={`/events/${encodeURIComponent(event.id)}/calendar.ics`}
+		class:list={["btn", "btn-lg", place ? "btn-secondary" : "btn-navy"]}
+	>
+		Add to calendar
+	</a>
+</div>
+
+<style>
+	@media (max-width: 599px) {
+		.event-actions > a {
+			flex: 1 1 150px;
+			white-space: nowrap;
+		}
+	}
+</style>
