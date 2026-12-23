@@ -10,7 +10,7 @@ export function formatDate(date: Date): string {
 	return DATE_FORMAT.format(date);
 }
 
-const PARK_TIME_ZONE = "America/Chicago";
+export const PARK_TIME_ZONE = "America/Chicago";
 const EVENT_DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
 	weekday: "long",
 	year: "numeric",

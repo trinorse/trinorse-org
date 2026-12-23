@@ -21,7 +21,11 @@ const past = events.filter((event) => isPastEvent(event.data.event_date));
 const upcoming = events.filter((event) => !isPastEvent(event.data.event_date)).reverse();
 ---
 
-<Base title="Events" description="Upcoming and past events at Tri-Norse Outdoor Park near Nekoosa, Wisconsin.">
+<Base
+	title="Events"
+	description="Upcoming and past events at Tri-Norse Outdoor Park near Nekoosa, Wisconsin."
+	breadcrumbs={[{ name: "Events", path: "/events" }]}
+>
 	<div class="container section">
 		<SeasonHeader>
 			<header class="section-header">
