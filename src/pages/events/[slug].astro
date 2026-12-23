@@ -1,10 +1,12 @@
 ---
 import { decodeSlug, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
-import { Image } from "emdash/ui";
-import Prose from "../../components/Prose.astro";
-import SeasonHeader from "../../components/SeasonHeader.astro";
+import BigDatePanel from "../../components/events/BigDatePanel.astro";
+import DaySchedule from "../../components/events/DaySchedule.astro";
+import FollowStrip from "../../components/events/FollowStrip.astro";
+import SideFlyer from "../../components/events/SideFlyer.astro";
 import Base from "../../layouts/Base.astro";
-import { formatEventDate, parkDay } from "../../utils/date";
+import { isPastEvent } from "../../utils/date";
+import { eventLayout } from "../../utils/event";
 import { siteOrigin } from "../../utils/origin";
 import { absoluteImageUrl } from "../../utils/page";
 import { eventJsonLd } from "../../utils/schema";
@@ -34,6 +36,14 @@ const structuredEvent = eventJsonLd(event.data, {
 	image: seo.ogImage ?? `${origin}/brand/share-card.jpg`,
 	description: seo.description,
 });
+
+const past = isPastEvent(event.data.event_date);
+// The editor's "Page layout" choice.
+const Layout = {
+	"Side flyer": SideFlyer,
+	"Big date panel": BigDatePanel,
+	"Day schedule": DaySchedule,
+}[eventLayout(event.data.layout)];
 ---
 
 <Base
@@ -50,56 +60,8 @@ const structuredEvent = eventJsonLd(event.data, {
 	]}
 	jsonLd={[structuredEvent]}
 >
-	<article class="container section event">
-		<SeasonHeader>
-			<header class="event__header">
-				<a href="/events" class="text-link">All events</a>
-				<h1 class="display event__title" {...event.edit.title}>{event.data.title}</h1>
-				<p class="event__facts">
-					<time datetime={parkDay(event.data.event_date)}>{formatEventDate(event.data.event_date)}</time>
-					{event.data.event_time && <span>{event.data.event_time}</span>}
-					{event.data.place && <span>{event.data.place}</span>}
-				</p>
-			</header>
-		</SeasonHeader>
-		{
-			event.data.photo && (
-				<div class="media event__photo" {...event.edit.photo}>
-					<Image image={event.data.photo} class="media__img" />
-				</div>
-			)
-		}
-		<div class="event__body" {...event.edit.content}>
-			<Prose value={event.data.content} />
-		</div>
+	<article class="container section">
+		<Layout event={event} past={past} />
+		{!past && <FollowStrip />}
 	</article>
 </Base>
-
-<style>
-	.event__header {
-		display: grid;
-		gap: 16px;
-		max-width: 68ch;
-		margin-block-end: 32px;
-	}
-
-	.event__title {
-		font-size: var(--font-size-h2);
-		line-height: var(--leading-snug);
-	}
-
-	.event__facts {
-		display: grid;
-		gap: 4px;
-		color: var(--color-muted);
-	}
-
-	.event__photo {
-		max-width: 560px;
-		margin-block-end: 32px;
-	}
-
-	.event__body {
-		max-width: 68ch;
-	}
-</style>

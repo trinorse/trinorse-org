@@ -1,0 +1,63 @@
+---
+/** The flyer or photo, never cropped, linking to the full-size file. */
+import { sanitizeHref } from "emdash";
+import { Image } from "emdash/ui";
+import type { EventLayoutProps } from "./types";
+
+type Props = Pick<EventLayoutProps, "event">;
+
+const { event } = Astro.props;
+const photo = event.data.photo;
+
+const storageKey = photo?.meta?.storageKey as string | undefined;
+const fullSize =
+	photo?.src ||
+	(storageKey && Astro.locals.emdash?.getPublicMediaUrl?.(storageKey)) ||
+	(photo?.id ? `/_emdash/api/media/file/${photo.id}` : "");
+---
+
+{
+	photo && (
+		<div class="media flyer" {...event.edit.photo}>
+			{fullSize ? (
+				<a href={sanitizeHref(fullSize)}>
+					<Image image={photo} class="media__img flyer__img" priority />
+					<span class="flyer__label">Open the full-size image</span>
+				</a>
+			) : (
+				<Image image={photo} class="media__img flyer__img" priority />
+			)}
+		</div>
+	)
+}
+
+<style>
+	.flyer {
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.flyer a {
+		display: block;
+	}
+
+	.flyer :global(.flyer__img) {
+		width: 100%;
+		height: auto;
+	}
+
+	/* For screen readers: the link's purpose, after the image's own description */
+	.flyer__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	/* The frame clips the link's own focus ring, so ring the frame */
+	.flyer:focus-within {
+		outline: 2px solid var(--color-text);
+		outline-offset: 2px;
+	}
+</style>

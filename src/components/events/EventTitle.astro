@@ -1,0 +1,27 @@
+---
+/** The way back to the list, then the page's one h1. */
+import { Icon } from "astro-iconset/components";
+import type { EventLayoutProps } from "./types";
+
+type Props = Pick<EventLayoutProps, "event">;
+
+const { event } = Astro.props;
+---
+
+<a href="/events" class="text-link event-back">
+	<Icon name="ph:arrow-left" aria-hidden="true" />
+	All events
+</a>
+<h1 class="display event-title" {...event.edit.title}>{event.data.title}</h1>
+
+<style>
+	.event-back {
+		align-self: flex-start;
+		justify-self: start;
+		min-height: 44px;
+	}
+
+	.event-title {
+		font-size: clamp(38px, 5vw, 64px);
+	}
+</style>

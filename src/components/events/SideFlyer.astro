@@ -1,0 +1,79 @@
+---
+/** Layout "Side flyer": the words first, the flyer beside them. */
+import EventActions from "./EventActions.astro";
+import EventDetails from "./EventDetails.astro";
+import EventFacts from "./EventFacts.astro";
+import EventFlyer from "./EventFlyer.astro";
+import EventTitle from "./EventTitle.astro";
+import PastNotice from "./PastNotice.astro";
+import type { EventLayoutProps } from "./types";
+
+type Props = EventLayoutProps;
+
+const { event, past } = Astro.props;
+---
+
+<div class:list={["side", { "side--flyer": event.data.photo }]}>
+	<div class="side__intro">
+		<div class="side__title">
+			<EventTitle event={event} />
+		</div>
+		{
+			past ? (
+				<PastNotice date={event.data.event_date} />
+			) : (
+				<>
+					<EventFacts event={event} />
+					<EventActions event={event} />
+				</>
+			)
+		}
+	</div>
+	{
+		event.data.photo && (
+			<div class="side__flyer">
+				<EventFlyer event={event} />
+			</div>
+		)
+	}
+	<div class="side__details"><EventDetails event={event} /></div>
+</div>
+
+<style>
+	.side {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: 32px;
+	}
+
+	.side__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.side__title {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	@media (min-width: 960px) {
+		.side--flyer {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+			/* Spare height from a tall flyer goes under the details, not between them */
+			grid-template-rows: auto 1fr;
+			column-gap: 72px;
+		}
+
+		.side--flyer .side__flyer {
+			grid-column: 2;
+			grid-row: 1 / 3;
+		}
+
+		.side--flyer .side__details {
+			grid-column: 1;
+		}
+	}
+</style>

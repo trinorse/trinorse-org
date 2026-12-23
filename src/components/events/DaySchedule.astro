@@ -1,0 +1,194 @@
+---
+/** Layout "Day schedule": a big title, the facts in a bar, then the day in order. */
+import { scheduleRows } from "../../utils/event";
+import EventActions from "./EventActions.astro";
+import EventDetails from "./EventDetails.astro";
+import EventFacts from "./EventFacts.astro";
+import EventFlyer from "./EventFlyer.astro";
+import EventTitle from "./EventTitle.astro";
+import PastNotice from "./PastNotice.astro";
+import type { EventLayoutProps } from "./types";
+
+type Props = EventLayoutProps;
+
+const { event, past } = Astro.props;
+const rows = scheduleRows(event.data.schedule);
+const hasMain = rows.length > 0 || Boolean(event.data.content?.length);
+---
+
+<div class="program">
+	<div class="program__title">
+		<EventTitle event={event} />
+	</div>
+	{
+		past ? (
+			<PastNotice date={event.data.event_date} />
+		) : (
+			<div class="program__bar">
+				<EventFacts event={event} />
+				<EventActions event={event} />
+			</div>
+		)
+	}
+	{
+		(hasMain || event.data.photo) && (
+			<div
+				class:list={[
+					"program__body",
+					{ "program__body--split": hasMain && event.data.photo, "program__body--solo": !hasMain },
+				]}
+			>
+				{
+					hasMain && (
+						<div class="program__main">
+							<EventDetails event={event} />
+							{rows.length > 0 && (
+								<section aria-labelledby="the-day" {...event.edit.schedule}>
+									<h2 id="the-day" class="display program__heading">
+										The day
+									</h2>
+									<ol class="program__rows">
+										{rows.map((row) => (
+											<li class:list={["card", "slot", { "slot--untimed": !row.time }]}>
+												{row.time && <p class="display slot__time">{row.time}</p>}
+												<div class="slot__text">
+													<h3 class="slot__title">{row.title}</h3>
+													{row.details.length === 1 && <p>{row.details[0]}</p>}
+													{row.details.length > 1 && (
+														<ul>
+															{row.details.map((line) => (
+																<li>{line}</li>
+															))}
+														</ul>
+													)}
+												</div>
+											</li>
+										))}
+									</ol>
+								</section>
+							)}
+						</div>
+					)
+				}
+				{
+					event.data.photo && (
+						<div class="program__flyer">
+							<EventFlyer event={event} />
+						</div>
+					)
+				}
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.program {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+
+	.program__title {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.program__title > :global(.event-title) {
+		font-size: clamp(38px, 6.6vw, 84px);
+	}
+
+	.program__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px 40px;
+		padding: 24px 28px;
+		border-radius: var(--radius-sheet);
+		background: var(--color-sunken);
+	}
+
+	/* Facts side by side when there is room, with tiles that show on the bar */
+	.program__bar > :global(.facts) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px 56px;
+	}
+
+	.program__bar :global(.icon-tile) {
+		background: var(--color-surface);
+	}
+
+	.program__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		gap: 48px;
+	}
+
+	.program__body--solo .program__flyer {
+		width: min(100%, 560px);
+		margin-inline: auto;
+	}
+
+	.program__main {
+		display: grid;
+		gap: 32px;
+	}
+
+	.program__heading {
+		margin-block-end: 20px;
+		font-size: 28px;
+	}
+
+	.program__rows {
+		display: grid;
+		gap: 12px;
+		list-style: none;
+	}
+
+	.slot {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 32px;
+		padding: 28px 32px;
+		overflow-wrap: anywhere;
+	}
+
+	.slot__time {
+		flex: 0 0 150px;
+		color: var(--color-accent);
+		font-size: 26px;
+		line-height: 1.2;
+	}
+
+	.slot__text {
+		flex: 1 1 260px;
+		display: grid;
+		gap: 10px;
+		align-content: start;
+		line-height: 1.55;
+		color: var(--color-text-secondary);
+	}
+
+	.slot__title {
+		color: var(--color-text);
+		font-size: 21px;
+		line-height: 1.3;
+	}
+
+	.slot__text ul {
+		display: grid;
+		gap: 6px;
+		padding-inline-start: 20px;
+		list-style: circle;
+	}
+
+	@media (min-width: 960px) {
+		.program__body--split {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+		}
+	}
+</style>

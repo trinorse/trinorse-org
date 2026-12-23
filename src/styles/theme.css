@@ -221,6 +221,16 @@
 	}
 }
 
+/* The navy button, for actions that must not compete with the red Donate button */
+.btn-navy {
+	background: var(--color-night);
+	color: var(--color-on-night);
+}
+
+.btn-navy:hover {
+	background: color-mix(in srgb, var(--color-night) 85%, var(--color-on-night));
+}
+
 /*
   Seasonal touches. Decoration only: every layer is aria-hidden and ignores
   the pointer, and nothing a reader needs lives in one. The art itself is

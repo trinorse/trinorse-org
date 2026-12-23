@@ -42,9 +42,11 @@ export default defineConfig({
 			// deployed worker bundle).
 			include: {
 				ph: [
+					"arrow-left",
 					"arrow-right",
 					"bell-simple",
 					"buildings",
+					"calendar-blank",
 					"chart-bar",
 					"chat-circle",
 					"check",

@@ -1,0 +1,72 @@
+---
+/** When and where, each beside its icon tile. */
+import { Icon } from "astro-iconset/components";
+import { formatEventDate, parkDay } from "../../utils/date";
+import { splitPlace } from "../../utils/event";
+import type { EventLayoutProps } from "./types";
+
+type Props = Pick<EventLayoutProps, "event">;
+
+const { event } = Astro.props;
+const time = event.data.event_time?.trim();
+const place = event.data.place?.trim();
+const [placeName, placeRest] = splitPlace(place ?? "");
+---
+
+<div class="facts">
+	<p class="fact">
+		<span class="icon-tile fact__tile"><Icon name="ph:calendar-blank" aria-hidden="true" /></span>
+		<span>
+			<time class="fact__lead" datetime={parkDay(event.data.event_date)}>
+				{formatEventDate(event.data.event_date)}
+			</time>
+			{time && <span class="fact__rest">{time}</span>}
+		</span>
+	</p>
+	{
+		place && (
+			<p class="fact">
+				<span class="icon-tile fact__tile">
+					<Icon name="ph:map-pin" aria-hidden="true" />
+				</span>
+				<span>
+					<span class="fact__lead">{placeName}</span>
+					{placeRest && <span class="fact__rest">{placeRest}</span>}
+				</span>
+			</p>
+		)
+	}
+</div>
+
+<style>
+	.facts {
+		display: grid;
+		gap: 16px;
+	}
+
+	.fact {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		line-height: 1.45;
+		overflow-wrap: anywhere;
+	}
+
+	.fact__tile {
+		width: 48px;
+		height: 48px;
+	}
+
+	.fact__lead,
+	.fact__rest {
+		display: block;
+	}
+
+	.fact__lead {
+		font-weight: 600;
+	}
+
+	.fact__rest {
+		color: var(--color-text-secondary);
+	}
+</style>

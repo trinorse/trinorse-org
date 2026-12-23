@@ -1,0 +1,39 @@
+---
+/** Says the event is over and points at the ones still to come. */
+import { formatEventDate } from "../../utils/date";
+
+interface Props {
+	date: string;
+}
+
+const { date } = Astro.props;
+---
+
+<div class="past-notice">
+	<p>
+		<strong>This event has passed.</strong>{" "}
+		<span>It took place on {formatEventDate(date)}.</span>
+	</p>
+	<a href="/events" class="btn btn-navy btn-lg">See upcoming events</a>
+</div>
+
+<style>
+	.past-notice {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 24px 28px;
+		border-radius: var(--radius-sheet);
+		background: var(--past-notice-bg, var(--color-sunken));
+	}
+
+	strong {
+		font-weight: 600;
+	}
+
+	span {
+		color: var(--color-text-secondary);
+	}
+</style>

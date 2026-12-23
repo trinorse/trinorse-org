@@ -1,0 +1,27 @@
+---
+/** The editor's longer text. Renders nothing when it is empty. */
+import Prose from "../Prose.astro";
+import type { EventLayoutProps } from "./types";
+
+type Props = Pick<EventLayoutProps, "event">;
+
+const { event } = Astro.props;
+---
+
+{
+	event.data.content?.length ? (
+		<div class="event-details" {...event.edit.content}>
+			<Prose value={event.data.content} />
+		</div>
+	) : null
+}
+
+<style>
+	.event-details {
+		max-width: 62ch;
+	}
+
+	.event-details :global(.prose) {
+		color: var(--color-text);
+	}
+</style>
