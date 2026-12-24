@@ -7,10 +7,12 @@ import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
 import { seasonsPlugin } from "./src/plugins/seasons/index.ts";
+import { OLD_SITE_REDIRECTS } from "./src/utils/redirects.ts";
 
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	redirects: OLD_SITE_REDIRECTS,
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
