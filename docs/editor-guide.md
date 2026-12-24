@@ -18,6 +18,7 @@ No account yet? Ask an administrator to invite you from **Users**.
 | **Pages** | Home, About, Get involved, Donate, Contact, and any page you add |
 | **News** | News posts. They show at `/news`, newest first |
 | **Events** | Events. They show at `/events`, upcoming first, then past |
+| **Gallery** | Photo albums. They show at `/gallery` |
 | **Media** | Your photos and files |
 | **Menus** | The links in the header and the footer |
 | **Settings** | The site name, tagline and logo |
@@ -73,6 +74,15 @@ The three layouts:
 For **Day schedule**, add a row under **Schedule** for each part of the day: the time, what happens, and any details. Put each item on its own line to get a bulleted list. The other two layouts don't show the schedule.
 
 Upcoming events get **Get directions** (when a place is filled in) and **Add to calendar** buttons. Write the time like `11 AM–3 PM` or `10 AM`, so the calendar entry has the right hours; anything else is saved as an all-day entry with your words in its notes.
+
+## Add photos to the gallery
+
+1. Open **Gallery**. Pick an album, or press **Add New** to start one, such as "Colorama 2026".
+2. Under **Photos**, add a row for each picture. Choose or upload the photo, and add a caption if you like.
+3. Describe each photo in its alt text, for people who cannot see it.
+4. Publish. It shows at `/gallery`. Albums with a date come first, newest on top.
+
+Ask before you publish a photo of a person. For a child, ask a parent.
 
 ## Change the menu
 
