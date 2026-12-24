@@ -62,6 +62,20 @@ test("the events page lists past events, newest first, and opens one", async ({ 
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("9/11 Honor Climb");
 });
 
+test("a gallery photo opens large, and the arrow keys move through the album", async ({ page }) => {
+	await page.goto("/gallery");
+	const album = page.getByRole("region", { name: "Ski jumping" });
+	await album.getByRole("link").first().click();
+	const viewer = page.getByRole("dialog", { name: "Photo viewer" });
+	await expect(viewer).toBeVisible();
+	await expect(viewer).toContainText("The jumps in winter");
+	await page.keyboard.press("ArrowRight");
+	await expect(viewer).toContainText("Looking down the in-run in summer");
+	await page.keyboard.press("Escape");
+	await expect(viewer).toBeHidden();
+	await expect(album.getByRole("link").nth(1)).toBeFocused();
+});
+
 test("an unknown address shows the not-found page", async ({ page }) => {
 	const response = await page.goto("/no-such-page");
 	expect(response?.status()).toBe(404);

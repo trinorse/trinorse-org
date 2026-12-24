@@ -67,7 +67,8 @@ export const GET: APIRoute = async ({ url }) => {
 						getContentSeo(page)?.description ||
 							heroSeoDefaults(page.data.content, origin).defaultDescription,
 					),
-				),
+				)
+				.concat(link("Gallery", "/gallery", "Photos of the park and its events")),
 		),
 		...section(
 			"Upcoming events",

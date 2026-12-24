@@ -914,7 +914,11 @@
 					"label": "Page layout",
 					"type": "select",
 					"validation": {
-						"options": ["Side flyer", "Big date panel", "Day schedule"]
+						"options": [
+							"Side flyer",
+							"Big date panel",
+							"Day schedule"
+						]
 					}
 				},
 				{
@@ -923,9 +927,72 @@
 					"type": "repeater",
 					"validation": {
 						"subFields": [
-							{ "slug": "time", "label": "Time", "type": "string" },
-							{ "slug": "title", "label": "What happens", "type": "string", "required": true },
-							{ "slug": "details", "label": "Details (one item per line)", "type": "text" }
+							{
+								"slug": "time",
+								"label": "Time",
+								"type": "string"
+							},
+							{
+								"slug": "title",
+								"label": "What happens",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "details",
+								"label": "Details (one item per line)",
+								"type": "text"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "albums",
+			"label": "Gallery",
+			"labelSingular": "Album",
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Album name (such as Colorama 2026)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "album_date",
+					"label": "Date (newest album shows first; leave empty for photos of the park itself)",
+					"type": "datetime"
+				},
+				{
+					"slug": "summary",
+					"label": "One sentence about the album",
+					"type": "text"
+				},
+				{
+					"slug": "photos",
+					"label": "Photos",
+					"type": "repeater",
+					"required": true,
+					"validation": {
+						"minItems": 1,
+						"subFields": [
+							{
+								"slug": "photo",
+								"label": "Photo",
+								"type": "image",
+								"required": true
+							},
+							{
+								"slug": "caption",
+								"label": "Caption (optional)",
+								"type": "string"
+							}
 						]
 					}
 				}
@@ -961,6 +1028,11 @@
 					"type": "custom",
 					"label": "Events",
 					"url": "/events"
+				},
+				{
+					"type": "custom",
+					"label": "Gallery",
+					"url": "/gallery"
 				},
 				{
 					"type": "custom",
@@ -1013,6 +1085,11 @@
 					"type": "custom",
 					"label": "Events",
 					"url": "/events"
+				},
+				{
+					"type": "custom",
+					"label": "Gallery",
+					"url": "/gallery"
 				},
 				{
 					"type": "custom",
@@ -2008,7 +2085,11 @@
 					"event_time": "11 AM–3 PM",
 					"layout": "Side flyer",
 					"schedule": [
-						{ "time": "10–11 AM", "title": "Free yoga", "details": "With Feel the Earth Yoga and Reiki." },
+						{
+							"time": "10–11 AM",
+							"title": "Free yoga",
+							"details": "With Feel the Earth Yoga and Reiki."
+						},
 						{
 							"time": "11 AM–3 PM",
 							"title": "Chili competition",
@@ -2173,6 +2254,118 @@
 									"text": "A family-friendly fall day to take in the changing colors around Rome, with vendors, food and live music."
 								}
 							]
+						}
+					]
+				}
+			}
+		],
+		"albums": [
+			{
+				"id": "ski-jumping",
+				"slug": "ski-jumping",
+				"status": "published",
+				"data": {
+					"title": "Ski jumping",
+					"summary": "The jumps, in snow and on summer matting.",
+					"photos": [
+						{
+							"photo": {
+								"$media": {
+									"file": "media/jumps-winter.jpg",
+									"alt": "The Tri-Norse ski jumps under snow, seen from the bottom of the landing hill",
+									"filename": "jumps-winter.jpg"
+								}
+							},
+							"caption": "The jumps in winter"
+						},
+						{
+							"photo": {
+								"$media": {
+									"file": "media/jump-inrun-summer.jpg",
+									"alt": "Looking down a ski jump's in-run in summer, with green plastic matting on the landing hill",
+									"filename": "jump-inrun-summer.jpg"
+								}
+							},
+							"caption": "Looking down the in-run in summer"
+						},
+						{
+							"photo": {
+								"$media": {
+									"file": "media/learn-to-jump.jpg",
+									"alt": "Young skiers and a coach on the plastic matting of a small jump at a Tri-It day",
+									"filename": "learn-to-jump.jpg"
+								}
+							},
+							"caption": "A Tri-It day on the small jump"
+						},
+						{
+							"photo": {
+								"$media": {
+									"file": "media/k55-sign.jpg",
+									"alt": "The Tri-Norse K55 sign at the top of the big jump, with snow on the landing hill",
+									"filename": "k55-sign.jpg"
+								}
+							},
+							"caption": "The top of K55"
+						}
+					]
+				}
+			},
+			{
+				"id": "trails-and-lodge",
+				"slug": "trails-and-lodge",
+				"status": "published",
+				"data": {
+					"title": "Trails and lodge",
+					"summary": "The trail through the woods, and the lodge where everyone warms up.",
+					"photos": [
+						{
+							"photo": {
+								"$media": {
+									"file": "media/trail-winter.jpg",
+									"alt": "A snowy trail between tall evergreens at Tri-Norse",
+									"filename": "trail-winter.jpg"
+								}
+							}
+						},
+						{
+							"photo": {
+								"$media": {
+									"file": "media/nordic-skiers.jpg",
+									"alt": "Cross-country skiers on a snowy trail in the woods",
+									"filename": "nordic-skiers.jpg"
+								}
+							}
+						},
+						{
+							"photo": {
+								"$media": {
+									"file": "media/lodge.jpg",
+									"alt": "The Tri-Norse lodge on a sunny winter day, with picnic tables outside",
+									"filename": "lodge.jpg"
+								}
+							},
+							"caption": "The lodge"
+						},
+						{
+							"photo": {
+								"$media": {
+									"file": "media/lodge-mural.jpg",
+									"alt": "A painted mural of a skier in a red hat, with the Tri Norse Ski Club emblem, on the lodge wall",
+									"filename": "lodge-mural.jpg"
+								}
+							},
+							"caption": "The mural on the lodge wall"
+						},
+						{
+							"photo": {
+								"$media": {
+									"file": "media/history-clipping.jpg",
+									"alt": "A framed newspaper article titled History of Ingvar Arneson and Tri-Norse intertwined",
+									"filename": "history-clipping.jpg"
+								}
+							},
+							"caption": "From the lodge wall"
 						}
 					]
 				}

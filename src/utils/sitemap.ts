@@ -1,5 +1,5 @@
 /** List pages that have no entry of their own in the CMS, by the sitemap they belong in. */
-const LIST_PAGES: Record<string, string> = { events: "/events", posts: "/news" };
+const LIST_PAGES: Record<string, string> = { events: "/events", pages: "/gallery", posts: "/news" };
 
 const HOME = /(<loc>https?:\/\/[^/<]+)\/home<\/loc>/;
 const FIRST_ORIGIN = /<loc>(https?:\/\/[^/<]+)/;
@@ -7,7 +7,7 @@ const LASTMOD = /<lastmod>([^<]+)<\/lastmod>/g;
 
 /**
  * EmDash lists the home page as /home, which redirects to /, and knows nothing
- * of the Events and News lists. This gives the home page its real address and
+ * of the Events, Gallery and News lists. This gives the home page its real address and
  * adds each list page, dated by its newest entry.
  */
 export function fixSitemap(xml: string, collection: string): string {

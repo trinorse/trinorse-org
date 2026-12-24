@@ -42,7 +42,7 @@ const anchorsByPage = new Map(
 /** True when a site-relative link points at something the seed creates. */
 function resolves(url: string): boolean {
 	const [path = "", anchor] = url.split("#");
-	if (path === "/news" || path === "/events") return true;
+	if (["/news", "/events", "/gallery"].includes(path)) return true;
 	// A download such as /forms/membership.pdf is a file in public/.
 	if (/\.[a-z0-9]+$/i.test(path)) return existsSync(new URL(`../../public${path}`, import.meta.url));
 	if (path.startsWith("/news/")) return posts.some((post) => `/news/${post.slug}` === path);

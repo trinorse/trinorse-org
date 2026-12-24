@@ -1,0 +1,288 @@
+---
+import { Icon } from "astro-iconset/components";
+import { getEmDashCollection } from "emdash";
+import { Image } from "emdash/ui";
+import SeasonHeader from "../components/SeasonHeader.astro";
+import Base from "../layouts/Base.astro";
+import { formatEventDate } from "../utils/date";
+import { siteOrigin } from "../utils/origin";
+import { absoluteImageUrl } from "../utils/page";
+
+const {
+	entries,
+	error,
+	cacheHint,
+} = await getEmDashCollection("albums", {
+	orderBy: { album_date: "desc", title: "asc" },
+	limit: 100,
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+// A row the editor added but has not picked a photo for is skipped.
+const albums = entries
+	.map(({ id, data }) => ({ ...data, id, photos: (data.photos ?? []).filter((row) => row.photo) }))
+	.filter((album) => album.photos.length > 0);
+
+const ratio = (photo: { width?: number; height?: number }) =>
+	photo.width && photo.height ? photo.width / photo.height : 4 / 3;
+---
+
+<Base
+	title="Gallery"
+	description="Photos of ski jumping, trails, the lodge and events at Tri-Norse Outdoor Park near Nekoosa, Wisconsin."
+	image={absoluteImageUrl(albums[0]?.photos[0]?.photo, siteOrigin(Astro.url))}
+	breadcrumbs={[{ name: "Gallery", path: "/gallery" }]}
+>
+	<div class="container section">
+		<SeasonHeader>
+			<header class="section-header">
+				<h1 class="display gallery__title">Gallery</h1>
+			</header>
+		</SeasonHeader>
+		{albums.length === 0 && <p class="lead">No photos yet. Check back soon.</p>}
+		{
+			albums.map((album) => (
+				<section class="album" aria-labelledby={`album-${album.id}`}>
+					<h2 id={`album-${album.id}`} class="album__title">
+						{album.title}
+					</h2>
+					{album.album_date && <p class="album__date">{formatEventDate(album.album_date)}</p>}
+					{album.summary && <p class="album__summary">{album.summary}</p>}
+					<ul class="album__photos">
+						{album.photos.map(({ photo, caption }) => (
+							<li style={`--ratio: ${ratio(photo).toFixed(3)}`}>
+								<a
+									href={absoluteImageUrl(photo, Astro.url.origin)}
+									class="album__photo"
+									data-caption={caption || undefined}
+									aria-label={`Enlarge photo: ${photo.alt || caption || album.title}`}
+								>
+									<Image image={photo} alt="" sizes="(max-width: 640px) 100vw, 480px" />
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+
+	<dialog class="viewer" aria-label="Photo viewer">
+		<figure class="viewer__figure">
+			<img class="viewer__img" alt="" />
+			<figcaption class="viewer__caption" aria-live="polite"></figcaption>
+		</figure>
+		<button type="button" class="viewer__btn viewer__btn--close" data-close aria-label="Close">
+			<Icon name="ph:x" aria-hidden="true" />
+		</button>
+		<button type="button" class="viewer__btn viewer__btn--prev" data-step="-1" aria-label="Previous photo">
+			<Icon name="ph:arrow-left" aria-hidden="true" />
+		</button>
+		<button type="button" class="viewer__btn viewer__btn--next" data-step="1" aria-label="Next photo">
+			<Icon name="ph:arrow-right" aria-hidden="true" />
+		</button>
+	</dialog>
+</Base>
+
+<script>
+	// Without this script each photo is a plain link to the full-size file.
+	const viewer = document.querySelector<HTMLDialogElement>(".viewer");
+	const large = viewer?.querySelector<HTMLImageElement>(".viewer__img");
+	const caption = viewer?.querySelector<HTMLElement>(".viewer__caption");
+	if (viewer && large && caption) {
+		let album: HTMLAnchorElement[] = [];
+		let index = 0;
+
+		const show = (next: number) => {
+			index = (next + album.length) % album.length;
+			const link = album[index];
+			if (!link) return;
+			large.src = link.href;
+			large.alt = link.getAttribute("aria-label")?.replace("Enlarge photo: ", "") ?? "";
+			caption.textContent = link.dataset.caption ?? "";
+		};
+
+		for (const list of document.querySelectorAll(".album__photos")) {
+			const links = [...list.querySelectorAll<HTMLAnchorElement>(".album__photo")];
+			links.forEach((link, position) => {
+				link.addEventListener("click", (event) => {
+					// Leave "open in a new tab" clicks alone.
+					if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+					event.preventDefault();
+					album = links;
+					viewer.toggleAttribute("data-single", links.length === 1);
+					show(position);
+					viewer.showModal();
+				});
+			});
+		}
+
+		viewer.addEventListener("click", (event) => {
+			const button = event.target instanceof Element && event.target.closest("button");
+			if (button && button.dataset.step) show(index + Number(button.dataset.step));
+			else if (button || event.target !== large) viewer.close();
+		});
+		viewer.addEventListener("keydown", (event) => {
+			if (event.key === "ArrowRight") show(index + 1);
+			if (event.key === "ArrowLeft") show(index - 1);
+		});
+		viewer.addEventListener("close", () => {
+			large.removeAttribute("src");
+			album[index]?.focus();
+		});
+	}
+</script>
+
+<style>
+	.gallery__title {
+		font-size: var(--font-size-h2);
+	}
+
+	.album + .album {
+		margin-block-start: 64px;
+	}
+
+	.album__title {
+		font-family: var(--font-heading);
+		font-size: 28px;
+		font-weight: var(--font-weight-heading);
+		line-height: var(--leading-snug);
+	}
+
+	.album__date {
+		margin-block-start: 4px;
+		font-size: 14px;
+		color: var(--color-muted);
+	}
+
+	.album__summary {
+		margin-block-start: 6px;
+		color: var(--color-text-secondary);
+	}
+
+	/* Rows of equal height: each photo's share of a row follows its shape, so none is cropped much. */
+	.album__photos {
+		--row: 240px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-block-start: 20px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.album__photos li {
+		flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+		max-width: calc(var(--ratio) * var(--row) * 1.35);
+		aspect-ratio: var(--ratio);
+	}
+
+	.album__photo {
+		display: block;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 14px;
+	}
+
+	.album__photo :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.album__photo :global(img) {
+			transition: scale 240ms var(--ease-out);
+		}
+
+		.album__photo:hover :global(img) {
+			scale: 1.03;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.album__photos {
+			--row: 150px;
+			gap: 8px;
+		}
+	}
+
+	.viewer {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		padding: 0;
+		border: 0;
+		background: rgb(10 18 32 / 94%);
+		color: #fff;
+	}
+
+	.viewer__figure {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		justify-items: center;
+		align-items: center;
+		gap: 12px;
+		box-sizing: border-box;
+		height: 100%;
+		margin: 0;
+		padding: 64px clamp(12px, 7vw, 88px) 24px;
+	}
+
+	.viewer__img {
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+		border-radius: 8px;
+	}
+
+	.viewer__caption {
+		min-height: 1.5em;
+		text-align: center;
+	}
+
+	.viewer__btn {
+		position: absolute;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: var(--radius-full);
+		background: #fff;
+		color: #14233c;
+		font-size: 20px;
+		cursor: pointer;
+	}
+
+	.viewer__btn:focus-visible {
+		outline: 3px solid #fff;
+		outline-offset: 3px;
+	}
+
+	.viewer__btn--close {
+		inset-block-start: 12px;
+		inset-inline-end: 12px;
+	}
+
+	.viewer__btn--prev,
+	.viewer__btn--next {
+		inset-block-start: calc(50% - 22px);
+	}
+
+	.viewer__btn--prev {
+		inset-inline-start: 12px;
+	}
+
+	.viewer__btn--next {
+		inset-inline-end: 12px;
+	}
+
+	.viewer[data-single] :is(.viewer__btn--prev, .viewer__btn--next) {
+		display: none;
+	}
+</style>

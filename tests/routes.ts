@@ -15,6 +15,7 @@ export const PUBLIC_ROUTES = [
 	{ path: "/events", name: "events" },
 	{ path: "/events/colorama-2026", name: "event-colorama" },
 	{ path: "/events/honor-climb-2026", name: "event-honor-climb" },
+	{ path: "/gallery", name: "gallery" },
 	{ path: "/news", name: "news" },
 	{ path: "/news/welcome", name: "news-post" },
 	{ path: "/news/new-merch", name: "news-merch" },
