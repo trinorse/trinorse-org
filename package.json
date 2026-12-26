@@ -19,11 +19,11 @@
 		"check": "pnpm typecheck && pnpm seed:validate && pnpm test"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.3.1",
-		"@astrojs/react": "^7.0.0",
+		"@astrojs/cloudflare": "^15.0.0",
+		"@astrojs/react": "^7.1.11",
 		"@emdash-cms/cloudflare": "^1.8.0",
 		"@iconify-json/ph": "^1.2.2",
-		"astro": "^7.3.2",
+		"astro": "^7.5.3",
 		"astro-iconset": "^0.0.6",
 		"emdash": "^1.8.0",
 		"posthog-js": "^1.467.1",
